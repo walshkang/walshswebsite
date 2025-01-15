@@ -39,7 +39,7 @@ const Navbar = () => {
                 : ""
             }`}
           >
-            what I'm reading / watching / listening to
+            queue
           </Link>
           <Link 
             to="/about" 
