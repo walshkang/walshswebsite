@@ -1,8 +1,8 @@
 const About = () => {
   return (
     <div className="prose max-w-none">
-      <h1 className="text-4xl font-medium text-text mb-8">About Me</h1>
-      <p className="text-xl text-text/80">Coming soon...</p>
+      <h1 className="text-4xl font-medium text-text mb-8">about me</h1>
+      <p className="text-large text-text/80">student learning how to make some stuff</p>
     </div>
   );
 };
