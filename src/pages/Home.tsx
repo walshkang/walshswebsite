@@ -3,7 +3,7 @@ const Home = () => {
     <div className="flex flex-col md:flex-row items-center gap-12">
       <div className="w-full md:w-1/2">
         <img
-          src="/lovable-uploads/42dcbd6d-accc-4f0f-a89d-d46729f55208.png"
+          src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
           alt="Decorative"
           className="w-full rounded-full"
         />
