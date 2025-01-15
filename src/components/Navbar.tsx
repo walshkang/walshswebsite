@@ -15,40 +15,40 @@ const Navbar = () => {
         <div className="flex justify-between items-center text-sm max-w-6xl mx-auto">
           <Link 
             to="/" 
-            className={`text-text transition-colors border-b-2 ${
+            className={`transition-colors border-b-2 ${
               location.pathname === "/" 
-                ? "border-[#F2FCE2]" 
-                : "border-transparent hover:text-[#556b2f] text-[#8E9196]"
+                ? "text-black border-[#F2FCE2]" 
+                : "text-[#8E9196] hover:text-[#556b2f] border-transparent"
             }`}
           >
             home
           </Link>
           <Link 
             to="/blog" 
-            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
+            className={`transition-colors ${
               location.pathname === "/blog" 
-                ? "text-[#2F4F4F]" 
-                : ""
+                ? "text-black" 
+                : "text-[#8E9196] hover:text-[#556b2f]"
             }`}
           >
             blog
           </Link>
           <Link 
             to="/media" 
-            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
+            className={`transition-colors ${
               location.pathname === "/media" 
-                ? "text-[#2F4F4F]" 
-                : ""
+                ? "text-black" 
+                : "text-[#8E9196] hover:text-[#556b2f]"
             }`}
           >
             queue
           </Link>
           <Link 
             to="/about" 
-            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
+            className={`transition-colors ${
               location.pathname === "/about" 
-                ? "text-[#2F4F4F]" 
-                : ""
+                ? "text-black" 
+                : "text-[#8E9196] hover:text-[#556b2f]"
             }`}
           >
             about me
