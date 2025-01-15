@@ -7,9 +7,11 @@ const Navbar = () => {
     <nav className="w-full py-6 px-4 md:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center mb-6">
-          <h1 className="text-2xl font-medium text-text">walsh kang</h1>
+          <Link to="/" className="text-2xl font-medium text-text">
+            walsh kang
+          </Link>
         </div>
-        
+  
         <div className="flex justify-between items-center text-sm max-w-6xl mx-auto">
           <Link 
             to="/" 
