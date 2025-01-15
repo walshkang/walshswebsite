@@ -10,11 +10,8 @@ const Home = () => {
       </div>
       <div className="w-full md:w-1/2 space-y-6">
         <h1 className="text-4xl font-medium text-text">
-          I'm a Korean-American living in Brooklyn, New York.
+          testing some stuff out.
         </h1>
-        <p className="text-xl text-text/80">
-          This website is a way for me to practice, fail forward, and learn some things on the way.
-        </p>
       </div>
     </div>
   );
