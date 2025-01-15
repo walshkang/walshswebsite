@@ -1,7 +1,7 @@
 const Media = () => {
   return (
     <div className="prose max-w-none">
-      <h1 className="text-4xl font-medium text-text mb-8">what I'm reading / watching / listening To</h1>
+      <h1 className="text-4xl font-medium text-text mb-8">what I'm reading / watching / listening to</h1>
       <p className="text-xl text-text/80">reads</p>
       <ul className="list-disc pl-5 text-large text-text/80">
         <li>
