@@ -11,21 +11,21 @@ const Navbar = () => {
             walsh kang
           </Link>
         </div>
-  
+        
         <div className="flex justify-between items-center text-sm max-w-6xl mx-auto">
           <Link 
             to="/" 
             className={`text-text transition-colors border-b-2 ${
               location.pathname === "/" 
                 ? "border-[#F2FCE2]" 
-                : "border-transparent hover:text-black text-[#8E9196]"
+                : "border-transparent hover:text-[#556b2f] text-[#8E9196]"
             }`}
           >
             home
           </Link>
           <Link 
             to="/blog" 
-            className={`text-[#8E9196] hover:text-black transition-colors ${
+            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
               location.pathname === "/blog" 
                 ? "text-[#2F4F4F]" 
                 : ""
@@ -35,7 +35,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/media" 
-            className={`text-[#8E9196] hover:text-black transition-colors ${
+            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
               location.pathname === "/media" 
                 ? "text-[#2F4F4F]" 
                 : ""
@@ -45,7 +45,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/about" 
-            className={`text-[#8E9196] hover:text-black transition-colors ${
+            className={`text-[#8E9196] hover:text-[#556b2f] transition-colors ${
               location.pathname === "/about" 
                 ? "text-[#2F4F4F]" 
                 : ""
