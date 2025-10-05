@@ -4,8 +4,27 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Geist', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typographic Scale */
+  h1 {
+    @apply text-4xl font-medium;
+  }
+
+  h2 {
+    @apply text-2xl font-medium;
+  }
+
+  p {
+    @apply text-base font-normal;
+  }
+
+  small {
+    @apply text-sm font-normal;
+  }
 }
