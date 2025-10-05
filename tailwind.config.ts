@@ -25,7 +25,7 @@ export default {
         accent: "#D6BCFA",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ["Geist", "Inter", "sans-serif"],
       },
     },
   },

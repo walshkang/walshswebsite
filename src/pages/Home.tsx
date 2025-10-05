@@ -7,7 +7,7 @@ const Home = () => {
           alt="Decorative"
           className="w-full rounded-full"
         />
-        <p className="text-sm font-small text-text">
+        <p className="text-sm font-normal text-text">
           photographer: charles kang
         </p>
       </div>
