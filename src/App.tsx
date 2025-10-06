@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import Media from "./pages/Media";
+import Projects from "./pages/Projects";
 import About from "./pages/About";
 
 const App = () => (
@@ -14,6 +15,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/media" element={<Media />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<About />} />
         </Routes>
       </main>

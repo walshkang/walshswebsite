@@ -52,7 +52,17 @@ const Navbar = () => {
             queue
           </Link>
           <Link 
-            to="/about" 
+            to="/projects" 
+            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+              location.pathname === "/projects" 
+                ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
+                : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
+            }`}
+          >
+            projects
+          </Link>
+          <Link 
+            to="/about"
             className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/about" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
