@@ -5,13 +5,13 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="w-full py-6 px-4 md:px-8">
+    <nav className="w-full py-6 px-4 md:px-8 border-b border-border/40">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div className="flex-1" />
           <Link 
             to="/" 
-            className="text-2xl font-medium text-foreground transition-opacity duration-200 hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
+            className="text-2xl font-medium text-foreground transition-all duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
           >
             walsh kang
           </Link>

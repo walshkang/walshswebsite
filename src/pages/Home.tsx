@@ -1,7 +1,7 @@
 const Home = () => {
   return (
-    <div className="flex flex-col items-center max-w-3xl mx-auto space-y-16">
-      <div className="flex flex-col items-center mb-8">
+    <div className="flex flex-col items-center max-w-3xl mx-auto space-y-16 pt-8">
+      <div className="flex flex-col items-center mb-8 animate-in fade-in duration-700">
         <img
           src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
           alt="Profile"
@@ -14,7 +14,7 @@ const Home = () => {
           photographer: charles kang
         </p>
       </div>
-      <div className="text-center">
+      <div className="text-center animate-in fade-in duration-700 delay-150">
         <h1 className="text-4xl font-medium text-foreground">
           testing some stuff out.
         </h1>
