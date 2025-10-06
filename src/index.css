@@ -5,49 +5,95 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 262 83% 75%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 50% 95%;
+    --secondary-foreground: 262 83% 45%;
+    --muted: 270 50% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 270 71% 85%;
+    --accent-foreground: 262 83% 45%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 50% 90%;
+    --input: 270 50% 90%;
+    --ring: 262 83% 75%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 262 83% 75%;
+    --primary-foreground: 0 0% 13%;
+    --secondary: 270 20% 18%;
+    --secondary-foreground: 262 83% 85%;
+    --muted: 270 20% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 262 83% 35%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 20% 20%;
+    --input: 270 20% 20%;
+    --ring: 262 83% 75%;
+  }
+
   body {
     font-family: 'Geist', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    @apply bg-background text-foreground;
   }
 
   /* Typographic Scale */
   h1 {
-    @apply text-4xl font-medium;
+    @apply text-4xl font-medium text-foreground;
   }
 
   h2 {
-    @apply text-2xl font-medium;
+    @apply text-2xl font-medium text-foreground;
   }
 
   p {
-    @apply text-base font-normal;
+    @apply text-base font-normal text-foreground;
   }
 
   small {
-    @apply text-sm font-normal;
+    @apply text-sm font-normal text-muted-foreground;
   }
 }
 
 @layer components {
   .prose-custom h1 {
-    @apply text-4xl font-medium text-text mb-6;
+    @apply text-4xl font-medium text-foreground mb-6;
   }
   
   .prose-custom h2 {
-    @apply text-2xl font-medium text-text mb-4 mt-8;
+    @apply text-2xl font-medium text-foreground mb-4 mt-8;
   }
   
   .prose-custom p {
-    @apply text-base font-normal mb-4;
+    @apply text-base font-normal text-foreground mb-4;
   }
   
   .prose-custom ul {
-    @apply list-disc pl-5 mb-4;
+    @apply list-disc pl-5 mb-4 text-foreground;
   }
   
   .prose-custom ol {
-    @apply list-decimal pl-5 mb-4;
+    @apply list-decimal pl-5 mb-4 text-foreground;
   }
   
   .prose-custom li {
@@ -55,19 +101,19 @@
   }
   
   .prose-custom a {
-    @apply no-underline hover:underline transition-colors;
+    @apply text-primary no-underline hover:underline transition-colors;
   }
   
   .prose-custom code {
-    @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm;
+    @apply bg-muted text-foreground px-1.5 py-0.5 rounded text-sm;
   }
   
   .prose-custom pre {
-    @apply bg-gray-100 p-4 rounded mb-4 overflow-x-auto;
+    @apply bg-muted text-foreground p-4 rounded mb-4 overflow-x-auto;
   }
   
   .prose-custom strong {
-    @apply font-medium;
+    @apply font-medium text-foreground;
   }
   
   .prose-custom em {
