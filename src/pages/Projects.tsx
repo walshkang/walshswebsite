@@ -5,9 +5,8 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const Projects = () => {
   return (
-    <PageLayout title="projects">
-      <div className="space-y-8">
-        <Card className="overflow-hidden border border-border bg-card">
+    <PageLayout title="Projects">
+      <Card className="overflow-hidden border border-border bg-card">
         <div className="p-6 md:p-8 space-y-6">
           {/* Project Header */}
           <div className="space-y-4">
@@ -90,69 +89,6 @@ const Projects = () => {
           </div>
         </div>
       </Card>
-
-      <Card className="overflow-hidden border border-border bg-card">
-        <div className="p-6 md:p-8 space-y-6">
-          {/* Project Header */}
-          <div className="space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <h2 className="text-2xl font-medium text-foreground">
-                Personal Portfolio
-              </h2>
-              <Badge variant="secondary" className="shrink-0">
-                2024
-              </Badge>
-            </div>
-            <p className="text-foreground/70 leading-relaxed">
-              A minimal portfolio site built with React and Tailwind CSS. Designed with Japanese stationary-inspired aesthetics, featuring soft earth tones, subtle animations, and a content-first approach.
-            </p>
-          </div>
-
-          {/* Features */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-medium text-foreground/80">Design Philosophy</h3>
-            <ul className="space-y-2 text-sm text-foreground/70">
-              <li className="flex gap-2">
-                <span className="text-accent">•</span>
-                <span>Notion and Japanese stationary-inspired color palettes</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-accent">•</span>
-                <span>Subtle fade-in animations and smooth transitions</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-accent">•</span>
-                <span>Content-first approach with generous whitespace</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-accent">•</span>
-                <span>Fully responsive and accessible design</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-medium text-foreground/80">Tech Stack</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="outline">React</Badge>
-              <Badge variant="outline">TypeScript</Badge>
-              <Badge variant="outline">Tailwind CSS</Badge>
-              <Badge variant="outline">Vite</Badge>
-              <Badge variant="outline">React Router</Badge>
-              <Badge variant="outline">React Markdown</Badge>
-            </div>
-          </div>
-        </div>
-      </Card>
-
-      <div className="text-center py-8">
-        <p className="text-muted-foreground text-sm">
-          More projects coming soon. Currently exploring AI applications in urban planning 
-          and data visualization tools for transit systems.
-        </p>
-      </div>
-      </div>
     </PageLayout>
   );
 };

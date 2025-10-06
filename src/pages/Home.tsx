@@ -14,37 +14,10 @@ const Home = () => {
           photographer: charles kang
         </p>
       </div>
-      <div className="text-center animate-in fade-in duration-700 delay-150 space-y-6">
+      <div className="text-center animate-in fade-in duration-700 delay-150">
         <h1 className="text-4xl font-medium text-foreground">
-          hey, I'm walsh
+          testing some stuff out.
         </h1>
-        <p className="text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          student, designer, and developer exploring the intersection of urban planning, 
-          transit systems, and human-centered technology. currently building tools that make 
-          cities more accessible.
-        </p>
-      </div>
-
-      <div className="w-full space-y-8 animate-in fade-in duration-700 delay-300">
-        <section className="space-y-4">
-          <h2 className="text-xl font-medium text-foreground">what I'm working on</h2>
-          <div className="space-y-3 text-muted-foreground">
-            <p>→ transit routing algorithms that prioritize real-world behavior</p>
-            <p>→ exploring AI applications in urban planning</p>
-            <p>→ designing minimal, functional interfaces</p>
-          </div>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="text-xl font-medium text-foreground">interests</h2>
-          <div className="flex flex-wrap gap-2">
-            {['urban design', 'transit systems', 'mapping', 'data visualization', 'accessibility', 'generative AI', 'minimalist design'].map((interest) => (
-              <span key={interest} className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-sm">
-                {interest}
-              </span>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   );
