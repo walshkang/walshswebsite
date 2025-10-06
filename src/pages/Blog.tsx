@@ -1,8 +1,15 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+// @ts-ignore
+import examplePost from "@/content/blog/example-post.md?raw";
+
 const Blog = () => {
   return (
-    <div className="prose max-w-none">
-      <h1 className="text-4xl font-medium text-text mb-8">blog</h1>
-      <p className="text-base font-normal text-text/80">very tbd</p>
+    <div className="max-w-none">
+      <h1 className="mb-8">blog</h1>
+      <div className="prose-custom text-text/80">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>{examplePost}</ReactMarkdown>
+      </div>
     </div>
   );
 };

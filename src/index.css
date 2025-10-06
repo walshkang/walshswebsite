@@ -28,3 +28,49 @@
     @apply text-sm font-normal;
   }
 }
+
+@layer components {
+  .prose-custom h1 {
+    @apply text-4xl font-medium text-text mb-6;
+  }
+  
+  .prose-custom h2 {
+    @apply text-2xl font-medium text-text mb-4 mt-8;
+  }
+  
+  .prose-custom p {
+    @apply text-base font-normal mb-4;
+  }
+  
+  .prose-custom ul {
+    @apply list-disc pl-5 mb-4;
+  }
+  
+  .prose-custom ol {
+    @apply list-decimal pl-5 mb-4;
+  }
+  
+  .prose-custom li {
+    @apply mb-2;
+  }
+  
+  .prose-custom a {
+    @apply no-underline hover:underline transition-colors;
+  }
+  
+  .prose-custom code {
+    @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm;
+  }
+  
+  .prose-custom pre {
+    @apply bg-gray-100 p-4 rounded mb-4 overflow-x-auto;
+  }
+  
+  .prose-custom strong {
+    @apply font-medium;
+  }
+  
+  .prose-custom em {
+    @apply italic;
+  }
+}
