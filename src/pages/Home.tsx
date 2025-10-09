@@ -5,12 +5,12 @@ const Home = () => {
         <img
           src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
           alt="Profile"
-          className="w-48 h-48 object-cover"
+          className="w-48 h-48 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 hover:shadow-2xl cursor-pointer"
           style={{
             borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%'
           }}
         />
-        <p className="text-xs font-normal text-muted-foreground mt-4">
+        <p className="text-xs font-normal text-muted-foreground mt-4 transition-all duration-300 hover:text-foreground">
           photographer: charles kang
         </p>
       </div>

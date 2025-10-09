@@ -11,7 +11,7 @@ const Navbar = () => {
           <div className="flex-1" />
           <Link 
             to="/" 
-            className="text-2xl font-medium text-foreground transition-all duration-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
+            className="text-2xl font-medium text-foreground transition-all duration-300 hover:text-primary hover:scale-105 hover:tracking-wide focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
           >
             walsh kang
           </Link>
@@ -23,7 +23,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center text-sm max-w-6xl mx-auto">
           <Link 
             to="/" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
                 : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
@@ -33,7 +33,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/blog" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/blog" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
                 : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
@@ -43,7 +43,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/media" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/media" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
                 : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
@@ -53,7 +53,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/projects" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/projects" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
                 : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
@@ -63,7 +63,7 @@ const Navbar = () => {
           </Link>
           <Link 
             to="/about"
-            className={`relative pb-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
               location.pathname === "/about" 
                 ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
                 : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
