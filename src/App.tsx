@@ -13,7 +13,7 @@ const App = () => (
       <main className="max-w-6xl mx-auto px-4 md:px-8 py-12">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/blog" element={<Blog />} />
+          {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/media" element={<Media />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<About />} />
