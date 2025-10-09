@@ -26,6 +26,12 @@
     --input: 40 15% 90%;
     --ring: 150 25% 55%;
     --radius: 0.5rem;
+    
+    /* Transition tokens */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 
   .dark {
@@ -80,6 +86,31 @@
 }
 
 @layer components {
+  /* Interactive elements */
+  .interactive {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  .interactive-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .interactive-bounce {
+    transition: var(--transition-bounce);
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-200 ease-out hover:translate-y-[-2px] hover:shadow-lg;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.98];
+  }
+  
+  .button-press {
+    @apply transition-all duration-150 ease-out active:scale-95 active:brightness-95;
+  }
+
   .prose-custom h1 {
     @apply text-4xl font-medium text-foreground mb-6;
   }
