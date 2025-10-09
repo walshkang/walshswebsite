@@ -8,7 +8,7 @@ A modern, minimalist personal portfolio website featuring an organic design aest
 
 This is my personal website where I share my projects, reading queue, and a bit about myself. Built with modern web technologies and designed with a focus on clean typography, subtle animations, and an organic visual style.
 
-**Live Site**: `[Your Deployed URL]`
+**Live Site**: `www.walshkang.com`
 
 -----
 
