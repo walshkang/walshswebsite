@@ -7,7 +7,7 @@ const Home = () => {
           alt="Profile"
           className="w-80 h-80 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 hover:shadow-2xl cursor-pointer"
           style={{
-            borderRadius: '73% 27% 61% 39% / 44% 68% 32% 56%'
+            borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
           }}
         />
         <p className="text-xs font-normal text-muted-foreground mt-4 transition-all duration-300 hover:text-foreground">
