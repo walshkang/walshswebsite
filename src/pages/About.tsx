@@ -105,11 +105,6 @@ const About = () => {
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              {/* Connecting Line */}
-              {index < timeline.length - 1 && (
-                <div className="absolute left-[52px] top-[96px] w-0.5 h-8 bg-border/40 group-hover:bg-primary/40 transition-colors duration-300"></div>
-              )}
-              
               <div className="flex gap-6">
                 {/* Logo */}
                 <div className="flex-shrink-0">
