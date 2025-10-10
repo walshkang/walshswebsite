@@ -6,13 +6,13 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="w-full py-6 px-4 md:px-8 border-b-2 border-border/30 backdrop-blur-2xl bg-background/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]">
+    <nav className="w-full py-6 px-4 md:px-8 border-b-2 border-emerald-900/30 backdrop-blur-2xl bg-emerald-950/95 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div className="flex-1" />
           <Link 
             to="/" 
-            className="relative text-2xl font-medium text-foreground transition-all duration-300 hover:scale-105 hover:tracking-wide rounded-lg px-6 py-3 backdrop-blur-2xl bg-background/30 hover:bg-primary/20 hover:shadow-[0_12px_48px_0_hsl(var(--primary)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1),0_0_20px_hsl(var(--primary)/0.2)] before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 before:rounded-lg overflow-hidden outline-none"
+            className="relative text-2xl font-medium text-emerald-50 transition-all duration-300 hover:scale-105 hover:tracking-wide rounded-lg px-6 py-3 backdrop-blur-2xl bg-emerald-900/40 hover:bg-emerald-800/60 hover:shadow-[0_12px_48px_0_rgba(16,185,129,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1),0_0_20px_rgba(16,185,129,0.2)] before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 before:rounded-lg overflow-hidden outline-none"
           >
             <span className="relative z-10">walsh kang</span>
           </Link>
