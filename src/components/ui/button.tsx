@@ -10,14 +10,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary/30 text-foreground border-2 border-primary/40 shadow-[0_8px_32px_0_hsl(var(--primary)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:bg-primary/40 hover:border-primary/60 hover:shadow-[0_12px_48px_0_hsl(var(--primary)/0.4),inset_0_1px_0_0_rgba(255,255,255,0.2),0_0_20px_hsl(var(--primary)/0.3)] hover:translate-y-[-3px] active:translate-y-0 active:shadow-[0_4px_16px_0_hsl(var(--primary)/0.25)]",
+        default: "bg-gradient-to-br from-primary/40 via-primary/20 to-primary/40 text-foreground border-2 border-primary/40 shadow-[0_8px_32px_0_hsl(var(--primary)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:from-primary/50 hover:via-primary/30 hover:to-primary/50 hover:border-primary/60 hover:shadow-[0_12px_48px_0_hsl(var(--primary)/0.4),inset_0_1px_0_0_rgba(255,255,255,0.2),0_0_20px_hsl(var(--primary)/0.3)] hover:translate-y-[-3px] active:translate-y-0 active:shadow-[0_4px_16px_0_hsl(var(--primary)/0.25)]",
         destructive:
-          "bg-destructive/30 text-foreground border-2 border-destructive/40 shadow-[0_8px_32px_0_rgba(239,68,68,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:bg-destructive/40 hover:border-destructive/60 hover:shadow-[0_12px_48px_0_rgba(239,68,68,0.4),inset_0_1px_0_0_rgba(255,255,255,0.2)] hover:translate-y-[-3px] active:translate-y-0",
+          "bg-gradient-to-br from-destructive/40 via-destructive/20 to-destructive/40 text-foreground border-2 border-destructive/40 shadow-[0_8px_32px_0_rgba(239,68,68,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:from-destructive/50 hover:via-destructive/30 hover:to-destructive/50 hover:border-destructive/60 hover:shadow-[0_12px_48px_0_rgba(239,68,68,0.4),inset_0_1px_0_0_rgba(255,255,255,0.2)] hover:translate-y-[-3px] active:translate-y-0",
         outline:
-          "border-2 border-border/60 bg-background/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:bg-accent/40 hover:border-accent/70 hover:shadow-[0_12px_48px_0_hsl(var(--accent)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)]",
+          "border-2 border-border/60 bg-gradient-to-br from-background/60 via-background/40 to-background/60 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:from-accent/50 hover:via-accent/30 hover:to-accent/50 hover:border-accent/70 hover:shadow-[0_12px_48px_0_hsl(var(--accent)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)]",
         secondary:
-          "bg-secondary/30 text-foreground border-2 border-secondary/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:bg-secondary/40 hover:border-secondary/60 hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.2),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:translate-y-[-3px] active:translate-y-0",
-        ghost: "hover:bg-accent/40 hover:backdrop-blur-2xl hover:shadow-[0_8px_32px_0_hsl(var(--accent)/0.2)]",
+          "bg-gradient-to-br from-secondary/40 via-secondary/20 to-secondary/40 text-foreground border-2 border-secondary/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:from-secondary/50 hover:via-secondary/30 hover:to-secondary/50 hover:border-secondary/60 hover:shadow-[0_12px_48px_0_rgba(0,0,0,0.2),inset_0_1px_0_0_rgba(255,255,255,0.1)] hover:translate-y-[-3px] active:translate-y-0",
+        ghost: "hover:bg-gradient-to-br hover:from-accent/50 hover:via-accent/30 hover:to-accent/50 hover:backdrop-blur-2xl hover:shadow-[0_8px_32px_0_hsl(var(--accent)/0.2)]",
         link: "text-primary underline-offset-4 hover:underline hover:underline-offset-8",
       },
       size: {
