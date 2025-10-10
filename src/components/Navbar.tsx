@@ -1,13 +1,36 @@
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import NavLink from "./NavLink";
+import { useRef } from "react";
+import { useMousePosition } from "@/hooks/useMousePosition";
 
 const Navbar = () => {
   const location = useLocation();
+  const navRef = useRef<HTMLElement>(null);
+  const { x, y, isHovering } = useMousePosition(navRef);
 
   return (
-    <nav className="w-full py-6 px-4 md:px-8 border-b-2 border-emerald-900/30 backdrop-blur-2xl bg-emerald-950/95 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
-      <div className="max-w-6xl mx-auto">
+    <nav 
+      ref={navRef}
+      className="relative w-full py-6 px-4 md:px-8 border-b-2 border-emerald-900/30 backdrop-blur-2xl bg-emerald-950/95 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)] overflow-hidden"
+      style={{
+        ...(isHovering && {
+          '--nav-mouse-x': `${x}px`,
+          '--nav-mouse-y': `${y}px`,
+        } as React.CSSProperties),
+      }}
+    >
+      {/* Refraction spotlight effect */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: isHovering 
+            ? `radial-gradient(600px circle at ${x}px ${y}px, rgba(16,185,129,0.15), transparent 40%)`
+            : undefined,
+        }}
+      />
+      
+      <div className="relative z-10 max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div className="flex-1" />
           <Link 
