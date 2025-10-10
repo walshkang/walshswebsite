@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
+import NavLink from "./NavLink";
 
 const Navbar = () => {
   const location = useLocation();
@@ -21,36 +22,15 @@ const Navbar = () => {
         </div>
         
         <div className="flex gap-6 md:gap-10 items-center text-sm justify-center">
-          <Link 
-            to="/" 
-            className={`relative px-5 py-2.5 rounded-lg transition-all duration-300 ease-in-out backdrop-blur-2xl border-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 ${
-              location.pathname === "/" 
-                ? "text-foreground bg-accent/40 border-accent/60 shadow-[0_8px_32px_0_hsl(var(--accent)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)]" 
-                : "text-muted-foreground bg-background/30 border-border/40 hover:text-foreground hover:bg-accent/30 hover:border-accent/50 hover:shadow-[0_12px_48px_0_hsl(var(--accent)/0.25),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:translate-y-[-3px] active:translate-y-0"
-            }`}
-          >
-            <span className="relative z-10">home</span>
-          </Link>
-          <Link 
-            to="/projects" 
-            className={`relative px-5 py-2.5 rounded-lg transition-all duration-300 ease-in-out backdrop-blur-2xl border-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 ${
-              location.pathname === "/projects" 
-                ? "text-foreground bg-accent/40 border-accent/60 shadow-[0_8px_32px_0_hsl(var(--accent)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)]" 
-                : "text-muted-foreground bg-background/30 border-border/40 hover:text-foreground hover:bg-accent/30 hover:border-accent/50 hover:shadow-[0_12px_48px_0_hsl(var(--accent)/0.25),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:translate-y-[-3px] active:translate-y-0"
-            }`}
-          >
-            <span className="relative z-10">projects</span>
-          </Link>
-          <Link 
-            to="/about"
-            className={`relative px-5 py-2.5 rounded-lg transition-all duration-300 ease-in-out backdrop-blur-2xl border-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 ${
-              location.pathname === "/about" 
-                ? "text-foreground bg-accent/40 border-accent/60 shadow-[0_8px_32px_0_hsl(var(--accent)/0.3),inset_0_1px_0_0_rgba(255,255,255,0.1)]" 
-                : "text-muted-foreground bg-background/30 border-border/40 hover:text-foreground hover:bg-accent/30 hover:border-accent/50 hover:shadow-[0_12px_48px_0_hsl(var(--accent)/0.25),inset_0_1px_0_0_rgba(255,255,255,0.05)] hover:translate-y-[-3px] active:translate-y-0"
-            }`}
-          >
-            <span className="relative z-10">about me</span>
-          </Link>
+          <NavLink to="/" isActive={location.pathname === "/"}>
+            home
+          </NavLink>
+          <NavLink to="/projects" isActive={location.pathname === "/projects"}>
+            projects
+          </NavLink>
+          <NavLink to="/about" isActive={location.pathname === "/about"}>
+            about me
+          </NavLink>
         </div>
       </div>
     </nav>
