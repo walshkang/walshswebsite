@@ -80,14 +80,9 @@ const Projects = () => {
           {/* Links */}
           <div className="flex gap-3 pt-2">
             <a 
-              href="#" 
-              className="text-sm text-foreground underline decoration-muted hover:text-accent hover:decoration-accent transition-colors"
-            >
-              View Project
-            </a>
-            <span className="text-muted-foreground">•</span>
-            <a 
-              href="#" 
+              href="https://github.com/walshkang/transit-spoke-navigator" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm text-foreground underline decoration-muted hover:text-accent hover:decoration-accent transition-colors"
             >
               GitHub
