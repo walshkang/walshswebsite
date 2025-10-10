@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import DateBadge from "@/components/DateBadge";
+import PageLayout from "@/components/PageLayout";
 import nyuLogo from "@/assets/nyu-logo.png";
 import deloitteLogo from "@/assets/deloitte-logo.png";
 import fiservLogo from "@/assets/fiserv-logo.png";
@@ -78,10 +79,8 @@ const About = () => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-16">
-      {/* Hero Section */}
+    <PageLayout title="about me">
       <div className="space-y-6 animate-in fade-in duration-700">
-        <h1 className="text-5xl font-medium text-foreground">about me</h1>
         <p className="text-xl text-foreground/90 leading-relaxed">
           I believe the best products come from understanding both the <span className="text-primary font-medium">strategic why</span> and the <span className="text-primary font-medium">technical how</span>.
         </p>
@@ -176,7 +175,7 @@ const About = () => {
           "I'm done watching from the sidelines—I want to be in the arena, building things that matter."
         </p>
       </div>
-    </div>
+    </PageLayout>
   );
 };
 
