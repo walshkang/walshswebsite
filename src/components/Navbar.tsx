@@ -5,13 +5,13 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="w-full py-6 px-4 md:px-8 border-b border-border/40">
+    <nav className="w-full py-6 px-4 md:px-8 border-b border-border/20 backdrop-blur-xl bg-background/40">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div className="flex-1" />
           <Link 
             to="/" 
-            className="text-2xl font-medium text-foreground transition-all duration-300 hover:text-primary hover:scale-105 hover:tracking-wide focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm"
+            className="text-2xl font-medium text-foreground transition-all duration-300 hover:text-primary hover:scale-105 hover:tracking-wide focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm px-4 py-2 backdrop-blur-xl bg-background/20 border border-border/30 hover:bg-primary/10 hover:border-primary/40 hover:shadow-[0_8px_32px_0_rgba(var(--primary-rgb),0.15)]"
           >
             walsh kang
           </Link>
@@ -23,30 +23,30 @@ const Navbar = () => {
         <div className="flex gap-6 md:gap-10 items-center text-sm justify-center">
           <Link 
             to="/" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative px-4 py-2 rounded-md transition-all duration-300 ease-in-out backdrop-blur-xl border focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 ${
               location.pathname === "/" 
-                ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
-                : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
+                ? "text-foreground bg-accent/30 border-accent/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]" 
+                : "text-muted-foreground bg-background/20 border-border/30 hover:text-foreground hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] hover:translate-y-[-2px] active:translate-y-0"
             }`}
           >
             home
           </Link>
           <Link 
             to="/projects" 
-            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative px-4 py-2 rounded-md transition-all duration-300 ease-in-out backdrop-blur-xl border focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 ${
               location.pathname === "/projects" 
-                ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
-                : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
+                ? "text-foreground bg-accent/30 border-accent/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]" 
+                : "text-muted-foreground bg-background/20 border-border/30 hover:text-foreground hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] hover:translate-y-[-2px] active:translate-y-0"
             }`}
           >
             projects
           </Link>
           <Link 
             to="/about"
-            className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
+            className={`relative px-4 py-2 rounded-md transition-all duration-300 ease-in-out backdrop-blur-xl border focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 ${
               location.pathname === "/about" 
-                ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-accent" 
-                : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-primary after:transition-all after:duration-300 hover:after:left-0 hover:after:right-0"
+                ? "text-foreground bg-accent/30 border-accent/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)]" 
+                : "text-muted-foreground bg-background/20 border-border/30 hover:text-foreground hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.08)] hover:translate-y-[-2px] active:translate-y-0"
             }`}
           >
             about me
