@@ -119,7 +119,7 @@ const About = () => {
                       src={item.logo} 
                       alt={item.company}
                       className={`w-full h-full object-contain ${
-                        item.company === "NYU Stern MBA" || item.company === "Julius Education" 
+                        item.company === "Julius Education" 
                           ? "scale-125" 
                           : ""
                       }`}
