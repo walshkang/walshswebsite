@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
 const Home = () => {
-  return (
-    <div className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+  return <div className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
       {/* Gradient background effect */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 animate-in fade-in duration-1000" />
       
@@ -24,9 +22,7 @@ const Home = () => {
                   Walsh Kang
                 </span>
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground font-light">
-                Designer & Developer
-              </p>
+              <p className="text-xl md:text-2xl text-muted-foreground font-light">evergreen student | strategist</p>
             </div>
             
             <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
@@ -51,22 +47,10 @@ const Home = () => {
             
             {/* Social links */}
             <div className="flex gap-4 pt-4">
-              <a 
-                href="https://github.com/walshkang" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-muted hover:bg-accent transition-colors hover-scale"
-                aria-label="GitHub"
-              >
+              <a href="https://github.com/walshkang" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-accent transition-colors hover-scale" aria-label="GitHub">
                 <Github className="h-5 w-5" />
               </a>
-              <a 
-                href="https://linkedin.com/in/walshkang" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-muted hover:bg-accent transition-colors hover-scale"
-                aria-label="LinkedIn"
-              >
+              <a href="https://linkedin.com/in/walshkang" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-accent transition-colors hover-scale" aria-label="LinkedIn">
                 <Linkedin className="h-5 w-5" />
               </a>
             </div>
@@ -76,14 +60,9 @@ const Home = () => {
           <div className="flex flex-col items-center animate-in fade-in slide-in-from-right duration-700 delay-150">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-full blur-2xl opacity-25 group-hover:opacity-50 transition-opacity duration-500" />
-              <img
-                src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
-                alt="Walsh Kang - Designer & Developer"
-                className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer"
-                style={{
-                  borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
-                }}
-              />
+              <img src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png" alt="Walsh Kang - Designer & Developer" className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer" style={{
+              borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
+            }} />
             </div>
             <p className="text-xs font-normal text-muted-foreground mt-6 transition-all duration-300 hover:text-foreground">
               photographer: charles kang
@@ -98,8 +77,6 @@ const Home = () => {
           <div className="w-1 h-3 bg-muted-foreground rounded-full animate-pulse" />
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Home;
