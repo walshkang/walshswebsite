@@ -43,7 +43,7 @@ const Home = () => {
                 </Button>
               </Link>
               <Link to="/about">
-                <Button variant="outline" size="lg" className="hover-float">
+                <Button variant="outline" size="lg">
                   About Me
                 </Button>
               </Link>
@@ -79,7 +79,7 @@ const Home = () => {
               <img
                 src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
                 alt="Walsh Kang - Designer & Developer"
-                className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer hover-float"
+                className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer"
                 style={{
                   borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
                 }}
