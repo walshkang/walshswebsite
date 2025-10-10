@@ -20,7 +20,7 @@ const Navbar = () => {
           </div>
         </div>
         
-        <div className="flex gap-6 md:gap-8 items-center text-sm justify-center">
+        <div className="flex gap-6 md:gap-10 items-center text-sm justify-center">
           <Link 
             to="/" 
             className={`relative pb-1 transition-all duration-300 ease-in-out hover:translate-y-[-2px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm ${
