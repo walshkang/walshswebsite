@@ -2,7 +2,9 @@ import PageLayout from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
 import DateBadge from "@/components/DateBadge";
+import { Github } from "lucide-react";
 
 const Projects = () => {
   return (
@@ -78,14 +80,20 @@ const Projects = () => {
 
           {/* Links */}
           <div className="flex gap-3 pt-2">
-            <a 
-              href="https://github.com/walshkang/transit-spoke-navigator" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-foreground underline decoration-muted hover:text-accent hover:decoration-accent transition-colors"
+            <Button 
+              asChild
+              variant="outline"
+              size="default"
             >
-              GitHub
-            </a>
+              <a 
+                href="https://github.com/walshkang/transit-spoke-navigator" 
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Github className="h-4 w-4" />
+                View on GitHub
+              </a>
+            </Button>
           </div>
         </div>
       </Card>
