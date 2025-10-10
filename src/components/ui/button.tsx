@@ -3,9 +3,10 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { useMousePosition } from "@/hooks/useMousePosition"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 backdrop-blur-2xl relative overflow-hidden [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 backdrop-blur-2xl relative overflow-hidden [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 after:absolute after:w-[200px] after:h-[200px] after:rounded-full after:blur-3xl after:opacity-0 hover:after:opacity-60 after:transition-opacity after:duration-200 after:pointer-events-none after:bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.4)_0%,transparent_70%)] after:left-[calc(var(--mouse-x,50%)-100px)] after:top-[calc(var(--mouse-y,50%)-100px)]",
   {
     variants: {
       variant: {
@@ -41,12 +42,23 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const internalRef = React.useRef<HTMLButtonElement>(null);
+    const buttonRef = (ref as React.RefObject<HTMLButtonElement>) || internalRef;
+    const { x, y, isHovering } = useMousePosition(buttonRef);
+    
     const Comp = asChild ? Slot : "button"
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
+        ref={buttonRef}
         {...props}
+        style={{
+          ...props.style,
+          ...(isHovering && {
+            '--mouse-x': `${x}px`,
+            '--mouse-y': `${y}px`,
+          } as React.CSSProperties),
+        }}
       />
     )
   }
