@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import nyuLogo from "@/assets/nyu-logo.png";
 import deloitteLogo from "@/assets/deloitte-logo.png";
 import fiservLogo from "@/assets/fiserv-logo.png";
@@ -7,6 +13,7 @@ import juliusLogo from "@/assets/julius-logo.png";
 
 const About = () => {
   const [visibleSections, setVisibleSections] = useState<Set<number>>(new Set());
+  const [dates, setDates] = useState<(Date | undefined)[]>([undefined, undefined, undefined, undefined, undefined]);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -120,10 +127,42 @@ const About = () => {
                 {/* Content */}
                 <div className="flex-1 space-y-3">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-foreground/60">{item.company}</p>
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex-1">
+                        <h3 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-300">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-foreground/60">{item.company}</p>
+                      </div>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className={cn(
+                              "justify-start text-left font-normal",
+                              !dates[index] && "text-muted-foreground"
+                            )}
+                          >
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {dates[index] ? format(dates[index]!, "MMM yyyy") : "Add date"}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="end">
+                          <Calendar
+                            mode="single"
+                            selected={dates[index]}
+                            onSelect={(date) => {
+                              const newDates = [...dates];
+                              newDates[index] = date;
+                              setDates(newDates);
+                            }}
+                            initialFocus
+                            className="pointer-events-auto"
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
                   </div>
                   
                   <p className="text-base text-foreground/70 leading-relaxed">
