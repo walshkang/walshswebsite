@@ -12,7 +12,7 @@ const Projects = () => {
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-4">
               <h2 className="text-2xl font-medium text-foreground">
-                Transit Spoke Navigator
+                last mile
               </h2>
               <Badge variant="secondary" className="shrink-0">
                 2024
@@ -26,8 +26,14 @@ const Projects = () => {
           {/* Video Demo Section */}
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-foreground/80">Demo</h3>
-            <AspectRatio ratio={16 / 9} className="bg-muted rounded-md flex items-center justify-center border border-border">
-              <p className="text-sm text-muted-foreground">Video demo will be embedded here</p>
+            <AspectRatio ratio={16 / 9} className="bg-muted rounded-md overflow-hidden border border-border">
+              <iframe
+                src="https://www.youtube.com/embed/n3zf-NORBD4"
+                title="last mile demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
             </AspectRatio>
           </div>
 
