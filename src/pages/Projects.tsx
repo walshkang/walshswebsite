@@ -2,6 +2,7 @@ import PageLayout from "@/components/PageLayout";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import DateBadge from "@/components/DateBadge";
 
 const Projects = () => {
   return (
@@ -14,9 +15,7 @@ const Projects = () => {
               <h2 className="text-2xl font-medium text-foreground">
                 last mile
               </h2>
-              <Badge variant="secondary" className="shrink-0">
-                2024
-              </Badge>
+              <DateBadge date="2024" />
             </div>
             <p className="text-foreground/70 leading-relaxed">
               An intelligent route planning tool that optimizes urban commutes by combining bike-sharing services with public transit. Calculates time-efficient routes that replace walking segments with Citi Bike rides.

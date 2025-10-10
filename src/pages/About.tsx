@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { CalendarIcon } from "lucide-react";
+import DateBadge from "@/components/DateBadge";
 import nyuLogo from "@/assets/nyu-logo.png";
 import deloitteLogo from "@/assets/deloitte-logo.png";
 import fiservLogo from "@/assets/fiserv-logo.png";
@@ -134,14 +133,7 @@ const About = () => {
                         </h3>
                         <p className="text-sm text-foreground/60">{item.company}</p>
                       </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="pointer-events-none"
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {item.date}
-                      </Button>
+                      <DateBadge date={item.date} />
                     </div>
                   </div>
                   
