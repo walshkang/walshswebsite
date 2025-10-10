@@ -114,7 +114,7 @@ const About = () => {
               <div className="flex gap-6">
                 {/* Logo */}
                 <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-lg bg-background border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 transition-all duration-300 group-hover:shadow-md">
+                  <div className="w-20 h-20 rounded-lg bg-white/95 dark:bg-white/10 border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-white dark:group-hover:bg-white/15 transition-all duration-300 group-hover:shadow-md">
                     <img 
                       src={item.logo} 
                       alt={item.company}
