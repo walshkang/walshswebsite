@@ -107,7 +107,7 @@ const About = () => {
             >
               {/* Connecting Line */}
               {index < timeline.length - 1 && (
-                <div className="absolute left-[52px] top-[88px] w-0.5 h-6 bg-border/40 group-hover:bg-primary/40 transition-colors duration-300"></div>
+                <div className="absolute left-[52px] top-[96px] w-0.5 h-8 bg-border/40 group-hover:bg-primary/40 transition-colors duration-300"></div>
               )}
               
               <div className="flex gap-6">
