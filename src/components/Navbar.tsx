@@ -22,10 +22,10 @@ const Navbar = () => {
     >
       {/* Refraction spotlight effect */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-300"
+        className="absolute inset-0 pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-200"
         style={{
           background: isHovering 
-            ? `radial-gradient(600px circle at ${x}px ${y}px, rgba(16,185,129,0.15), transparent 40%)`
+            ? `radial-gradient(900px circle at ${x}px ${y}px, rgba(16,185,129,0.3), transparent 50%)`
             : undefined,
         }}
       />
