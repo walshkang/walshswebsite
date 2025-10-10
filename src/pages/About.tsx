@@ -1,11 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
 import nyuLogo from "@/assets/nyu-logo.png";
 import deloitteLogo from "@/assets/deloitte-logo.png";
 import fiservLogo from "@/assets/fiserv-logo.png";
@@ -13,7 +9,6 @@ import juliusLogo from "@/assets/julius-logo.png";
 
 const About = () => {
   const [visibleSections, setVisibleSections] = useState<Set<number>>(new Set());
-  const [dates, setDates] = useState<(Date | undefined)[]>([undefined, undefined, undefined, undefined, undefined]);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -45,6 +40,7 @@ const About = () => {
       title: "Strategic Foundation",
       company: "Deloitte Consulting",
       logo: deloitteLogo,
+      date: "2021 - 2024", // Edit this date
       description: "Three years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams.",
       tags: ["Strategy", "M&A", "GTM"]
     },
@@ -52,6 +48,7 @@ const About = () => {
       title: "Building with AI",
       company: "Fiserv",
       logo: fiservLogo,
+      date: "2023", // Edit this date
       description: "Created a zero-to-one sales chatbot using GPT-4 that shipped to 250+ users and reduced sales cycle time by 20%. First taste of bringing AI products from concept to production.",
       tags: ["AI/ML", "Product", "GPT-4"]
     },
@@ -59,6 +56,7 @@ const About = () => {
       title: "Full-Stack GTM",
       company: "Julius Education",
       logo: juliusLogo,
+      date: "2024", // Edit this date
       description: "Led entire go-to-market strategy for an AI workforce development startup—defining customer segments, orchestrating outbound campaigns, and redesigning the website UX.",
       tags: ["GTM", "UX", "Startup"]
     },
@@ -66,6 +64,7 @@ const About = () => {
       title: "Mixed Reality",
       company: "Deloitte × Apple",
       logo: deloitteLogo,
+      date: "2024", // Edit this date
       description: "Co-led development of mixed reality collaboration software on Apple's VisionPro, working alongside developers and product managers to build tools for M&A practitioners.",
       tags: ["VisionPro", "XR", "Product"]
     },
@@ -73,6 +72,7 @@ const About = () => {
       title: "Building the Future",
       company: "NYU Stern MBA",
       logo: nyuLogo,
+      date: "2024 - Present", // Edit this date
       description: "Pursuing MBA with focus on Strategy, Entrepreneurship, and Innovation. Real ambition: build products that solve real problems, ship them to real users, and eventually found a company.",
       tags: ["MBA", "Entrepreneurship", "Innovation"]
     }
@@ -134,34 +134,14 @@ const About = () => {
                         </h3>
                         <p className="text-sm text-foreground/60">{item.company}</p>
                       </div>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className={cn(
-                              "justify-start text-left font-normal",
-                              !dates[index] && "text-muted-foreground"
-                            )}
-                          >
-                            <CalendarIcon className="mr-2 h-4 w-4" />
-                            {dates[index] ? format(dates[index]!, "MMM yyyy") : "Add date"}
-                          </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="end">
-                          <Calendar
-                            mode="single"
-                            selected={dates[index]}
-                            onSelect={(date) => {
-                              const newDates = [...dates];
-                              newDates[index] = date;
-                              setDates(newDates);
-                            }}
-                            initialFocus
-                            className="pointer-events-auto"
-                          />
-                        </PopoverContent>
-                      </Popover>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="pointer-events-none"
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {item.date}
+                      </Button>
                     </div>
                   </div>
                   
