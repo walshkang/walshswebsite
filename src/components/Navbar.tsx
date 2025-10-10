@@ -35,7 +35,7 @@ const Navbar = () => {
           <div className="flex-1" />
           <Link 
             to="/" 
-            className="relative text-2xl font-medium text-emerald-50 transition-all duration-300 hover:scale-105 hover:tracking-wide rounded-lg px-6 py-3 backdrop-blur-2xl bg-emerald-900/40 hover:bg-emerald-800/60 hover:shadow-[0_12px_48px_0_rgba(16,185,129,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1),0_0_20px_rgba(16,185,129,0.2)] before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 before:rounded-lg overflow-hidden outline-none"
+            className="relative text-2xl font-medium text-emerald-50 transition-all duration-300 hover:scale-105 hover:tracking-wide rounded-lg px-6 py-3 backdrop-blur-2xl bg-emerald-950/60 hover:bg-emerald-900/70 hover:shadow-[0_12px_48px_0_rgba(16,185,129,0.3),inset_0_1px_0_0_rgba(255,255,255,0.1),0_0_20px_rgba(16,185,129,0.2)] before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 before:rounded-lg overflow-hidden outline-none"
           >
             <span className="relative z-10">walsh kang</span>
           </Link>
