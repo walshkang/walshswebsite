@@ -41,22 +41,22 @@ const About = () => {
       company: "Deloitte Consulting",
       logo: deloitteLogo,
       date: "2021 - 2024", // Edit this date
-      description: "Three years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams.",
+      description: "Four years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams.",
       tags: ["Strategy", "M&A", "GTM"]
     },
     {
       title: "Building with AI",
       company: "Fiserv",
       logo: fiservLogo,
-      date: "2023", // Edit this date
+      date: "2025", // Edit this date
       description: "Created a zero-to-one sales chatbot using GPT-4 that shipped to 250+ users and reduced sales cycle time by 20%. First taste of bringing AI products from concept to production.",
-      tags: ["AI/ML", "Product", "GPT-4"]
+      tags: ["Gen AI", "Product", "GPT-o4"]
     },
     {
       title: "Full-Stack GTM",
       company: "Julius Education",
       logo: juliusLogo,
-      date: "2024", // Edit this date
+      date: "2025", // Edit this date
       description: "Led entire go-to-market strategy for an AI workforce development startup—defining customer segments, orchestrating outbound campaigns, and redesigning the website UX.",
       tags: ["GTM", "UX", "Startup"]
     },
@@ -73,8 +73,8 @@ const About = () => {
       company: "NYU Stern MBA",
       logo: nyuLogo,
       date: "2024 - Present", // Edit this date
-      description: "Pursuing MBA with focus on Strategy, Entrepreneurship, and Innovation. Real ambition: build products that solve real problems, ship them to real users, and eventually found a company.",
-      tags: ["MBA", "Entrepreneurship", "Innovation"]
+      description: "Pursuing MBA with focus on Strategy and Entrepreneurship. VP positions in the Stern Technology Association, Asian Business Society, and Arts, Culture & Cuisine Club.",
+      tags: ["MBA", "Entrepreneurship", "Strategy"]
     }
   ];
 
@@ -85,9 +85,9 @@ const About = () => {
           I believe the best products come from understanding both the <span className="text-primary font-medium">strategic why</span> and the <span className="text-primary font-medium">technical how</span>.
         </p>
         <p className="text-base text-foreground/70 leading-relaxed">
-          Too many ideas die in PowerPoint because no one bridges the gap between vision and execution. 
+          I have made too many ideas that have died in PowerPoint because no one bridges the gap between vision and execution. 
           I'm learning to be the person who can do both—someone who can think through market dynamics and 
-          competitive positioning, then sit down and actually build the thing.
+          competitive positioning, then sit down and build the thing.
         </p>
       </div>
 
@@ -172,7 +172,7 @@ const About = () => {
         }`}
       >
         <p className="text-lg text-foreground/80 leading-relaxed italic">
-          "I'm done watching from the sidelines—I want to be in the arena, building things that matter."
+          "Action is eloquence." - William Shakespeare
         </p>
       </div>
     </PageLayout>
