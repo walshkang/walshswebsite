@@ -114,11 +114,15 @@ const About = () => {
               <div className="flex gap-6">
                 {/* Logo */}
                 <div className="flex-shrink-0">
-                  <div className="w-20 h-20 rounded-lg bg-muted/50 dark:bg-white/25 border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-muted dark:group-hover:bg-white/35 transition-all duration-300 group-hover:shadow-md">
+                  <div className="w-20 h-20 rounded-lg bg-background dark:bg-white/30 border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-background dark:group-hover:bg-white/40 transition-all duration-300 group-hover:shadow-md">
                     <img 
                       src={item.logo} 
                       alt={item.company}
-                      className="w-full h-full object-contain"
+                      className={`w-full h-full object-contain ${
+                        item.company === "NYU Stern MBA" || item.company === "Julius Education" 
+                          ? "scale-125" 
+                          : ""
+                      }`}
                     />
                   </div>
                 </div>
