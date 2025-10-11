@@ -147,7 +147,7 @@ const SinglePage = () => {
 
       {/* Projects Section */}
       <section id="projects" className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
-        <h2 className="text-4xl font-medium text-foreground border-b border-border/40 pb-4 mb-16 animate-in fade-in duration-500">Projects</h2>
+        <h2 className="text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-20 tracking-tight animate-in fade-in duration-500">projects</h2>
         
         <Card className="overflow-hidden border border-border bg-card">
           <div className="p-6 md:p-8 space-y-6">
@@ -242,7 +242,7 @@ const SinglePage = () => {
 
       {/* About Section */}
       <section id="about" className="max-w-3xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
-        <h2 className="text-4xl font-medium text-foreground border-b border-border/40 pb-4 animate-in fade-in duration-500">about me</h2>
+        <h2 className="text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-20 tracking-tight animate-in fade-in duration-500">about me</h2>
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
