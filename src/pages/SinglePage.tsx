@@ -89,9 +89,9 @@ const SinglePage = () => {
   ];
 
   return (
-    <div className="space-y-32">
+    <div className="space-y-0">
       {/* Hero Section */}
-      <section id="home" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+      <section id="home" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden animate-in fade-in duration-1000">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 animate-in fade-in duration-1000 rounded-3xl" />
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
@@ -139,8 +139,14 @@ const SinglePage = () => {
         </div>
       </section>
 
+      {/* Section Divider */}
+      <div className="relative h-px my-32">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-sm" />
+      </div>
+
       {/* Projects Section */}
-      <section id="projects" className="max-w-3xl mx-auto">
+      <section id="projects" className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
         <h2 className="text-4xl font-medium text-foreground border-b border-border/40 pb-4 mb-16 animate-in fade-in duration-500">Projects</h2>
         
         <Card className="overflow-hidden border border-border bg-card">
@@ -228,8 +234,14 @@ const SinglePage = () => {
         </Card>
       </section>
 
+      {/* Section Divider */}
+      <div className="relative h-px my-32">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-sm" />
+      </div>
+
       {/* About Section */}
-      <section id="about" className="max-w-3xl mx-auto space-y-16">
+      <section id="about" className="max-w-3xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
         <h2 className="text-4xl font-medium text-foreground border-b border-border/40 pb-4 animate-in fade-in duration-500">about me</h2>
         
         <div className="space-y-6 animate-in fade-in duration-700">
@@ -325,14 +337,6 @@ const SinglePage = () => {
         </div>
       </section>
 
-      {/* Queue/Media Section */}
-      <section id="queue" className="max-w-3xl mx-auto space-y-16">
-        <h2 className="text-4xl font-medium text-foreground border-b border-border/40 pb-4 animate-in fade-in duration-500">Queue</h2>
-        
-        <div className="prose-custom text-foreground/80 [&_a]:text-foreground [&_a]:underline [&_a]:decoration-muted [&_a:hover]:text-accent [&_a:hover]:decoration-accent [&_a]:transition-colors [&_h1]:text-2xl [&_h1]:font-medium [&_h1]:text-foreground [&_h1]:mb-4 [&_ul]:space-y-2 animate-in fade-in duration-700">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{readsContent}</ReactMarkdown>
-        </div>
-      </section>
     </div>
   );
 };

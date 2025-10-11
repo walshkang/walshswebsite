@@ -1,11 +1,8 @@
-import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
-import NavLink from "./NavLink";
 import { useRef } from "react";
 import { useMousePosition } from "@/hooks/useMousePosition";
 
 const Navbar = () => {
-  const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
   const { x, y, isHovering } = useMousePosition(navRef);
 
@@ -31,29 +28,9 @@ const Navbar = () => {
       />
       
       <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex-1" />
-          <Link 
-            to="/" 
-            className="relative text-2xl font-medium text-emerald-50 transition-all duration-300 hover:scale-105 hover:tracking-wide rounded-lg px-6 py-3 backdrop-blur-2xl bg-transparent hover:bg-emerald-900/30 hover:shadow-[0_12px_48px_0_rgba(16,185,129,0.2),inset_0_1px_0_0_rgba(255,255,255,0.05),0_0_20px_rgba(16,185,129,0.15)] before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 before:rounded-lg overflow-hidden outline-none"
-          >
-            <span className="relative z-10">walsh kang</span>
-          </Link>
-          <div className="flex-1 flex justify-end">
-            <ThemeToggle />
-          </div>
-        </div>
-        
-        <div className="flex gap-6 md:gap-10 items-center text-sm justify-center">
-          <NavLink to="/" isActive={location.pathname === "/"}>
-            home
-          </NavLink>
-          <NavLink to="/projects" isActive={location.pathname === "/projects"}>
-            projects
-          </NavLink>
-          <NavLink to="/about" isActive={location.pathname === "/about"}>
-            about me
-          </NavLink>
+        <div className="flex justify-center items-center gap-8">
+          <h1 className="text-2xl font-medium text-emerald-50">walsh kang</h1>
+          <ThemeToggle />
         </div>
       </div>
     </nav>
