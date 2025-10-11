@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import SinglePage from "./pages/SinglePage";
+// Original pages kept for easy reversion
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import Media from "./pages/Media";
@@ -12,11 +14,14 @@ const App = () => (
       <Navbar />
       <main className="max-w-6xl mx-auto px-4 md:px-8 py-12">
         <Routes>
+          <Route path="/" element={<SinglePage />} />
+          {/* Original pages kept for easy reversion:
           <Route path="/" element={<Home />} />
-          {/* <Route path="/blog" element={<Blog />} /> */}
+          <Route path="/blog" element={<Blog />} />
           <Route path="/media" element={<Media />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<About />} />
+          */}
         </Routes>
       </main>
     </div>
