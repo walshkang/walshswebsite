@@ -140,7 +140,7 @@ const SinglePage = () => {
       </section>
 
       {/* Section Divider */}
-      <div className="relative h-px my-32">
+      <div className="relative h-px my-48">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-sm" />
       </div>
@@ -235,7 +235,7 @@ const SinglePage = () => {
       </section>
 
       {/* Section Divider */}
-      <div className="relative h-px my-32">
+      <div className="relative h-px my-48">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-sm" />
       </div>
