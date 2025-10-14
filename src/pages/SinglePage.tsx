@@ -34,9 +34,15 @@ const SinglePage = () => {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setVisibleSections(prev => new Set(prev).add(index));
-            }
+            setVisibleSections(prev => {
+              const newSet = new Set(prev);
+              if (entry.isIntersecting) {
+                newSet.add(index);
+              } else {
+                newSet.delete(index);
+              }
+              return newSet;
+            });
           });
         },
         { threshold: 0.1 }
