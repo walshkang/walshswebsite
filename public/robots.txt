@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Sitemap: https://walshkang.com/sitemap.xml
+
+

@@ -67,6 +67,15 @@
     @apply transition-colors duration-200;
   }
 
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Typographic Scale */
   h1 {
     @apply text-4xl font-medium text-foreground;

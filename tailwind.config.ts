@@ -18,6 +18,23 @@ export default {
       },
     },
     extend: {
+      transitionTimingFunction: {
+        'standard': 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+      },
+      transitionDuration: {
+        'enter-fast': '250ms',
+        'enter': '400ms',
+        'enter-slow': '700ms'
+      },
+      keyframes: {
+        ambient: {
+          '0%, 100%': { opacity: '0.15', transform: 'translateY(0px)' },
+          '50%': { opacity: '0.25', transform: 'translateY(-6px)' },
+        },
+      },
+      animation: {
+        ambient: 'ambient 2.5s ease-in-out infinite',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
