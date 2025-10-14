@@ -91,17 +91,16 @@ const SinglePage = () => {
   return (
     <div className="space-y-0">
       {/* Hero Section */}
-      <section id="home" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden animate-in fade-in duration-1000">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 animate-in fade-in duration-1000 rounded-3xl" />
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      <section id="home" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden animate-in fade-in duration-[2000ms]">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 animate-in fade-in duration-[2000ms] rounded-3xl" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-[pulse_4s_ease-in-out_infinite]" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-[pulse_4s_ease-in-out_infinite] delay-[2000ms]" />
         
         <div className="relative z-10 max-w-5xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 animate-in fade-in slide-in-from-left duration-700">
+            <div className="space-y-8 animate-in fade-in slide-in-from-left duration-[1400ms]">
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-6xl font-bold text-foreground leading-tight hover-float">
-                  Hey, I'm{" "}
                   <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                     Walsh Kang
                   </span>
@@ -124,14 +123,14 @@ const SinglePage = () => {
               </div>
             </div>
             
-            <div className="flex flex-col items-center animate-in fade-in slide-in-from-right duration-700 delay-150">
+            <div className="flex flex-col items-center animate-in fade-in slide-in-from-right duration-[1400ms] delay-300">
               <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-full blur-2xl opacity-25 group-hover:opacity-50 transition-opacity duration-500" />
-                <img src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png" alt="Walsh Kang - Designer & Developer" className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer" style={{
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-full blur-2xl opacity-25 group-hover:opacity-50 transition-opacity duration-1000" />
+                <img src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png" alt="Walsh Kang - Designer & Developer" className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-1000 ease-out hover:scale-105 hover:brightness-110 cursor-pointer" style={{
                   borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
                 }} />
               </div>
-              <p className="text-xs font-normal text-muted-foreground mt-6 transition-all duration-300 hover:text-foreground">
+              <p className="text-xs font-normal text-muted-foreground mt-6 transition-all duration-[600ms] hover:text-foreground">
                 photographer: charles kang
               </p>
             </div>
@@ -146,8 +145,8 @@ const SinglePage = () => {
       </div>
 
       {/* Projects Section */}
-      <section id="projects" className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
-        <h2 className="text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-20 tracking-tight animate-in fade-in duration-500">projects</h2>
+      <section id="projects" className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom duration-[1400ms]" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
+        <h2 className="text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-20 tracking-tight animate-in fade-in duration-1000">projects</h2>
         
         <Card className="overflow-hidden border border-border bg-card">
           <div className="p-6 md:p-8 space-y-6">
@@ -266,7 +265,7 @@ const SinglePage = () => {
               <div
                 key={index}
                 ref={(el) => (sectionRefs.current[index] = el)}
-                className={`group relative border border-border/40 rounded-lg p-6 transition-all duration-700 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 ${
+                className={`group relative border border-border/40 rounded-lg p-6 transition-all duration-[1400ms] hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 ${
                   visibleSections.has(index)
                     ? 'opacity-100 translate-x-0'
                     : 'opacity-0 translate-x-8'
@@ -275,7 +274,7 @@ const SinglePage = () => {
               >
                 <div className="flex gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-20 h-20 rounded-lg bg-background dark:bg-white/30 border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-background dark:group-hover:bg-white/40 transition-all duration-300 group-hover:shadow-md">
+                    <div className="w-20 h-20 rounded-lg bg-background dark:bg-white/30 border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-background dark:group-hover:bg-white/40 transition-all duration-[600ms] group-hover:shadow-md">
                       <img 
                         src={item.logo} 
                         alt={item.company}
@@ -292,7 +291,7 @@ const SinglePage = () => {
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex-1">
-                          <h4 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-300">
+                          <h4 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-[600ms]">
                             {item.title}
                           </h4>
                           <p className="text-sm text-foreground/60">{item.company}</p>
@@ -310,7 +309,7 @@ const SinglePage = () => {
                         <Badge 
                           key={tagIndex} 
                           variant="secondary"
-                          className="text-xs hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                          className="text-xs hover:bg-primary/10 hover:text-primary transition-all duration-[600ms]"
                         >
                           {tag}
                         </Badge>
@@ -325,7 +324,7 @@ const SinglePage = () => {
 
         <div 
           ref={(el) => (sectionRefs.current[timeline.length] = el)}
-          className={`border-t border-border/40 pt-8 transition-all duration-700 ${
+          className={`border-t border-border/40 pt-8 transition-all duration-[1400ms] ${
             visibleSections.has(timeline.length)
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
