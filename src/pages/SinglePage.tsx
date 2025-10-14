@@ -96,29 +96,38 @@ const SinglePage = () => {
 
   return (
     <div className="space-y-0">
-      <HeroPM />
+      {/* Hero Section */}
+      <section className="py-20">
+        <HeroPM />
+      </section>
+
+      {/* Logo Band */}
       <OutcomeBand />
-      <FeaturedVibeApps />
-      <ProductArtifacts />
-      <Skills />
+
+      {/* Projects Section */}
+      <section className="py-24">
+        <FeaturedVibeApps />
+      </section>
+
+      {/* Artifacts Section */}
+      <section className="py-24">
+        <ProductArtifacts />
+      </section>
+
+      {/* Skills Section */}
+      <section className="py-24">
+        <Skills />
+      </section>
 
       {/* Section Divider */}
-      <div className="relative h-px my-48">
+      <div className="relative h-px my-32">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-sm" />
       </div>
 
-      {/* Projects now rendered via FeaturedVibeApps */}
-
-      {/* Section Divider */}
-      <div className="relative h-px my-48">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-sm" />
-      </div>
-
       {/* About Section */}
-      <section id="about" className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">about me</h2>
+      <section id="about" className="max-w-5xl mx-auto px-4 py-24">
+        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-16 tracking-tight">about me</h2>
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
@@ -131,7 +140,7 @@ const SinglePage = () => {
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-8 mt-16">
           <h3 className="text-2xl font-medium text-foreground flex items-center gap-2">
             <span className="w-1 h-8 bg-primary rounded-full"></span>
             My Journey
@@ -201,7 +210,7 @@ const SinglePage = () => {
 
         <div 
           ref={(el) => (sectionRefs.current[timeline.length] = el)}
-          className={`border-t border-border/40 pt-8 transition-all duration-[1400ms] ${
+          className={`border-t border-border/40 pt-8 mt-12 transition-all duration-[1400ms] ${
             visibleSections.has(timeline.length)
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
@@ -213,7 +222,10 @@ const SinglePage = () => {
         </div>
       </section>
 
-      <ContactCTA />
+      {/* Contact CTA Section */}
+      <section className="py-24">
+        <ContactCTA />
+      </section>
     </div>
   );
 };
