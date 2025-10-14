@@ -32,12 +32,14 @@ const apps: VibeApp[] = [
 export default function FeaturedVibeApps() {
   return (
     <section id="projects" className="max-w-5xl mx-auto px-4">
-      <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">
-        featured work
-      </h2>
+      <Reveal once={false}>
+        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">
+          featured work
+        </h2>
+      </Reveal>
       <div className="grid md:grid-cols-2 gap-8">
         {apps.map((app, index) => (
-          <Reveal key={index} className="opacity-0 translate-y-4 motion-safe:data-[in-view=true]:opacity-100 motion-safe:data-[in-view=true]:translate-y-0 duration-500">
+          <Reveal key={index} delay={index * 150} once={false}>
             <Card className="overflow-hidden border border-border bg-card h-full">
               <div className="p-6 md:p-7 space-y-5">
                 <div className="flex items-start justify-between gap-4">

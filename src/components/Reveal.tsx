@@ -9,6 +9,7 @@ type RevealProps = {
   rootMargin?: string;
   once?: boolean;
   id?: string;
+  delay?: number;
 };
 
 export default function Reveal({
@@ -19,6 +20,7 @@ export default function Reveal({
   rootMargin = "0px 0px -10% 0px",
   once = true,
   id,
+  delay = 0,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -48,7 +50,12 @@ export default function Reveal({
       ref={ref as any}
       id={id}
       data-in-view={inView}
-      className={cn(className)}
+      className={cn(
+        "opacity-0 translate-y-4 transition-all duration-700",
+        inView && "opacity-100 translate-y-0",
+        className
+      )}
+      style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </Tag>

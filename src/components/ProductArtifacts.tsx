@@ -15,9 +15,11 @@ function Artifact({ title, children }: { title: string; children: React.ReactNod
 export default function ProductArtifacts() {
   return (
     <section className="max-w-5xl mx-auto px-4 py-12">
-      <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">product artifacts</h2>
+      <Reveal once={false}>
+        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">product artifacts</h2>
+      </Reveal>
       <div className="grid md:grid-cols-3 gap-6">
-        <Reveal>
+        <Reveal delay={100} once={false}>
           <Artifact title="PRD snippet (anonymized)">
             <ul className="list-disc pl-5 space-y-2">
               <li>Goal: Reduce qualified lead response time by 20% within a quarter.</li>
@@ -26,7 +28,7 @@ export default function ProductArtifacts() {
             </ul>
           </Artifact>
         </Reveal>
-        <Reveal>
+        <Reveal delay={200} once={false}>
           <Artifact title="Metric tree (activation)">
             <ul className="list-disc pl-5 space-y-2">
               <li>Activation = Onboarded accounts × First value</li>
@@ -35,7 +37,7 @@ export default function ProductArtifacts() {
             </ul>
           </Artifact>
         </Reveal>
-        <Reveal>
+        <Reveal delay={300} once={false}>
           <Artifact title="Experiment plan">
             <ul className="list-disc pl-5 space-y-2">
               <li>H: Contextual prompts increase task completion by 10–15%.</li>

@@ -8,7 +8,7 @@ export default function ContactCTA() {
   return (
     <section className="py-16">
       <div className="max-w-3xl mx-auto px-4 text-center">
-        <Reveal className="space-y-4">
+        <Reveal className="space-y-4" once={false}>
           <h2 className="text-4xl md:text-5xl font-medium">let's work together</h2>
           <p className="text-lg text-foreground/70">
             Open to PM / AI PM roles · NYC / Remote
