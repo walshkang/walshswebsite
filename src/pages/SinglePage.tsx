@@ -21,7 +21,6 @@ import OutcomeBand from "@/components/OutcomeBand";
 import FeaturedVibeApps from "@/components/FeaturedVibeApps";
 import ProductArtifacts from "@/components/ProductArtifacts";
 import ContactCTA from "@/components/ContactCTA";
-import ExperienceHighlights from "@/components/ExperienceHighlights";
 import Skills from "@/components/Skills";
 
 const SinglePage = () => {
@@ -101,7 +100,6 @@ const SinglePage = () => {
       <OutcomeBand />
       <FeaturedVibeApps />
       <ProductArtifacts />
-      <ExperienceHighlights />
       <Skills />
 
       {/* Section Divider */}
@@ -118,9 +116,9 @@ const SinglePage = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent blur-sm" />
       </div>
 
-      {/* About Section (kept for now) */}
-      <section id="about" className="max-w-3xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom duration-700" style={{ '--tw-enter-translate-y': '2rem' } as React.CSSProperties}>
-        <h2 className="text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-20 tracking-tight animate-in fade-in duration-500">about me</h2>
+      {/* About Section */}
+      <section id="about" className="max-w-5xl mx-auto px-4 py-12">
+        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">about me</h2>
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
