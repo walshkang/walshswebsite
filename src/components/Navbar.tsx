@@ -1,5 +1,6 @@
 import { ThemeToggle } from "./ThemeToggle";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { useMousePosition } from "@/hooks/useMousePosition";
 
 const Navbar = () => {
@@ -29,7 +30,9 @@ const Navbar = () => {
       
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="flex justify-center items-center gap-8">
-          <h1 className="text-2xl font-medium text-emerald-50">walsh kang</h1>
+          <h1 className="text-2xl font-medium text-emerald-50">
+            <Link to="/" className="hover:text-emerald-200 transition-colors">walsh kang</Link>
+          </h1>
           <ThemeToggle />
         </div>
       </div>
