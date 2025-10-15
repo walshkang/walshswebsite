@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import SinglePage from "./pages/SinglePage";
+import Resume from "./pages/Resume";
 // Original pages kept for easy reversion
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
@@ -15,6 +16,7 @@ const App = () => (
       <main className="max-w-6xl mx-auto px-4 md:px-8 py-12">
         <Routes>
           <Route path="/" element={<SinglePage />} />
+          <Route path="/resume" element={<Resume />} />
           {/* Original pages kept for easy reversion:
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />

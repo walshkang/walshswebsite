@@ -39,7 +39,7 @@ export default function HeroPM({ className }: HeroPMProps) {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild variant="outline" onClick={() => trackEvent("resume_click")}> 
-                <a href="/Walsh-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <a href="/resume">
                   <FileText className="h-4 w-4 mr-2" /> View résumé
                 </a>
               </Button>

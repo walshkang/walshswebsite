@@ -3,8 +3,7 @@ import Reveal from "@/components/Reveal";
 import { trackEvent } from "@/lib/analytics";
 
 export default function ContactCTA() {
-  const email = "mailto:hello@walshkang.com"; // update if needed
-  const calendly = "https://calendly.com/"; // optional
+  const email = "mailto:walsh.w.kang@gmail.com"; // update if needed
   return (
     <section className="py-16">
       <div className="max-w-3xl mx-auto px-4 text-center">
@@ -14,19 +13,14 @@ export default function ContactCTA() {
             Open to PM / AI PM roles · NYC / Remote
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Button asChild onClick={() => trackEvent("email_click")}> 
+            <Button asChild variant="outline" onClick={() => trackEvent("email_click")}> 
               <a href={email}>
                 Email me
               </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="/Walsh-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/resume">
                 View résumé
-              </a>
-            </Button>
-            <Button asChild variant="ghost">
-              <a href={calendly} target="_blank" rel="noopener noreferrer">
-                Book time
               </a>
             </Button>
           </div>
