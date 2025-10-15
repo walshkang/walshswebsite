@@ -3,6 +3,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
 import DateBadge from "@/components/DateBadge";
 import { Github } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -84,6 +86,12 @@ const Projects = () => {
 
           {/* Links */}
           <div className="flex gap-3 pt-2">
+            <Button asChild size="default">
+              <Link to="/demo/transit-spoke">
+                <ExternalLink className="h-4 w-4" />
+                Try the Live Demo
+              </Link>
+            </Button>
             <Button 
               asChild
               variant="outline"

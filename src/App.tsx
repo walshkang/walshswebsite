@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import Media from "./pages/Media";
 import About from "./pages/About";
+import TransitSpokeDemo from "./pages/TransitSpokeDemo";
 
 const App = () => (
   <BrowserRouter>
@@ -18,6 +19,7 @@ const App = () => (
           <Route path="/" element={<SinglePage />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/demo/transit-spoke" element={<TransitSpokeDemo />} />
           {/* Original pages kept for easy reversion:
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Blog />} />

@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
-import { Github } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 import DateBadge from "@/components/DateBadge";
 import { Link, useNavigate } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
@@ -85,9 +85,25 @@ export default function FeaturedVibeApps() {
                 </div>
 
                 <div className="flex gap-3 pt-2">
+                  <Button asChild variant="default" size="default">
+                    <Link 
+                      to="/demo/transit-spoke"
+                      onClick={(e) => { e.stopPropagation(); }}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Try the Live Demo
+                    </Link>
+                  </Button>
                   {app.githubUrl && (
                     <Button asChild variant="outline" size="default" onClick={() => trackEvent("case_study_click", { project: app.title, type: "github" })}>
-                      <a href={app.githubUrl} target="_blank" rel="noopener noreferrer">
+                      <a 
+                        href={app.githubUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        onClick={(e) => { e.stopPropagation(); }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                      >
                         <Github className="h-4 w-4" />
                         View on GitHub
                       </a>
