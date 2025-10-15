@@ -2,6 +2,7 @@ export type AnalyticsEvent =
   | "resume_click"
   | "email_click"
   | "linkedin_click"
+  | "github_click"
   | "case_study_click"
   | "scroll_depth";
 

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Github, Linkedin, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Reveal from "@/components/Reveal";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, type AnalyticsEvent } from "@/lib/analytics";
 
 type HeroPMProps = {
   className?: string;
@@ -38,7 +38,7 @@ export default function HeroPM({ className }: HeroPMProps) {
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild variant="default" onClick={() => trackEvent("resume_click")}> 
+              <Button asChild variant="outline" onClick={() => trackEvent("resume_click")}> 
                 <a href="/Walsh-Kang-Resume.pdf" target="_blank" rel="noopener noreferrer">
                   <FileText className="h-4 w-4 mr-2" /> View résumé
                 </a>
@@ -48,7 +48,7 @@ export default function HeroPM({ className }: HeroPMProps) {
                   <Linkedin className="h-4 w-4 mr-2" /> Connect on LinkedIn
                 </a>
               </Button>
-              <Button asChild variant="ghost"> 
+              <Button asChild variant="outline" onClick={() => trackEvent("github_click" as AnalyticsEvent)}> 
                 <a href="https://github.com/walshkang" target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4 mr-2" /> GitHub
                 </a>

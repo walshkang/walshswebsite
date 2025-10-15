@@ -71,7 +71,7 @@ const SinglePage = () => {
       company: "Fiserv",
       logo: fiservLogo,
       date: "2025",
-      description: "Created a zero-to-one sales chatbot using GPT-4 that shipped to 250+ users and reduced sales cycle time by 20%. First experience bringing AI products from concept to production.",
+      description: "Created a zero-to-one sales chatbot using GPT-o3 andGPT-4o that shipped to 250+ users and reduced sales cycle time by 20%. First experience bringing AI products from concept to production.",
       tags: ["Gen AI", "Product", "GPT-o3", "GPT-4o"]
     },
     {
