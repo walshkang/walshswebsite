@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
 import { trackEvent } from "@/lib/analytics";
+import { Link } from "react-router-dom";
 
 export default function ContactCTA() {
   const email = "mailto:walsh.w.kang@gmail.com"; // update if needed
@@ -19,9 +20,9 @@ export default function ContactCTA() {
               </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="/resume">
+              <Link to="/resume">
                 View résumé
-              </a>
+              </Link>
             </Button>
           </div>
         </Reveal>

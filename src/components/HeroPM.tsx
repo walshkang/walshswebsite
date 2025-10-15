@@ -3,6 +3,7 @@ import { Github, Linkedin, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Reveal from "@/components/Reveal";
 import { trackEvent, type AnalyticsEvent } from "@/lib/analytics";
+import { Link } from "react-router-dom";
 
 type HeroPMProps = {
   className?: string;
@@ -39,9 +40,9 @@ export default function HeroPM({ className }: HeroPMProps) {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild variant="outline" onClick={() => trackEvent("resume_click")}> 
-                <a href="/resume">
+                <Link to="/resume">
                   <FileText className="h-4 w-4 mr-2" /> View résumé
-                </a>
+                </Link>
               </Button>
               <Button asChild variant="outline" onClick={() => trackEvent("linkedin_click")}> 
                 <a href="https://linkedin.com/in/walshkang" target="_blank" rel="noopener noreferrer">
