@@ -5,6 +5,10 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import DateBadge from "@/components/DateBadge";
 import { Github } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+// @ts-ignore
+import lastMileMd from "@/content/projects/last-mile.md?raw";
 
 const Projects = () => {
   return (
@@ -94,6 +98,14 @@ const Projects = () => {
                 View on GitHub
               </a>
             </Button>
+          </div>
+
+          {/* Case Study (Markdown) */}
+          <div className="pt-8 border-t border-border">
+            <h3 className="text-sm font-medium text-foreground/80 mb-3">Case Study</h3>
+            <article className="prose prose-invert max-w-none prose-headings:font-medium prose-p:leading-relaxed prose-a:text-primary prose-li:marker:text-accent">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{lastMileMd}</ReactMarkdown>
+            </article>
           </div>
         </div>
       </Card>

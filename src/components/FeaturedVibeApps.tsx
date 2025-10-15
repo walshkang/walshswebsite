@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
 import { Github } from "lucide-react";
 import DateBadge from "@/components/DateBadge";
+import { Link, useNavigate } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
 
 type VibeApp = {
@@ -30,18 +31,28 @@ const apps: VibeApp[] = [
 ];
 
 export default function FeaturedVibeApps() {
+  const navigate = useNavigate();
   return (
     <section id="projects" className="max-w-5xl mx-auto px-4">
       <Reveal once={false}>
-        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight">
-          featured work
-        </h2>
+        <Link to="/projects" className="block">
+          <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight hover:text-primary transition-colors">
+            featured work
+          </h2>
+        </Link>
       </Reveal>
       <div className="grid md:grid-cols-2 gap-8">
         {apps.map((app, index) => (
           <Reveal key={index} delay={index * 150} once={false}>
-            <Card className="overflow-hidden border border-border bg-card h-full">
-              <div className="p-6 md:p-7 space-y-5">
+            <div className="group">
+              <Card 
+                className="overflow-hidden border border-border bg-card h-full group-hover:border-primary/40 transition-colors cursor-pointer"
+                onClick={() => navigate('/projects')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate('/projects') }}
+              >
+                <div className="p-6 md:p-7 space-y-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="text-2xl font-medium text-foreground">{app.title}</h3>
@@ -83,8 +94,9 @@ export default function FeaturedVibeApps() {
                     </Button>
                   )}
                 </div>
-              </div>
-            </Card>
+                </div>
+              </Card>
+            </div>
           </Reveal>
         ))}
       </div>
