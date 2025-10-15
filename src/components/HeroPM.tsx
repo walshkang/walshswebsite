@@ -30,11 +30,11 @@ export default function HeroPM({ className }: HeroPMProps) {
                   Walsh Kang
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground">AI Product + Frontend</p>
+              <p className="text-lg md:text-xl text-muted-foreground">Strategy and Product</p>
             </div>
 
             <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-              I ship AI-powered experiences that move metrics — recently reduced a sales cycle by ~20% and shipped to 250+ users.
+              I strategize, collaborate, and ship products and experiences that address real needs and pain points.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">

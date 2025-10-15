@@ -59,23 +59,23 @@ const SinglePage = () => {
 
   const timeline = [
     {
-      title: "Strategic Foundation",
+      title: "Consultant",
       company: "Deloitte Consulting",
       logo: deloitteLogo,
       date: "2021 - 2024",
-      description: "Four years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams.",
-      tags: ["Strategy", "M&A", "GTM"]
+      description: "Four years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams. Co-led development of mixed reality collaboration software on Apple's VisionPro, working alongside developers and product managers to build tools for M&A practitioners.",
+      tags: ["Strategy", "M&A", "GTM", "VisionPro", "XR", "Product"]
     },
     {
-      title: "Building with AI",
+      title: "Product Strategy MBA Intern",
       company: "Fiserv",
       logo: fiservLogo,
       date: "2025",
-      description: "Created a zero-to-one sales chatbot using GPT-4 that shipped to 250+ users and reduced sales cycle time by 20%. First taste of bringing AI products from concept to production.",
-      tags: ["Gen AI", "Product", "GPT-o4"]
+      description: "Created a zero-to-one sales chatbot using GPT-4 that shipped to 250+ users and reduced sales cycle time by 20%. First experience bringing AI products from concept to production.",
+      tags: ["Gen AI", "Product", "GPT-o3", "GPT-4o"]
     },
     {
-      title: "Full-Stack GTM",
+      title: "Spring GTM Intern",
       company: "Julius Education",
       logo: juliusLogo,
       date: "2025",
@@ -83,18 +83,10 @@ const SinglePage = () => {
       tags: ["GTM", "UX", "Startup"]
     },
     {
-      title: "Mixed Reality",
-      company: "Deloitte × Apple",
-      logo: deloitteLogo,
-      date: "2024",
-      description: "Co-led development of mixed reality collaboration software on Apple's VisionPro, working alongside developers and product managers to build tools for M&A practitioners.",
-      tags: ["VisionPro", "XR", "Product"]
-    },
-    {
-      title: "Building the Future",
-      company: "NYU Stern MBA",
+      title: "MBA Candidate",
+      company: "New York University Stern School of Business",
       logo: nyuLogo,
-      date: "2024 - Present",
+      date: "2024 - 2026",
       description: "Pursuing MBA with focus on Strategy and Entrepreneurship. VP positions in the Stern Technology Association, Asian Business Society, and Arts, Culture & Cuisine Club.",
       tags: ["MBA", "Entrepreneurship", "Strategy"]
     }
@@ -137,12 +129,12 @@ const SinglePage = () => {
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
-            I believe the best products come from understanding both the <span className="text-primary font-medium">strategic why</span> and the <span className="text-primary font-medium">technical how</span>.
+            I help build and ship products that come from understanding both the <span className="text-primary font-medium">strategic why</span> and the <span className="text-primary font-medium">technical how</span>.
           </p>
           <p className="text-base text-foreground/70 leading-relaxed">
-            I have made too many ideas that have died in PowerPoint because no one bridges the gap between vision and execution. 
+            Many ideas have died in PowerPoint because no one bridges the gap between vision and execution. 
             I'm learning to be the person who can do both—someone who can think through market dynamics and 
-            competitive positioning, then sit down and build the thing.
+            competitive positioning, then sit down and build.
           </p>
         </div>
 

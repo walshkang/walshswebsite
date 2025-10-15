@@ -24,8 +24,8 @@ export default function OutcomeBand() {
           ))}
         </div>
         <Reveal delay={400} once={false}>
-          <p className="text-center text-sm text-foreground/60 mt-6">
-            Shipped internal tools to 250+ users · Reduced sales cycle ~20%
+          <p className="text-center text-sm text-foreground/60 mt-10">
+            Bridging the gap between vision and execution
           </p>
         </Reveal>
       </div>
