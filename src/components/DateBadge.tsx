@@ -10,7 +10,7 @@ const DateBadge = ({ date }: DateBadgeProps) => {
     <Button
       variant="outline"
       size="sm"
-      className="pointer-events-none"
+      className="pointer-events-none shrink-0"
     >
       <CalendarIcon className="mr-2 h-4 w-4" />
       {date}
