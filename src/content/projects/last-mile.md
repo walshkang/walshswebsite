@@ -25,7 +25,7 @@ But, as a former U.S. president once said, "Fool me -- you can't get fooled agai
 
 ## The Taming of the Lint
 
-### First Takeaway: Slow is fast; fast is slow
+### First takeaway: Slow is fast; fast is slow
 
 I didn't take the time to 
 
@@ -88,4 +88,4 @@ Connect with readers interested in transit tech
 
 [4] https://youtu.be/EWvNQjAaOHw?si=wyBDChTu-N0K8mEX&t=4501 
 
-[5] https://georgewbush-whitehouse.archives.gov/news/releases/2002/09/20020917-7.html#:~:text=There%27s%20an%20old%20saying%20in%20Tennessee%20%2D%2D%20I%20know%20it%27s%20in%20Texas%2C%20probably%20in%20Tennessee%20%2D%2D%20that%20says%2C%20fool%20me%20once%2C%20shame%20on%20%2D%2D%20shame%20on%20you.%20Fool%20me%20%2D%2D%20you%20can%27t%20get%20fooled%20again. 
+[5] https://georgewbush-whitehouse.archives.gov/news/releases/2002/09/20020917-7.html#:~:text=There%27s%20an%20old%20saying%20in%20Tennessee%20%2D%2D%20I%20know%20it%27s%20in%20Texas%2C%20probably%20in%20Tennessee%20%2D%2D%20that%20says%2C%20fool%20me%20once%2C%20shame%20on%20%2D%2D%20shame%20on%20you.%20Fool%20me%20%2D%2D%20you%20can%27t%20get%20fooled%20again 
