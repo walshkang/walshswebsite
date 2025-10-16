@@ -1,6 +1,15 @@
-# last mile | How I Used Seven AI Tools and Assistants to Solve My Own Problem
+# last mile | How Seven AI Tools and Assistants Shaves 15 Minutes Off My Commute
 
 ## Introduction
+
+Since moving to New York City, I've been lucky with my apartments - most have been within sniffing distance (for better and worse) of a subway station. But not everyone can afford the luxury of feeling subway cars rattle below or above your city shoebox. According to the Regional Plan Association, less than two-thirds of New Yorkers live within walking distance -- a one-third mile or more distance -- from a subway station.<sup>1</sup> I have taken many trips where 25 of the 30 minutes of the trip were spent walking to and from a subway station. Yes, there are buses that connect to subway stations and transit hubs, but traffic congestion continues to make the city's bus infrastructure unreliable. On an MTA bus, more than 30% of customers have trips that run more than five minutes more than planned.<sup>2</sup> In my experience, especially during rush hour, I can walk faster than a bus. 
+
+Luckily, I have a Citi Bike membership. New York has North America's largest bike lane network (1,550 lane miles!) and a robust bike share system in Citi Bike. There were 44.3 million Citi Bike trips in 2024<sup>3</sup> alone -- New York is a biker's city. I've found that riding a Citi Bike across the Williamsburg Bridge from my apartment in Williamsburg to my school in Greenwich Village is just as fast as:
+- Walking 10 minutes to the Bedford Avenue Station
+- Riding 5 minutes on the L train to Union Square
+- Walking 10 minutes down Broadway to school
+
+
 
 The problem: NYC transit often involves long walks between stations
 
@@ -73,3 +82,11 @@ Try the app / GitHub link
 Invite feedback and contributions
 
 Connect with readers interested in transit tech
+
+## References
+
+[1] http://fourthplan.org/action/new-subways#:~:text=More%20than%20a%20third%20of%20all%20New%20Yorkers%20don%E2%80%99t%20live%20within%20walking%20distance%20of%20a%20subway%20or%20train%20station.%C2%A0
+
+[2] https://www.mta.info/document/176416 
+
+[3] https://www.nyc.gov/html/dot/downloads/pdf/bike-share-usage-data-report-q2-2025.pdf 
