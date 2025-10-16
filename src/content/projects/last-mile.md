@@ -1,39 +1,34 @@
-# last mile | How Seven AI Tools and Assistants Shaves 15 Minutes Off My Commute
+# Last Mile | How Seven AI Tools and Assistants Shaves 20 Minutes Off My Commute
 
 ## Introduction
 
 Since moving to New York City, I've been lucky with my apartments - most have been within sniffing distance (for better and worse) of a subway station. But not everyone can afford the luxury of feeling subway cars rattle below or above your city shoebox. According to the Regional Plan Association, less than two-thirds of New Yorkers live within walking distance -- a one-third mile or more distance -- from a subway station.<sup>1</sup> I have taken many trips where 25 of the 30 minutes of the trip were spent walking to and from a subway station. Yes, there are buses that connect to subway stations and transit hubs, but traffic congestion continues to make the city's bus infrastructure unreliable. On an MTA bus, more than 30% of customers have trips that run more than five minutes more than planned.<sup>2</sup> In my experience, especially during rush hour, I can walk faster than a bus. 
 
 Luckily, I have a Citi Bike membership. New York has North America's largest bike lane network (1,550 lane miles!) and a robust bike share system in Citi Bike. There were 44.3 million Citi Bike trips in 2024<sup>3</sup> alone -- New York is a biker's city. I've found that riding a Citi Bike across the Williamsburg Bridge from my apartment in Williamsburg to my school in Greenwich Village is just as fast as:
-- Walking 10 minutes to the Bedford Avenue Station
+- Walking 15 minutes to the Bedford Avenue Station
 - Riding 5 minutes on the L train to Union Square
-- Walking 10 minutes down Broadway to school
+- Walking 15 minutes down Broadway to school
 
+Now, I bike 5 minutes to the subway station and bike 5 minutes from Union Square to school - I save 20 minutes one-way! Google Maps and other navigation apps don't allow for mixed mode navigation - and especially not with bike sharing systems. If I wanted to find other bike-share-enabled (BSE) transit routes, I would have to do the work myself to see which bike stations are near the subway stations and end destination. 
 
+That's why I wanted to create a web app that helps bridges the last mile between the subway system and my destination -- that's why I built Last Mile. 
 
-The problem: NYC transit often involves long walks between stations
+## "Please Fix This Error"
 
-The insight: Citi Bikes could save time, but calculating this manually is impractical
+However, I have no coding experience. I'm a recovering management consultant that has only considered if-then-else loops in Excel. But, after watching Andrej Karpathy's "How I Use LLMs" video,<sup>4</sup> I was inspired to try vibe coding my first app. In full honestly -- I have some coding experience, but not in the traditional sense. I recently took a data science class (in an MBA program, so take it with a grain/mountain of salt) that embraced using natural language to code Python queries. It was up to us to be smart about data cleaning, model selection, and model assessment; but we were liberated from syntax and allowed our thoughts to dictate how we would model and code. 
 
-Your solution: A real-time app that shows exactly when biking beats walking
+I started researching on Perplexity, ChatGPT's Deep Research, and Gemini's Deep Research on how to frame the web app I wanted to make. I asked all three tools to generate PRDs, roadmaps, and README.md's; I asked all three to consider the app's scaffolding; I asked all three to answer my development RFP. It was clear that I needed API plug-ins and that I need to be cognizant of API call costs, error management, state management -- totally ignoring the details, I wanted to play around with the design and feel of the app. Foolishly, I pivoted to my frontend experts. 
 
-## The Technical Stack
-Frontend: ReactJS and JavaScript
+I have five or six abandoned Github repositories that tools like Bolt, Replit, and Lovable vainly tried to make and repair for me. I was extremely unclear and unfair in my prompts and expectations. Perhaps I was too much of a techno-optimist and AGI Koolaid-drinker, asking these tools to interpret my vague wants into real UI; I expected pure fidelity between my prompts (e.g., "fix the API error") and the inevitable rabbit-holing that led to the abandonment of repo after repo. 
 
-APIs: Google Maps (Directions, Distance Matrix, Geolocation) and Citi Bike Station Feed
+But, as a former U.S. president once said, "Fool me -- you can't get fooled again."<sup>5</sup> After being fooled by my own hubris, there were some takeaways after cajoling my court of AI tools that allowed me to make some progress. 
 
-Development approach: Multi-AI assistant workflow
+## The Taming of the Lint
 
-## Building with AI Coding Assistants
-Why you chose multiple tools instead of one
+### First Takeaway: Slow is fast; fast is slow
 
-How each assistant excelled at different tasks (Lovable for UI, Bolt for rapid prototyping, Copilot for code completion, Perplexity for research)
+I didn't take the time to 
 
-The workflow: switching between tools strategically
-
-Challenges of context-switching between different AI assistants
-
-## Key Technical Challenges
 Integrating real-time bike availability data
 
 Calculating accurate time comparisons (walking vs. biking + docking)
@@ -90,3 +85,7 @@ Connect with readers interested in transit tech
 [2] https://www.mta.info/document/176416 
 
 [3] https://www.nyc.gov/html/dot/downloads/pdf/bike-share-usage-data-report-q2-2025.pdf 
+
+[4] https://youtu.be/EWvNQjAaOHw?si=wyBDChTu-N0K8mEX&t=4501 
+
+[5] https://georgewbush-whitehouse.archives.gov/news/releases/2002/09/20020917-7.html#:~:text=There%27s%20an%20old%20saying%20in%20Tennessee%20%2D%2D%20I%20know%20it%27s%20in%20Texas%2C%20probably%20in%20Tennessee%20%2D%2D%20that%20says%2C%20fool%20me%20once%2C%20shame%20on%20%2D%2D%20shame%20on%20you.%20Fool%20me%20%2D%2D%20you%20can%27t%20get%20fooled%20again. 
