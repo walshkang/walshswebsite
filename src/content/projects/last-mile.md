@@ -25,13 +25,13 @@ But, as a former U.S. president once said, "Fool me -- you can't get fooled agai
 
 ## The Taming of the Lint
 
-### First takeaway: Slow is fast; fast is slow
+### First Takeaway: Slow is fast; fast is slow
 
-I didn't take the time to think through the details of how the app should conduct route planning. It's easy to say that this app will replace long stints of walking with a Citi Bike trip, but without clarity, current generative AI models will stochastically fill in the gaps in your thinking. It felt like I was talking past my colleagues ChatGPT, Claude, and Copilot -- it was because I didn't know (to borrow a consulting cliche) what constituted success. Admittedly, I was offloading the cognitive load of considering my own user journey
+I didn't take the time to think through the details of how the app should conduct route planning. It's easy to say that this app will replace long stints of walking with a Citi Bike trip, but without clarity, current generative AI models will stochastically fill in the gaps in your thinking. It felt like I was talking past my colleagues ChatGPT, Claude, and Copilot -- it was because I didn't know (to borrow a consulting cliche) what constituted success. Admittedly, I was offloading the cognitive load of considering my own user journey. With the ability to generate a new button, a new screen, and a new hover animation in just one prompt, I was enamored with the illusory feeling of accomplishment. If I didn't know what I wanted the app to do, how could Claude or Gemini or Cursor know what I wanted?
 
-Integrating real-time bike availability data
+### Second Takeaway: Get a second opinion
 
-Calculating accurate time comparisons (walking vs. biking + docking)
+
 
 Handling API rate limits and data freshness
 
