@@ -31,7 +31,7 @@ I didn't take the time to think through the details of how the app should conduc
 
 ### Second Takeaway: Get a second opinion
 
-
+I am certainly not licensed to prognosticate on the value chain of AI, but I am comfortable admitting that different frontier models have yielded different results for me. What this means for investors is one thing; what this means for builders is that the model layer of the AI stack needs to continue to be differentiated. I hope that Claude continues to reason differently than ChatGPT, than Gemini, than Cursor running Haiku 4.5. I was copy and pasting the same prompt across all seven tools, even if the underlying model was the same, to triangulate best practices.
 
 Handling API rate limits and data freshness
 
