@@ -31,52 +31,13 @@ I didn't take the time to think through the details of how the app should conduc
 
 ### Second Takeaway: Get a second opinion
 
-I am certainly not licensed to prognosticate on the value chain of AI, but I am comfortable admitting that different frontier models have yielded different results for me. What this means for investors is one thing; what this means for builders is that the model layer of the AI stack needs to continue to be differentiated. I hope that Claude continues to reason differently than ChatGPT, than Gemini, than Cursor running Haiku 4.5. I was copy and pasting the same prompt across all seven tools, even if the underlying model was the same, to triangulate best practices.
-
-Handling API rate limits and data freshness
-
-Managing state across multiple routing calculations
-
-Mobile responsiveness for on-the-go use
-
-## Key Learnings
-API integration patterns for location-based services
-
-When AI assistants accelerate development vs. when they slow you down
-
-The importance of clear prompting across different tools
-
-Real-time data considerations and user experience trade-offs
-
-The 80/20 rule: getting to MVP fast, then refining
-
-## What Worked Well
-Rapid prototyping with AI assistants
-
-Leveraging existing APIs rather than building from scratch
-
-Iterative testing with real NYC routes
-
-## What You'd Do Differently
-Earlier focus on error handling for API failures
-
-Better planning for edge cases (no bikes available, station full)
-
-Performance optimization from the start
+I am certainly not licensed to prognosticate on the value chain of AI, but I am comfortable admitting that different frontier models have yielded different results for me. What this means for investors is one thing; what this means for builders is that the model layer of the AI stack needs to continue to be differentiated. I hope that Claude continues to reason differently than ChatGPT, than Gemini, than Cursor running Haiku 4.5. I was copy and pasting the same prompt across all seven tools, even if the underlying model was the same, to triangulate best practices. Before asking Cursor to make any edits, I asked it to plan out its steps, so that I could consult the other AI tools if they agreed; this also gave me the chance to learn about the various components and functions that were at work in the app. I did not want to be sidelined by these AI tools, and playing them against each other allowed me to learn about the inner workings of this app. From handling APIs calls, to managing state across multiple routing calculations, to error messaging and building in logs, I am slowly starting to form my own opinions about the programming itself. 
 
 ## Conclusion
-The future of building with AI assistants
 
-Potential features to add
+These tools certainly help first-rate developers become extremely productive, but I was surprised that these tools can take novices like me to a place where I can proudly show an MVP to the world. I won't be interviewing for developer positions anytime soon, but I see a near future where organizations -- whether startups, mature companies, or global enterprises -- will be looking for talent that is not afraid to learn something new and take swings at novel workflows with the help of generative AI. 
 
-Encouragement for others to build practical, location-specific tools
-
-## Call to Action
-Try the app / GitHub link
-
-Invite feedback and contributions
-
-Connect with readers interested in transit tech
+## References
 
 [^1]: http://fourthplan.org/action/new-subways#:~:text=More%20than%20a%20third%20of%20all%20New%20Yorkers%20don%E2%80%99t%20live%20within%20walking%20distance%20of%20a%20subway%20or%20train%20station.%C2%A0
 
