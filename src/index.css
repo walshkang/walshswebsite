@@ -218,4 +218,88 @@
   .prose-custom em {
     @apply italic;
   }
+
+  /* Additional heading rhythm */
+  .prose-custom h3 {
+    @apply text-xl font-medium text-foreground mt-8 mb-3;
+  }
+
+  .prose-custom h4 {
+    @apply text-lg font-medium text-foreground mt-6 mb-2;
+  }
+
+  /* List spacing and markers */
+  .prose-custom ul {
+    @apply list-disc pl-5 mb-4 text-foreground;
+  }
+  .prose-custom ol {
+    @apply list-decimal pl-5 mb-4 text-foreground;
+  }
+  .prose-custom li {
+    @apply mb-2 marker:text-accent;
+  }
+
+  /* Footnotes (remark-gfm) */
+  .prose-custom sup {
+    @apply text-xs align-super leading-none ml-0.5;
+  }
+  .prose-custom sup a {
+    @apply no-underline text-muted-foreground hover:text-foreground;
+  }
+  .prose-custom .footnotes {
+    @apply mt-10 pt-4 border-t border-border/40 text-sm text-foreground/80;
+  }
+  .prose-custom .footnotes ol {
+    @apply list-decimal pl-5 space-y-2;
+  }
+  .prose-custom .footnotes li {
+    @apply mb-2;
+  }
+  .prose-custom .footnotes a {
+    @apply text-primary hover:underline;
+  }
+
+  /* Optional niceties if present */
+  .prose-custom blockquote {
+    @apply border-l-4 border-border/60 pl-4 italic text-foreground/80 my-4;
+  }
+  .prose-custom hr {
+    @apply my-8 border-border/40;
+  }
+
+  /* Footnote highlight on hash navigation */
+  @keyframes footnote-highlight {
+    0% {
+      background-color: hsl(var(--accent) / 0.35);
+      box-shadow: 0 0 0 4px hsl(var(--accent) / 0.25) inset;
+    }
+    100% {
+      background-color: transparent;
+      box-shadow: 0 0 0 0 transparent inset;
+    }
+  }
+
+  @keyframes footnote-link-highlight {
+    0% {
+      background-color: hsl(var(--accent) / 0.35);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  .prose-custom .footnotes li {
+    scroll-margin-top: 5rem;
+  }
+
+  .prose-custom .footnotes li:target {
+    animation: footnote-highlight 1600ms ease-out 0s 1 both;
+    border-radius: 0.5rem;
+  }
+
+  .prose-custom .footnotes li:target a:not(.footnote-backref) {
+    animation: footnote-link-highlight 1600ms ease-out 0s 1 both;
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.25rem;
+  }
 }

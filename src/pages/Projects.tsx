@@ -111,7 +111,7 @@ const Projects = () => {
           {/* Case Study (Markdown) */}
           <div className="pt-8 border-t border-border">
             <h3 className="text-sm font-medium text-foreground/80 mb-3">Case Study</h3>
-            <article className="prose prose-invert max-w-none prose-headings:font-medium prose-p:leading-relaxed prose-a:text-primary prose-li:marker:text-accent">
+            <article className="prose-custom max-w-3xl mx-auto text-foreground/80">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{lastMileMd}</ReactMarkdown>
             </article>
           </div>
