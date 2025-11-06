@@ -63,6 +63,8 @@ export default function HeroPM({ className }: HeroPMProps) {
               <img
                 src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png"
                 alt="Walsh Kang"
+                loading="eager"
+                fetchPriority="high"
                 className="relative w-72 h-72 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out supports-[pointer:fine]:group-hover:scale-105 supports-[pointer:fine]:group-hover:brightness-110"
                 style={{ borderRadius: "41% 59% 48% 52% / 28% 73% 27% 72%" }}
               />

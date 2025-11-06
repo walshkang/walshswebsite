@@ -60,7 +60,7 @@ const Home = () => {
           <div className="flex flex-col items-center animate-in fade-in slide-in-from-right duration-700 delay-150">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-full blur-2xl opacity-25 group-hover:opacity-50 transition-opacity duration-500" />
-              <img src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png" alt="Walsh Kang - Designer & Developer" className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer" style={{
+              <img src="/lovable-uploads/79822041-ba66-4ae4-903b-a4b70a9d19dd.png" alt="Walsh Kang - Designer & Developer" loading="eager" fetchPriority="high" className="relative w-80 h-80 md:w-96 md:h-96 object-cover transition-all duration-500 ease-out hover:scale-105 hover:brightness-110 cursor-pointer" style={{
               borderRadius: '41% 59% 48% 52% / 28% 73% 27% 72%'
             }} />
             </div>
