@@ -22,7 +22,7 @@ export default function HeroPM({ className }: HeroPMProps) {
       <div className="pointer-events-none absolute top-10 left-10 w-56 h-56 rounded-full bg-primary/10 blur-3xl motion-safe:animate-ambient" />
       <div className="pointer-events-none absolute bottom-10 right-10 w-72 h-72 rounded-full bg-accent/10 blur-3xl motion-safe:animate-ambient" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <Reveal className="space-y-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left duration-500">
             <div className="space-y-3">

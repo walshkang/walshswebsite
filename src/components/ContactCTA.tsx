@@ -6,10 +6,10 @@ import { Link } from "react-router-dom";
 export default function ContactCTA() {
   const email = "mailto:walsh.w.kang@gmail.com"; // update if needed
   return (
-    <section className="py-16">
+    <section className="w-full bg-gradient-to-br from-primary/5 via-background to-accent/5 py-24 md:py-32">
       <div className="max-w-3xl mx-auto px-4 text-center">
         <Reveal className="space-y-4" once={false}>
-          <h2 className="text-4xl md:text-5xl font-medium">let's work together</h2>
+          <h2 className="text-5xl md:text-6xl font-medium">let's work together</h2>
           <p className="text-lg text-foreground/70">
             Open to PM / AI PM roles · NYC / Remote
           </p>

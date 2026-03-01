@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode, ElementType } from "react";
 import { cn } from "@/lib/utils";
 
+type RevealDirection = "up" | "left" | "right" | "scale";
+
 type RevealProps = {
   as?: ElementType;
   children: ReactNode;
@@ -10,6 +12,21 @@ type RevealProps = {
   once?: boolean;
   id?: string;
   delay?: number;
+  direction?: RevealDirection;
+};
+
+const hiddenClasses: Record<RevealDirection, string> = {
+  up: "opacity-0 translate-y-4",
+  left: "opacity-0 translate-x-8",
+  right: "opacity-0 -translate-x-8",
+  scale: "opacity-0 scale-95",
+};
+
+const visibleClasses: Record<RevealDirection, string> = {
+  up: "opacity-100 translate-y-0",
+  left: "opacity-100 translate-x-0",
+  right: "opacity-100 translate-x-0",
+  scale: "opacity-100 scale-100",
 };
 
 export default function Reveal({
@@ -21,6 +38,7 @@ export default function Reveal({
   once = true,
   id,
   delay = 0,
+  direction = "up",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -51,8 +69,8 @@ export default function Reveal({
       id={id}
       data-in-view={inView}
       className={cn(
-        "opacity-0 translate-y-4 transition-all duration-700",
-        inView && "opacity-100 translate-y-0",
+        "transition-all duration-700",
+        inView ? visibleClasses[direction] : hiddenClasses[direction],
         className
       )}
       style={{ transitionDelay: `${delay}ms` }}
