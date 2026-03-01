@@ -17,6 +17,7 @@ import FeaturedVibeApps from "@/components/FeaturedVibeApps";
 import ProductArtifacts from "@/components/ProductArtifacts";
 import ContactCTA from "@/components/ContactCTA";
 import Skills from "@/components/Skills";
+import Reveal from "@/components/Reveal";
 import { experiences } from "@/content/data/experience";
 
 const SinglePage = () => {
@@ -56,32 +57,34 @@ const SinglePage = () => {
   return (
     <div className="space-y-0">
       {/* Hero Section */}
-      <section className="py-20">
+      <section className="py-16 md:py-24">
         <HeroPM />
       </section>
 
-      {/* Logo Band */}
+      {/* Logo Marquee Band */}
       <OutcomeBand />
 
       {/* Projects Section */}
-      <section className="py-24">
+      <section className="py-16 md:py-24">
         <FeaturedVibeApps />
       </section>
 
       {/* Skills Section */}
-      <section className="py-24">
+      <section className="py-12 md:py-16">
         <Skills />
       </section>
 
       {/* Section Divider */}
-      <div className="relative h-px my-32">
+      <div className="relative h-px my-16 md:my-24 max-w-7xl mx-auto px-4 md:px-8">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-sm" />
       </div>
 
       {/* About Section */}
-      <section id="about" className="max-w-5xl mx-auto px-4 py-24">
-        <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-16 tracking-tight">about me</h2>
+      <section id="about" className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
+        <Reveal direction="up">
+          <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-16 tracking-tight">about me</h2>
+        </Reveal>
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
@@ -100,21 +103,29 @@ const SinglePage = () => {
             My Journey
           </h3>
           
-          <div className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {experiences.map((item, index) => (
               <div
                 key={index}
                 ref={(el) => (sectionRefs.current[index] = el)}
                 className={`group relative border border-border/40 rounded-lg p-6 transition-all duration-[1400ms] hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 ${
+                  index === 0 ? "md:col-span-2" : ""
+                } ${
                   visibleSections.has(index)
-                    ? 'opacity-100 translate-x-0'
-                    : 'opacity-0 translate-x-8'
+                    ? 'opacity-100 translate-x-0 translate-y-0'
+                    : index === 0
+                      ? 'opacity-0 translate-y-4'
+                      : index % 2 === 1
+                        ? 'opacity-0 translate-x-8'
+                        : 'opacity-0 -translate-x-8'
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="flex gap-6">
+                <div className={`flex gap-6 ${index === 0 ? "md:flex-row" : ""}`}>
                   <div className="flex-shrink-0">
-                    <div className="w-20 h-20 rounded-lg bg-card border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-accent/10 transition-all duration-[600ms] group-hover:shadow-md">
+                    <div className={`rounded-lg bg-card border border-border/40 p-3 flex items-center justify-center group-hover:border-primary/40 group-hover:bg-accent/10 transition-all duration-[600ms] group-hover:shadow-md ${
+                      index === 0 ? "w-24 h-24" : "w-20 h-20"
+                    }`}>
                       <img 
                         src={item.logo} 
                         alt={item.company}
@@ -131,7 +142,9 @@ const SinglePage = () => {
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex-1">
-                          <h4 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-[600ms]">
+                          <h4 className={`font-medium text-foreground group-hover:text-primary transition-colors duration-[600ms] ${
+                            index === 0 ? "text-2xl" : "text-xl"
+                          }`}>
                             {item.role}
                           </h4>
                           <p className="text-sm text-foreground/60">{item.company}</p>
@@ -177,7 +190,7 @@ const SinglePage = () => {
       </section>
 
       {/* Contact CTA Section */}
-      <section className="py-24">
+      <section className="py-0">
         <ContactCTA />
       </section>
     </div>

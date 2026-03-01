@@ -10,7 +10,7 @@ const App = () => (
   <BrowserRouter>
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="max-w-6xl mx-auto px-4 md:px-8 py-12">
+      <main className="w-full overflow-x-hidden">
         <Routes>
           <Route path="/" element={<SinglePage />} />
           <Route path="/resume" element={<Resume />} />
