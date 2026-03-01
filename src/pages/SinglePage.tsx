@@ -57,7 +57,7 @@ const SinglePage = () => {
   return (
     <div className="space-y-0">
       {/* Hero Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-10 md:py-14">
         <HeroPM />
       </section>
 

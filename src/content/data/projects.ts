@@ -39,6 +39,22 @@ export const projects: Project[] = [
       "Natural language destination search powered by AI",
     ],
   },
+  {
+    slug: "gradeline",
+    title: "gradeline",
+    tier: "featured",
+    date: "2025",
+    tagline: "AI-powered CLI grader that annotates student PDF submissions and exports Brightspace-ready grade CSVs.",
+    description:
+      "A Gemini-backed command-line grading tool for Brightspace PDF submissions. Annotates PDFs with movable FreeText annotations (green checks / red marks), builds CSV outputs for grade import, and includes a local web app for manual second-pass review.",
+    githubUrl: "https://github.com/walshkang/sda-grader",
+    tags: ["Python", "CLI", "Gemini AI", "PDF Annotation", "Brightspace"],
+    outcomes: [
+      "Grades entire assignment batches in minutes with structured Gemini API calls",
+      "Annotates PDFs with per-question check/x marks for transparent feedback",
+      "Exports Brightspace-compatible grade CSVs ready for direct upload",
+    ],
+  },
 ];
 
 export const heroProjects = projects.filter((p) => p.tier === "hero");
