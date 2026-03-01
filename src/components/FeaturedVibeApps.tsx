@@ -7,28 +7,9 @@ import { ExternalLink, Github } from "lucide-react";
 import DateBadge from "@/components/DateBadge";
 import { Link, useNavigate } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
+import { heroProjects, featuredProjects } from "@/content/data/projects";
 
-type VibeApp = {
-  title: string;
-  date: string;
-  summary: string;
-  videoUrl?: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  tags: string[];
-};
-
-const apps: VibeApp[] = [
-  {
-    title: "last mile",
-    date: "2024",
-    summary:
-      "Intelligent route planning that replaces walking with Citi Bike, reducing total trip time.",
-    videoUrl: "https://www.youtube.com/embed/n3zf-NORBD4",
-    githubUrl: "https://github.com/walshkang/transit-spoke-navigator",
-    tags: ["React", "TypeScript", "Google Maps API", "Tailwind"],
-  },
-];
+const displayProjects = [...heroProjects, ...featuredProjects];
 
 export default function FeaturedVibeApps() {
   const navigate = useNavigate();
@@ -42,31 +23,31 @@ export default function FeaturedVibeApps() {
         </Link>
       </Reveal>
       <div className="grid md:grid-cols-2 gap-8">
-        {apps.map((app, index) => (
-          <Reveal key={index} delay={index * 150} once={false}>
+        {displayProjects.map((project, index) => (
+          <Reveal key={project.slug} delay={index * 150} once={false}>
             <div className="group">
               <Card 
                 className="overflow-hidden border border-border bg-card h-full group-hover:border-primary/40 transition-colors cursor-pointer"
-                onClick={() => navigate('/projects')}
+                onClick={() => navigate(`/projects/${project.slug}`)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate('/projects') }}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(`/projects/${project.slug}`) }}
               >
                 <div className="p-6 md:p-7 space-y-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-2xl font-medium text-foreground">{app.title}</h3>
-                    <p className="text-foreground/70 mt-2 leading-relaxed">{app.summary}</p>
+                    <h3 className="text-2xl font-medium text-foreground">{project.title}</h3>
+                    <p className="text-foreground/70 mt-2 leading-relaxed">{project.tagline}</p>
                   </div>
-                  <DateBadge date={app.date} />
+                  <DateBadge date={project.date} />
                 </div>
 
-                {app.videoUrl && (
+                {project.videoUrl && (
                   <div className="space-y-3">
                     <AspectRatio ratio={16 / 9} className="bg-muted rounded-md overflow-hidden border border-border">
                       <iframe
-                        src={app.videoUrl}
-                        title={`${app.title} demo`}
+                        src={project.videoUrl}
+                        title={`${project.title} demo`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         className="w-full h-full"
@@ -77,7 +58,7 @@ export default function FeaturedVibeApps() {
                 )}
 
                 <div className="flex flex-wrap gap-2">
-                  {app.tags.map((tag) => (
+                  {project.tags.map((tag) => (
                     <Badge key={tag} variant="outline">
                       {tag}
                     </Badge>
@@ -85,20 +66,22 @@ export default function FeaturedVibeApps() {
                 </div>
 
                 <div className="flex gap-3 pt-2">
-                  <Button asChild variant="default" size="default">
-                    <Link 
-                      to="/demo/transit-spoke"
-                      onClick={(e) => { e.stopPropagation(); }}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Try the Live Demo
-                    </Link>
-                  </Button>
-                  {app.githubUrl && (
-                    <Button asChild variant="outline" size="default" onClick={() => trackEvent("case_study_click", { project: app.title, type: "github" })}>
+                  {project.liveUrl && (
+                    <Button asChild variant="default" size="default">
+                      <Link 
+                        to={project.liveUrl}
+                        onClick={(e) => { e.stopPropagation(); }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Try the Live Demo
+                      </Link>
+                    </Button>
+                  )}
+                  {project.githubUrl && (
+                    <Button asChild variant="outline" size="default" onClick={() => trackEvent("case_study_click", { project: project.title, type: "github" })}>
                       <a 
-                        href={app.githubUrl} 
+                        href={project.githubUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         onClick={(e) => { e.stopPropagation(); }}
@@ -119,5 +102,3 @@ export default function FeaturedVibeApps() {
     </section>
   );
 }
-
-

@@ -2,12 +2,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import SinglePage from "./pages/SinglePage";
 import Resume from "./pages/Resume";
-import Projects from "./pages/Projects";
-// Original pages kept for easy reversion
-import Home from "./pages/Home";
-import Blog from "./pages/Blog";
-import Media from "./pages/Media";
-import About from "./pages/About";
+import ProjectIndex from "./pages/ProjectIndex";
+import ProjectDetail from "./pages/ProjectDetail";
 import TransitSpokeDemo from "./pages/TransitSpokeDemo";
 
 const App = () => (
@@ -18,15 +14,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<SinglePage />} />
           <Route path="/resume" element={<Resume />} />
-          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects" element={<ProjectIndex />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/demo/transit-spoke" element={<TransitSpokeDemo />} />
-          {/* Original pages kept for easy reversion:
-          <Route path="/" element={<Home />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/media" element={<Media />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          */}
         </Routes>
       </main>
     </div>
