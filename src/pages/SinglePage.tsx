@@ -11,17 +11,13 @@ import remarkGfm from "remark-gfm";
 // @ts-ignore
 import readsContent from "@/content/queue/reads.md?raw";
 
-// Import assets
-import nyuLogo from "@/assets/nyu-logo.png";
-import deloitteLogo from "@/assets/deloitte-logo.png";
-import fiservLogo from "@/assets/fiserv-logo.png";
-import juliusLogo from "@/assets/julius-logo.png";
 import HeroPM from "@/components/HeroPM";
 import OutcomeBand from "@/components/OutcomeBand";
 import FeaturedVibeApps from "@/components/FeaturedVibeApps";
 import ProductArtifacts from "@/components/ProductArtifacts";
 import ContactCTA from "@/components/ContactCTA";
 import Skills from "@/components/Skills";
+import { experiences } from "@/content/data/experience";
 
 const SinglePage = () => {
   const [visibleSections, setVisibleSections] = useState<Set<number>>(new Set());
@@ -56,41 +52,6 @@ const SinglePage = () => {
       observers.forEach(observer => observer?.disconnect());
     };
   }, []);
-
-  const timeline = [
-    {
-      title: "MBA Candidate",
-      company: "New York University Stern School of Business",
-      logo: nyuLogo,
-      date: "2024 - 2026",
-      description: "Pursuing MBA with focus on Strategy and Entrepreneurship. VP positions in the Stern Technology Association, Asian Business Society, and Arts, Culture & Cuisine Club.",
-      tags: ["MBA", "Entrepreneurship", "Strategy"]
-    },
-    {
-      title: "Spring GTM Intern",
-      company: "Julius Education",
-      logo: juliusLogo,
-      date: "2025",
-      description: "Led entire go-to-market strategy for an AI workforce development startup—defining customer segments, orchestrating outbound campaigns, and redesigning the website UX.",
-      tags: ["GTM", "UX", "Startup"]
-    },
-    {
-      title: "Product Strategy MBA Intern",
-      company: "Fiserv",
-      logo: fiservLogo,
-      date: "2025",
-      description: "Created a zero-to-one sales chatbot using GPT-o3 and GPT-4o that shipped to 250+ users and reduced sales cycle time by 20%. First experience bringing AI products from concept to production.",
-      tags: ["Gen AI", "Product", "GPT-o3", "GPT-4o"]
-    },
-    {
-      title: "Consultant",
-      company: "Deloitte Consulting",
-      logo: deloitteLogo,
-      date: "2021 - 2024",
-      description: "Four years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams. Co-led development of mixed reality collaboration software on Apple's VisionPro, working alongside developers and product managers to build tools for M&A practitioners.",
-      tags: ["Strategy", "M&A", "GTM", "VisionPro", "XR", "Product"]
-    }
-  ];
 
   return (
     <div className="space-y-0">
@@ -140,7 +101,7 @@ const SinglePage = () => {
           </h3>
           
           <div className="space-y-6">
-            {timeline.map((item, index) => (
+            {experiences.map((item, index) => (
               <div
                 key={index}
                 ref={(el) => (sectionRefs.current[index] = el)}
@@ -171,7 +132,7 @@ const SinglePage = () => {
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex-1">
                           <h4 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors duration-[600ms]">
-                            {item.title}
+                            {item.role}
                           </h4>
                           <p className="text-sm text-foreground/60">{item.company}</p>
                         </div>
@@ -202,9 +163,9 @@ const SinglePage = () => {
         </div>
 
         <div 
-          ref={(el) => (sectionRefs.current[timeline.length] = el)}
+          ref={(el) => (sectionRefs.current[experiences.length] = el)}
           className={`border-t border-border/40 pt-8 mt-12 transition-all duration-[1400ms] ${
-            visibleSections.has(timeline.length)
+            visibleSections.has(experiences.length)
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-4'
           }`}
