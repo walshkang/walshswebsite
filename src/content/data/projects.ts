@@ -1,5 +1,7 @@
 // @ts-ignore
 import lastMileMd from "@/content/projects/last-mile.md?raw";
+// @ts-ignore
+import gradelineMd from "@/content/projects/gradeline.md?raw";
 
 export type ProjectTier = "hero" | "featured" | "experiment";
 
@@ -43,16 +45,18 @@ export const projects: Project[] = [
     slug: "gradeline",
     title: "gradeline",
     tier: "featured",
-    date: "2025",
-    tagline: "AI-powered CLI grader that annotates student PDF submissions and exports Brightspace-ready grade CSVs.",
+    date: "2026",
+    tagline:
+      "Deterministic CLI grader for Brightspace that annotates PDFs and emits audit-ready grade artifacts.",
     description:
-      "A Gemini-backed command-line grading tool for Brightspace PDF submissions. Annotates PDFs with movable FreeText annotations (green checks / red marks), builds CSV outputs for grade import, and includes a local web app for manual second-pass review.",
+      "A Gemini-backed grading workflow where the CLI orchestrates the entire pipeline: importing Brightspace PDFs, grading with structured LLM calls, annotating submissions with check/x marks, and exporting CSVs and diagnostics for audit-ready review. Built in four days by orchestrating ChatGPT, Gemini, Copilot, and Cursor, with a local review web app for human-in-the-loop corrections.",
     githubUrl: "https://github.com/walshkang/sda-grader",
-    tags: ["Python", "CLI", "Gemini AI", "PDF Annotation", "Brightspace"],
+    caseStudyMd: gradelineMd,
+    tags: ["Python", "CLI", "Gemini", "PDF Annotation", "Brightspace", "Deterministic Workflows"],
     outcomes: [
-      "Grades entire assignment batches in minutes with structured Gemini API calls",
-      "Annotates PDFs with per-question check/x marks for transparent feedback",
-      "Exports Brightspace-compatible grade CSVs ready for direct upload",
+      "Grades entire assignment batches in minutes with structured, schema-enforced Gemini calls.",
+      "Produces annotated PDFs plus Brightspace-ready CSVs, diagnostics, and review queues for every run.",
+      "Enforces a REVIEW_REQUIRED band when confidence drops, routing edge cases into a local review web app instead of silently assigning grades.",
     ],
   },
 ];
