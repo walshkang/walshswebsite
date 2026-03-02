@@ -14,7 +14,7 @@ export default function HeroPM({ className }: HeroPMProps) {
     <section
       id="home"
       className={cn(
-        "relative min-h-[75vh] flex items-center justify-center overflow-hidden motion-safe:animate-in motion-safe:fade-in duration-500",
+        "relative min-h-[50vh] flex items-center justify-center overflow-hidden motion-safe:animate-in motion-safe:fade-in duration-500",
         className
       )}
     >
