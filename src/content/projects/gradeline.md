@@ -2,9 +2,7 @@
 
 ## I. The Post-Syntax Era: Vibe Coding at Scale
 
-Software development is shifting from syntax authoring to orchestration. GradeLine was built in this new **post-syntax** model: instead of hand-writing most of the code, the work focused on system design, contracts, and workflow state.
-
-In 4 days (18 commits, Feb 25–28 2026), GradeLine — an automated PDF grading pipeline for Brightspace — went from idea to a production-grade CLI with a local review web app. The “coding” was largely prompt engineering, determinism work, and making sure each stage of the workflow had a clear contract.
+Instead of hand-writing most of the code, I got to focus on solving my problem -- grading a huge stack of statistics assignments. The 'coding' work focused instead on system design, contracts, and workflow state rather than tweaking lines of code to prevent run errors. I got to ensure that the workflow I wanted to build for PDF markups was clear for anyone to follow, human or agent. 
 
 ## II. Multi-Model Cross-Examination for Architectural Integrity
 
@@ -22,7 +20,7 @@ Two early commits live in the repo as **planning artifacts**, not code:
 - `Plan CLI onboarding prompts`
 - `Critique and redraft quickstart plan`
 
-They represent models critiquing and revising each other’s designs, with git diffs capturing the reasoning. Planning isn’t throwaway chat; it is versioned side-by-side with the code it governs.
+They represent models critiquing and revising each other’s designs, with git diffs capturing the reasoning. I wanted to ensure that the planning artifacts I was creating were seen as living documents so that I could quickly onboard new models as needed.
 
 The result was a dual-config architecture:
 
@@ -36,32 +34,15 @@ Academic grading workflows need **rigid, structured outputs**. Freeform model re
 GradeLine enforces determinism with:
 
 - **Frozen dataclass contracts** like `QuestionRubric`, `RubricConfig`, `QuestionResult`, `GradeResult` (all `@dataclass(frozen=True)`).
-- A strict **`response_schema`** that forces Gemini to return JSON shaped to those dataclasses — no regex parsing, no best-effort heuristics.
+- A strict **`response_schema`** that forces Gemini (or another genAI API) to return JSON shaped to those dataclasses — no regex parsing, no best-effort heuristics.
 
 The project evolved through three grading modes in ~40 hours:
 
 1. **Legacy mode**: OCR → text extraction → Gemini grading in separate passes.
 2. **Unified mode**: A single structured Gemini call for grading + coordinate location, eliminating an entire intermediate step.
-3. **Agent mode**: External CLI agents (`gemini`, `codex`, `claude`) for multi-step reasoning on complex or handwritten submissions.
+3. **Agent mode**: External CLI agents (`gemini`, `codex`, `claude`) for multi-step reasoning on complex or handwritten submissions. If I'm already using AI agents in the CLI, why not use them within this CLI tool?
 
 Each mode emerged from testing the previous one against real submissions, not from an upfront grand design.
-
-### The Trust Pipeline
-
-The commit `CLI trust signals + two-tier feedback tests` is the determinism centerpiece. It introduced:
-
-- `StageTiming` and `SubmissionTelemetry` dataclasses for per-stage latency and diagnostics.
-- A deterministic trust rationale builder that computes a trust score from band distribution, verdict mix, threshold deltas, and low-confidence counts.
-- A `REVIEW_REQUIRED` band: if any question’s confidence drops below threshold, the submission is **routed into a review queue** instead of silently receiving a grade.
-
-The same commit shipped **112 tests (30 new)** covering normalization, annotation behavior (e.g., `short_reason` vs `detail_reason`), and backward-compatibility for the review API.
-
-Feedback is deliberately two-tier:
-
-- `short_reason` appears on the annotated PDF the student sees.
-- `detail_reason` only appears in the review interface for instructors.
-
-Tests enforce that `detail_reason` never leaks onto the PDF — the PDF is a deterministic artifact, while the web UI is a diagnostic workspace.
 
 ## IV. The CLI as Universal Orchestration Layer
 
@@ -71,7 +52,7 @@ Every tool in the stack — Gemini API, Copilot, Cursor, and the agent-mode grad
 
 - Agents already “speak” CLI. A CLI-first pipeline can swap or chain agents (`--grading-mode agent --agent-type gemini|codex|claude`) without changing the data flow.
 - State is file-system state. Profiles are TOML; rubrics are YAML; outputs are annotated PDFs and CSVs in a mirrored directory tree.
-- Reproducibility is a flag. `./gradeline regrade --profile a2 --student-filter "Kevin Swift"` deterministically clears cache, re-runs grading, and relaunches the review server.
+- Reproducibility is a flag. `./gradeline regrade --profile a2 --student-filter "John Doe"` deterministically clears cache, re-runs grading, and relaunches the review server.
 
 Every run produces:
 
@@ -80,11 +61,9 @@ Every run produces:
 - `review_queue.csv`
 - `review_events.jsonl`
 
-The CLI doesn’t just run the pipeline; it **enforces artifact generation** as part of the contract.
-
 ## V. UX as a Forcing Function
 
-Vibe coding is often associated with ugly prototypes. GradeLine’s commit history tells the opposite story: **a third of the commits are UX-focused.**
+When I asked GitHub Copilot to summarize the commit history, I was surprised to see that within GradeLine’s commit history, **a third of the commits were UX-focused.** Usability matters more than ever now that producing code is cheap and easy. 
 
 Highlights:
 
@@ -93,15 +72,14 @@ Highlights:
 - InquirerPy-powered fuzzy menus, back navigation, and an `AbortToMenu` flow.
 - A `GRADELINE_PLAIN` env var for CI-safe, deterministic output.
 
-The grading pipeline itself stabilized by Day 1. Days 2–4 focused on CLI ergonomics, trust summaries, and polishing the local review web app — because in high-stakes grading, **trust signals are part of the product.**
-
 ## VI. Strategic Implications
 
-GradeLine was shipped by a single operator — an MBA student, not a traditional software engineer — in four days, with ~20 Python files and 112 tests. The codebase is 90% Python, with a lightweight JS/CSS/HTML review frontend. No hand-authored code was committed; everything passed through agents.
+I created GradeLine in four days, with ~20 Python files and 112 tests. The codebase is 90% Python, with a lightweight JS/CSS/HTML review frontend. No hand-authored code was committed; everything passed through agents.
 
 The broader lesson:
 
 - The bottleneck has moved from implementation to **workflow design, API economics, and structured contracts**.
 - Deterministic CLI tooling is a moat: teams that can quickly build audit-ready, agent-orchestrated CLIs will outpace traditional development cycles.
-- In domains like academic evaluation and compliance, **determinism and auditability are the product**. The raw grading call is a commodity; trust, reproducibility, and human-in-the-loop review are the differentiators.
+- In domains like academic evaluation and compliance, **determinism and auditability are the product**. 
+- Trust, reproducibility, and human-in-the-loop review are differentiators when working with non-deterministic thinkers like humans -- or agents.
 
