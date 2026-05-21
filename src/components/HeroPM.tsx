@@ -31,11 +31,15 @@ export default function HeroPM({ className }: HeroPMProps) {
                   Walsh Kang
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground">Strategy and Product</p>
+              <p className="text-lg md:text-xl text-muted-foreground">GTM Engineer & Product Strategist</p>
             </div>
 
+            <p className="text-base md:text-lg text-muted-foreground/80 leading-relaxed max-w-xl italic">
+              Many advanced products fail to scale not because the code is weak, but because institutional buying centers are complex.
+            </p>
+
             <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-              I strategize, collaborate, and ship products and experiences that address real needs and pain points.
+              I design go-to-market systems and value architecture for complex B2B products—translating technical capability into institutional buy-in within high-friction enterprise environments.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">

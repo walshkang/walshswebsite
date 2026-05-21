@@ -27,9 +27,9 @@ export const projects: Project[] = [
     title: "last mile",
     tier: "hero",
     date: "2024",
-    tagline: "Intelligent route planning that replaces walking with Citi Bike, reducing total trip time.",
+    tagline: "Multi-API routing engine optimizing fragmented urban transportation data ecosystems.",
     description:
-      "An intelligent route planning tool that optimizes urban commutes by combining bike-sharing services with public transit. Calculates time-efficient routes that replace walking segments with Citi Bike rides.",
+      "A multi-API routing engine that unifies fragmented urban mobility data—combining bike-sharing, transit, and mapping APIs into a single route optimization layer. Demonstrates systems thinking for complex data integration at scale.",
     videoUrl: "https://www.youtube.com/embed/n3zf-NORBD4",
     liveUrl: "/demo/transit-spoke",
     githubUrl: "https://github.com/walshkang/transit-spoke-navigator",
@@ -47,9 +47,9 @@ export const projects: Project[] = [
     tier: "featured",
     date: "2026",
     tagline:
-      "Deterministic CLI grader for Brightspace that annotates PDFs and emits audit-ready grade artifacts.",
+      "Automating high-friction institutional workflows by translating manual overhead into a deterministic CLI engine.",
     description:
-      "A Gemini-backed grading workflow where the CLI orchestrates the entire pipeline: importing Brightspace PDFs, grading with structured LLM calls, annotating submissions with check/x marks, and exporting CSVs and diagnostics for audit-ready review. Built in four days by orchestrating ChatGPT, Gemini, Copilot, and Cursor, with a local review web app for human-in-the-loop corrections.",
+      "A deterministic CLI that removes operational friction from a legacy institutional grading workflow—translating manual Brightspace overhead into structured LLM calls, annotated PDFs, and audit-ready grade artifacts. Built with human-in-the-loop review for edge cases.",
     githubUrl: "https://github.com/walshkang/sda-grader",
     caseStudyMd: gradelineMd,
     tags: ["Python", "CLI", "Gemini", "PDF Annotation", "Brightspace", "Deterministic Workflows"],

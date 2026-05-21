@@ -7,7 +7,10 @@ import { heroProjects, featuredProjects, experiments } from "@/content/data/proj
 
 export default function ProjectIndex() {
   return (
-    <PageLayout title="Projects">
+    <PageLayout title="Technical Validation">
+      <p className="text-foreground/60 -mt-2 mb-8">
+        Selected builds that prove systems thinking in code.
+      </p>
       {heroProjects.length > 0 && (
         <section className="space-y-6">
           {heroProjects.map((project) => (

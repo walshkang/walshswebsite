@@ -19,8 +19,8 @@ export const experiences: Experience[] = [
     logo: nyuLogo,
     date: "2024 - 2026",
     description:
-      "Pursuing MBA with focus on Strategy and Entrepreneurship. VP positions in the Stern Technology Association, Asian Business Society, and Arts, Culture & Cuisine Club.",
-    tags: ["MBA", "Entrepreneurship", "Strategy"],
+      "Pursuing MBA with focus on Strategy and Entrepreneurship. Currently leading as VP across the Stern Technology Association, Asian Business Society, and Arts, Culture & Cuisine Club—building the strategic foundation for enterprise GTM work.",
+    tags: ["MBA", "Strategy", "Entrepreneurship"],
   },
   {
     role: "Spring GTM Intern",
@@ -28,8 +28,8 @@ export const experiences: Experience[] = [
     logo: juliusLogo,
     date: "2025",
     description:
-      "Led entire go-to-market strategy for an AI workforce development startup—defining customer segments, orchestrating outbound campaigns, and redesigning the website UX.",
-    tags: ["GTM", "UX", "Startup"],
+      "Designed the end-to-end go-to-market engine for an AI startup. Mapped institutional customer segments, engineered automated outbound pipeline systems, and optimized core website UX for high-intent B2B conversion.",
+    tags: ["GTM", "Outbound Systems", "B2B Conversion"],
   },
   {
     role: "Product Strategy MBA Intern",
@@ -37,8 +37,8 @@ export const experiences: Experience[] = [
     logo: fiservLogo,
     date: "2025",
     description:
-      "Created a zero-to-one sales chatbot using GPT-o3 and GPT-4o that shipped to 250+ users and reduced sales cycle time by 20%. First experience bringing AI products from concept to production.",
-    tags: ["Gen AI", "Product", "GPT-o3", "GPT-4o"],
+      "Developed a zero-to-one conversational AI tool utilized to accelerate the enterprise sales cycle—shipped to 250+ users and reduced sales cycle time by ~20%. Spearheaded technical architecture using advanced LLM models while aligning product output with B2B sales-enablement requirements.",
+    tags: ["Gen AI", "Sales Enablement", "Enterprise Adoption"],
   },
   {
     role: "Consultant",
@@ -46,7 +46,7 @@ export const experiences: Experience[] = [
     logo: deloitteLogo,
     date: "2021 - 2024",
     description:
-      "Four years advising on billion-dollar M&A deals and shaping go-to-market strategies. Learned to think strategically at scale—analyzing competitive landscapes, designing five-year roadmaps, and coordinating cross-functional teams. Co-led development of mixed reality collaboration software on Apple's VisionPro, working alongside developers and product managers to build tools for M&A practitioners.",
-    tags: ["Strategy", "M&A", "GTM", "VisionPro", "XR", "Product"],
+      "Advised on large-scale M&A transactions and designed multi-year go-to-market strategies. Specialized in analyzing complex competitive landscapes, mapping enterprise market dynamics, and orchestrating cross-functional product-readiness playbooks. Co-led mixed reality collaboration software on Apple's VisionPro for M&A practitioners.",
+    tags: ["Strategy", "M&A", "GTM", "VisionPro", "Product Readiness"],
   },
 ];

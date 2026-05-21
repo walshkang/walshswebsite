@@ -1,20 +1,10 @@
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Button } from "@/components/ui/button";
 import DateBadge from "@/components/DateBadge";
-import { Github, ArrowRight, Linkedin } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-// @ts-ignore
-import readsContent from "@/content/queue/reads.md?raw";
-
 import HeroPM from "@/components/HeroPM";
 import OutcomeBand from "@/components/OutcomeBand";
-import FeaturedVibeApps from "@/components/FeaturedVibeApps";
-import ProductArtifacts from "@/components/ProductArtifacts";
+import EnterpriseGTMBlueprints from "@/components/EnterpriseGTMBlueprints";
+import TechnicalValidation from "@/components/TechnicalValidation";
 import ContactCTA from "@/components/ContactCTA";
 import Skills from "@/components/Skills";
 import Reveal from "@/components/Reveal";
@@ -64,9 +54,20 @@ const SinglePage = () => {
       {/* Logo Marquee Band */}
       <OutcomeBand />
 
-      {/* Projects Section */}
+      {/* Enterprise GTM Blueprints */}
       <section className="py-16 md:py-24">
-        <FeaturedVibeApps />
+        <EnterpriseGTMBlueprints />
+      </section>
+
+      {/* Section Divider */}
+      <div className="relative h-px my-16 md:my-24 max-w-7xl mx-auto px-4 md:px-8">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border to-transparent opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-sm" />
+      </div>
+
+      {/* Technical Validation */}
+      <section className="py-16 md:py-24">
+        <TechnicalValidation />
       </section>
 
       {/* Skills Section */}
@@ -88,12 +89,10 @@ const SinglePage = () => {
         
         <div className="space-y-6 animate-in fade-in duration-700">
           <p className="text-xl text-foreground/90 leading-relaxed">
-            I help build and ship products that come from understanding both the <span className="text-primary font-medium">strategic why</span> and the <span className="text-primary font-medium">technical how</span>.
+            I operate at the intersection of <span className="text-primary font-medium">go-to-market strategy</span> and <span className="text-primary font-medium">technical execution</span>—designing systems that translate product capability into institutional adoption.
           </p>
           <p className="text-base text-foreground/70 leading-relaxed">
-            Many ideas have died in PowerPoint because no one bridges the gap between vision and execution. 
-            I'm learning to be the person who can do both—someone who can think through market dynamics and 
-            competitive positioning, then sit down and build.
+            Complex B2B products fail in the gap between what engineering builds and what buying centers need to hear. I bridge that gap—mapping enterprise stakeholders, engineering value architecture, and building the tools that prove it works.
           </p>
         </div>
 

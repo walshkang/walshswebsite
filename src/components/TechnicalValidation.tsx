@@ -22,7 +22,9 @@ function HeroProjectCard({ project }: { project: Project }) {
           onClick={() => navigate(`/projects/${project.slug}`)}
           role="button"
           tabIndex={0}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(`/projects/${project.slug}`) }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") navigate(`/projects/${project.slug}`);
+          }}
         >
           <div className="grid md:grid-cols-2 gap-0">
             {project.videoUrl && (
@@ -42,14 +44,18 @@ function HeroProjectCard({ project }: { project: Project }) {
             <div className="p-8 md:p-10 space-y-6 flex flex-col justify-center md:order-1">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-3xl md:text-4xl font-medium text-foreground leading-tight">{project.title}</h3>
+                  <h3 className="text-3xl md:text-4xl font-medium text-foreground leading-tight">
+                    {project.title}
+                  </h3>
                   <p className="text-foreground/70 mt-3 leading-relaxed text-lg">{project.tagline}</p>
                 </div>
                 <DateBadge date={project.date} />
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
-                  <Badge key={tag} variant="outline">{tag}</Badge>
+                  <Badge key={tag} variant="outline">
+                    {tag}
+                  </Badge>
                 ))}
               </div>
               <div className="flex gap-3 pt-2">
@@ -57,8 +63,12 @@ function HeroProjectCard({ project }: { project: Project }) {
                   <Button asChild variant="default" size="default">
                     <Link
                       to={project.liveUrl}
-                      onClick={(e) => { e.stopPropagation(); }}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                      }}
                     >
                       <ExternalLink className="h-4 w-4" />
                       Try the Live Demo
@@ -71,8 +81,13 @@ function HeroProjectCard({ project }: { project: Project }) {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={(e) => { e.stopPropagation(); trackEvent("case_study_click", { project: project.title, type: "github" }); }}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trackEvent("case_study_click", { project: project.title, type: "github" });
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                      }}
                     >
                       <Github className="h-4 w-4" />
                       View on GitHub
@@ -91,14 +106,16 @@ function HeroProjectCard({ project }: { project: Project }) {
 function StandardProjectCard({ project, index }: { project: Project; index: number }) {
   const navigate = useNavigate();
   return (
-    <Reveal key={project.slug} delay={index * 150} direction="up" once={false}>
+    <Reveal delay={index * 150} direction="up" once={false}>
       <div className="group">
         <Card
           className="overflow-hidden border border-border bg-card h-full group-hover:border-primary/40 transition-colors cursor-pointer"
           onClick={() => navigate(`/projects/${project.slug}`)}
           role="button"
           tabIndex={0}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate(`/projects/${project.slug}`) }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") navigate(`/projects/${project.slug}`);
+          }}
         >
           <div className="p-6 md:p-7 space-y-5">
             <div className="flex items-start justify-between gap-4">
@@ -124,7 +141,9 @@ function StandardProjectCard({ project, index }: { project: Project; index: numb
             )}
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
-                <Badge key={tag} variant="outline">{tag}</Badge>
+                <Badge key={tag} variant="outline">
+                  {tag}
+                </Badge>
               ))}
             </div>
             <div className="flex gap-3 pt-2">
@@ -132,8 +151,12 @@ function StandardProjectCard({ project, index }: { project: Project; index: numb
                 <Button asChild variant="default" size="default">
                   <Link
                     to={project.liveUrl}
-                    onClick={(e) => { e.stopPropagation(); }}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                    }}
                   >
                     <ExternalLink className="h-4 w-4" />
                     Try the Live Demo
@@ -146,8 +169,13 @@ function StandardProjectCard({ project, index }: { project: Project; index: numb
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => { e.stopPropagation(); trackEvent("case_study_click", { project: project.title, type: "github" }); }}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); } }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      trackEvent("case_study_click", { project: project.title, type: "github" });
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                    }}
                   >
                     <Github className="h-4 w-4" />
                     View on GitHub
@@ -162,7 +190,7 @@ function StandardProjectCard({ project, index }: { project: Project; index: numb
   );
 }
 
-export default function FeaturedVibeApps() {
+export default function TechnicalValidation() {
   const heroItems = displayProjects.filter((p) => p.tier === "hero");
   const restItems = displayProjects.filter((p) => p.tier !== "hero");
 
@@ -170,10 +198,13 @@ export default function FeaturedVibeApps() {
     <section id="projects" className="max-w-7xl mx-auto px-4 md:px-8">
       <Reveal once={false}>
         <Link to="/projects" className="block">
-          <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-10 tracking-tight hover:text-primary transition-colors">
-            featured work
+          <h2 className="text-4xl md:text-5xl font-medium text-foreground border-b-2 border-primary/30 pb-6 mb-4 tracking-tight hover:text-primary transition-colors">
+            technical validation
           </h2>
         </Link>
+        <p className="text-foreground/60 mb-10">
+          Selected builds that prove systems thinking in code.
+        </p>
       </Reveal>
       <div className="space-y-8">
         {heroItems.map((project) => (
