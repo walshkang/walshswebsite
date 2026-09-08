@@ -7,7 +7,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 ## Sprint Index
 
 - [x] **Sprint 00: Guardrail Pipeline & Branch Initialization**
-- [ ] **Sprint 01: CSS Token Primitives, Linter Config & Viewport Reset**
+- [x] **Sprint 01: CSS Token Primitives, Linter Config & Viewport Reset**
 - [ ] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
 - [ ] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
 - [ ] **Sprint 04: Kinetic State Switchgear & Split Panes**
@@ -59,9 +59,9 @@ Establish the foundational CSS token layer, neutralize Tailwind radius/shadow/tr
    - In `eslint.config.js`, add rules disallowing imports from `@radix-ui/*` and `lucide-react`.
 
 ### Verification Gate
-- [ ] `npm run build` succeeds with zero errors.
-- [ ] Dev server renders a blank paper canvas (`#F4F2EC`) with zero body scrollbars in both desktop and mobile viewports.
-- [ ] Attempting to use `rounded-md` or `transition-all` generates no CSS rules.
+- [x] `npm run build` succeeds with zero errors.
+- [x] Dev server renders a blank paper canvas (`#F4F2EC`) with zero body scrollbars in both desktop and mobile viewports.
+- [x] Attempting to use `rounded-md` or `transition-all` generates no CSS rules.
 
 ---
 

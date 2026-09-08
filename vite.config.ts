@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    // @ts-ignore
+    // @ts-expect-error vite-plugin-markdown typing export incompatibility
     markdown({ mode: ["html", "raw"] }),
     mode === 'development' &&
     componentTagger(),

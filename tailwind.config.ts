@@ -3,82 +3,52 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
+    "./index.html",
     "./src/**/*.{ts,tsx}",
   ],
-  prefix: "",
+  corePlugins: {
+    borderRadius: false,
+    boxShadow: false,
+    transitionProperty: false,
+  },
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
-      transitionTimingFunction: {
-        'standard': 'cubic-bezier(0.2, 0.8, 0.2, 1)'
-      },
-      transitionDuration: {
-        'enter-fast': '250ms',
-        'enter': '400ms',
-        'enter-slow': '700ms'
-      },
-      keyframes: {
-        ambient: {
-          '0%, 100%': { opacity: '0.15', transform: 'translateY(0px)' },
-          '50%': { opacity: '0.25', transform: 'translateY(-6px)' },
-        },
-      },
-      animation: {
-        ambient: 'ambient 2.5s ease-in-out infinite',
-      },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+        // Surfaces
+        "canvas-paper": "var(--canvas-paper)",
+        "surface-panel": "var(--surface-panel)",
+        "surface-inset": "var(--surface-inset)",
+        paper: "var(--canvas-paper)",
+        panel: "var(--surface-panel)",
+        inset: "var(--surface-inset)",
+
+        // Inks
+        "ink-primary": "var(--ink-primary)",
+        "ink-secondary": "var(--ink-secondary)",
+        "ink-muted": "var(--ink-muted)",
+        ink: {
+          DEFAULT: "var(--ink-primary)",
+          primary: "var(--ink-primary)",
+          secondary: "var(--ink-secondary)",
+          muted: "var(--ink-muted)",
         },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+
+        // Hairlines & Geometry
+        "border-hairline": "var(--border-hairline)",
+        "border-focus": "var(--border-focus)",
+        "crosshair-color": "var(--crosshair-color)",
+        crosshair: "var(--crosshair-color)",
+
+        // Tactical Signals
+        "signal-vermillion": "var(--signal-vermillion)",
+        "signal-cobalt": "var(--signal-cobalt)",
+        "signal-emerald": "var(--signal-emerald)",
       },
       fontFamily: {
-        sans: ["Geist", "Inter", "sans-serif"],
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 } satisfies Config;

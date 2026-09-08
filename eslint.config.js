@@ -5,7 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  { ignores: ["dist", "legacy/**"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -24,6 +24,26 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@radix-ui/*",
+                "@radix-ui",
+                "lucide-react",
+                "cmdk",
+                "vaul",
+                "@material-ui/*",
+                "@mui/*",
+              ],
+              message:
+                "External UI component libraries and icon packs are banned by AGENTS.md. Build from clean native semantic HTML primitives and SVG.",
+            },
+          ],
+        },
+      ],
     },
   }
 );

@@ -1,7 +1,6 @@
-// @ts-ignore
 import lastMileMd from "@/content/projects/last-mile.md?raw";
-// @ts-ignore
 import gradelineMd from "@/content/projects/gradeline.md?raw";
+
 
 export type ProjectTier = "hero" | "featured" | "experiment";
 

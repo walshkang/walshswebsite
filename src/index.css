@@ -1,320 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 40 20% 97%;
-    --foreground: 30 10% 20%;
-    --card: 40 20% 98%;
-    --card-foreground: 30 10% 20%;
-    --popover: 40 20% 98%;
-    --popover-foreground: 30 10% 20%;
-    --primary: 150 25% 55%;
-    --primary-foreground: 40 20% 98%;
-    --secondary: 40 15% 92%;
-    --secondary-foreground: 30 10% 25%;
-    --muted: 40 15% 94%;
-    --muted-foreground: 30 8% 50%;
-    --accent: 150 20% 75%;
-    --accent-foreground: 30 10% 20%;
-    --destructive: 0 60% 50%;
-    --destructive-foreground: 40 20% 98%;
-    --border: 40 15% 88%;
-    --input: 40 15% 90%;
-    --ring: 150 25% 55%;
-    --radius: 0.5rem;
-    
-    /* Transition tokens */
-    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    --transition-spring: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
+:root {
+  /* Surfaces */
+  --canvas-paper: #F4F2EC;
+  --surface-panel: #EBE8E0;
+  --surface-inset: #E2DFD6;
 
-  .dark {
-    --background: 30 10% 12%;
-    --foreground: 40 20% 92%;
-    --card: 30 10% 14%;
-    --card-foreground: 40 20% 92%;
-    --popover: 30 10% 14%;
-    --popover-foreground: 40 20% 92%;
-    --primary: 150 20% 60%;
-    --primary-foreground: 30 10% 12%;
-    --secondary: 30 8% 20%;
-    --secondary-foreground: 40 20% 85%;
-    --muted: 30 8% 18%;
-    --muted-foreground: 40 12% 60%;
-    --accent: 150 18% 40%;
-    --accent-foreground: 40 20% 92%;
-    --destructive: 0 60% 50%;
-    --destructive-foreground: 40 20% 92%;
-    --border: 30 8% 22%;
-    --input: 30 8% 22%;
-    --ring: 150 20% 60%;
-  }
+  /* Inks */
+  --ink-primary: #141312;
+  --ink-secondary: #42403B;
+  --ink-muted: #6E6B63;
 
-  body {
-    font-family: 'Geist', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    @apply bg-background text-foreground;
-  }
+  /* Hairlines & Geometry */
+  --border-hairline: #BCB8AA;
+  --border-focus: #141312;
+  --crosshair-color: #8C897F;
 
-  * {
-    @apply transition-colors duration-200;
-  }
+  /* Tactical Signals */
+  --signal-vermillion: #D92B19;
+  --signal-cobalt: #1B498F;
+  --signal-emerald: #1C6B48;
 
-  /* Reduced motion support */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  /* Typographic Scale */
-  h1 {
-    @apply text-4xl font-medium text-foreground;
-  }
-
-  h2 {
-    @apply text-2xl font-medium text-foreground;
-  }
-
-  p {
-    @apply text-base font-normal text-foreground;
-  }
-
-  small {
-    @apply text-sm font-normal text-muted-foreground;
-  }
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, "SF Mono", monospace;
 }
 
-@layer components {
-  /* Interactive elements */
-  .interactive {
-    @apply transition-all duration-200 ease-out;
-  }
-  
-  .interactive-smooth {
-    @apply transition-all duration-300 ease-out;
-  }
-  
-  .interactive-bounce {
-    transition: var(--transition-bounce);
-  }
-  
-  .hover-lift {
-    @apply transition-all duration-200 ease-out hover:translate-y-[-2px] hover:shadow-lg;
-  }
-  
-  .hover-scale {
-    @apply transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.98];
-  }
-  
-  .button-press {
-    @apply transition-all duration-150 ease-out active:scale-95 active:brightness-95;
-  }
-  
-  /* Advanced hover effects */
-  .hover-glow {
-    @apply transition-all duration-300 ease-out;
-  }
-  
-  .hover-glow:hover {
-    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.3));
-  }
-  
-  .hover-float {
-    @apply transition-all duration-500 ease-out;
-    animation: float 3s ease-in-out infinite;
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
+/* Absolute Viewport Lock */
+html, body {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
 
-  .animate-marquee {
-    animation: marquee 18s linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
-      animation: none;
-    }
-  }
-  
-  .hover-tilt {
-    @apply transition-transform duration-300 ease-out;
-  }
-  
-  .hover-tilt:hover {
-    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
-  }
-  
-  .hover-shimmer {
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .hover-shimmer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
-    transition: left 0.5s ease;
-  }
-  
-  .hover-shimmer:hover::before {
-    left: 100%;
-  }
-  
-  .hover-blur-less {
-    @apply transition-all duration-300 ease-out blur-[2px] hover:blur-none;
-  }
-  
-  .hover-brightness {
-    @apply transition-all duration-300 ease-out brightness-90 hover:brightness-100;
-  }
-
-  .prose-custom h1 {
-    @apply text-4xl font-medium text-foreground mb-6;
-  }
-  
-  .prose-custom h2 {
-    @apply text-2xl font-medium text-foreground mb-4 mt-8;
-  }
-  
-  .prose-custom p {
-    @apply text-base font-normal text-foreground mb-4;
-  }
-  
-  .prose-custom ul {
-    @apply list-disc pl-5 mb-4 text-foreground;
-  }
-  
-  .prose-custom ol {
-    @apply list-decimal pl-5 mb-4 text-foreground;
-  }
-  
-  .prose-custom li {
-    @apply mb-2;
-  }
-  
-  .prose-custom a {
-    @apply text-primary no-underline hover:underline transition-colors;
-  }
-  
-  .prose-custom code {
-    @apply bg-muted text-foreground px-1.5 py-0.5 rounded text-sm;
-  }
-  
-  .prose-custom pre {
-    @apply bg-muted text-foreground p-4 rounded mb-4 overflow-x-auto;
-  }
-  
-  .prose-custom strong {
-    @apply font-medium text-foreground;
-  }
-  
-  .prose-custom em {
-    @apply italic;
-  }
-
-  /* Additional heading rhythm */
-  .prose-custom h3 {
-    @apply text-xl font-medium text-foreground mt-8 mb-3;
-  }
-
-  .prose-custom h4 {
-    @apply text-lg font-medium text-foreground mt-6 mb-2;
-  }
-
-  /* List spacing and markers */
-  .prose-custom ul {
-    @apply list-disc pl-5 mb-4 text-foreground;
-  }
-  .prose-custom ol {
-    @apply list-decimal pl-5 mb-4 text-foreground;
-  }
-  .prose-custom li {
-    @apply mb-2 marker:text-accent;
-  }
-
-  /* Footnotes (remark-gfm) */
-  .prose-custom sup {
-    @apply text-xs align-super leading-none ml-0.5;
-  }
-  .prose-custom sup a {
-    @apply no-underline text-muted-foreground hover:text-foreground;
-  }
-  .prose-custom .footnotes {
-    @apply mt-10 pt-4 border-t border-border/40 text-sm text-foreground/80;
-  }
-  .prose-custom .footnotes ol {
-    @apply list-decimal pl-5 space-y-2;
-  }
-  .prose-custom .footnotes li {
-    @apply mb-2;
-  }
-  .prose-custom .footnotes a {
-    @apply text-primary hover:underline;
-  }
-
-  /* Optional niceties if present */
-  .prose-custom blockquote {
-    @apply border-l-4 border-border/60 pl-4 italic text-foreground/80 my-4;
-  }
-  .prose-custom hr {
-    @apply my-8 border-border/40;
-  }
-
-  /* Footnote highlight on hash navigation */
-  @keyframes footnote-highlight {
-    0% {
-      background-color: hsl(var(--accent) / 0.35);
-      box-shadow: 0 0 0 4px hsl(var(--accent) / 0.25) inset;
-    }
-    100% {
-      background-color: transparent;
-      box-shadow: 0 0 0 0 transparent inset;
-    }
-  }
-
-  @keyframes footnote-link-highlight {
-    0% {
-      background-color: hsl(var(--accent) / 0.35);
-    }
-    100% {
-      background-color: transparent;
-    }
-  }
-
-  .prose-custom .footnotes li {
-    scroll-margin-top: 5rem;
-  }
-
-  .prose-custom .footnotes li:target {
-    animation: footnote-highlight 1600ms ease-out 0s 1 both;
-    border-radius: 0.5rem;
-  }
-
-  .prose-custom .footnotes li:target a:not(.footnote-backref) {
-    animation: footnote-link-highlight 1600ms ease-out 0s 1 both;
-    border-radius: 0.25rem;
-    padding: 0.05rem 0.25rem;
-  }
+/* Hard Negative Constraints: Razor-sharp corners, zero box-shadow, zero easing/transitions */
+*, *::before, *::after {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  transition: 0ms !important;
+  transition-duration: 0ms !important;
 }
