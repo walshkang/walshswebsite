@@ -1,45 +1,42 @@
-# Walsh Kang portfolio — design & build rules
+# Walsh Kang Portfolio — Design & Build Rules
 
-Design reference for [walshswebsite](https://www.walshkang.com): a React 18 + TypeScript + Vite + Tailwind + shadcn/ui personal site for **GTM Engineer & Product Strategist** positioning.
+Design reference for [walshswebsite](https://www.walshkang.com): a high-performance personal site embodying a **Modern Swiss Cartographic Atlas meets Federal Dispatch Chassis** for **GTM Engineer & Product Strategist** positioning.
 
 **When docs conflict, code and shipped copy win over README.**
 
 ---
 
-## Product intent
+## 1. Product Intent & Spatial Posture
 
-The site is a **credibility stack**, not a generic landing template. Lead with the GTM thesis (hero + blueprints), then proof (projects + outcomes), then context (skills, journey, contact).
+The site is a **mechanical credibility chassis**, not a generic landing page or consumer SaaS template. It fuses high-density information architecture, Swiss cartographic discipline, and federal dispatch hardware aesthetics.
 
-The organic blob portrait in the hero is a visual motif — not the page's primary message. Positioning comes from `index.html` and `HeroPM.tsx`.
+### Spatial Posture
+- **Absolute Viewport Lock:** `100vw`, `100vh` (desktop) and `100dvh` (mobile). Zero body-level vertical page scrolling.
+- **Visual Boundaries:** Strict 1px hairline rules (`var(--border-hairline)`), crosshair vertex intersections (`+`).
+- **Kinetic Switchgear:** Instant 0ms layout swaps across 4 operational states without unmounting the persistent WebGL map canvas.
 
 ---
 
-## 1. Source of truth (no invented content)
+## 2. Source of Truth (No Invented Content)
 
 Pull all user-facing text from existing sources only:
 
 | What | Where |
-|------|--------|
+| :--- | :--- |
 | Title, meta, JSON-LD | `index.html` |
-| Hero name, role, thesis | `src/components/HeroPM.tsx` |
-| Section order & about copy | `src/pages/SinglePage.tsx` |
-| GTM frameworks | `src/content/data/blueprints.ts` |
+| GTM Frameworks & Blueprints | `src/content/data/blueprints.ts` |
 | Projects (slug, tier, tagline, tags, outcomes, URLs) | `src/content/data/projects.ts` |
 | Case study body | `src/content/projects/*.md` (imported via `?raw` in `projects.ts`) |
-| Career timeline | `src/content/data/experience.ts` |
-| Skills groups | `src/components/Skills.tsx` (inline arrays) |
-| CTA copy | `src/components/ContactCTA.tsx`, hero buttons in `HeroPM.tsx` |
+| Career timeline & institutions | `src/content/data/experience.ts` |
+| Skills inventory | `src/components/Skills.tsx` (inline arrays) |
 | Analytics event names | `src/lib/analytics.ts` — only use defined `AnalyticsEvent` values |
 
-### Hard rules
-
+### Hard Rules
 - No placeholder lorem, no generic “portfolio” filler, no new product names or metrics.
 - If it isn't in those files (or assets they reference), it doesn't appear in the UI.
 
-### Terminology to preserve
-
+### Terminology to Preserve
 Use exact casing where shown:
-
 - *GTM Engineer & Product Strategist*
 - *go-to-market*
 - *value architecture*
@@ -57,226 +54,118 @@ Use exact casing where shown:
 
 ---
 
-## 2. Information architecture
+## 3. Information Architecture: The 4-State Kinetic Switchgear
 
-### Credibility stack (home page)
+Navigation operates via keyboard shortcuts (`1`–`4`, `Esc`) and the bottom command dock:
 
-Section order in `SinglePage.tsx`:
+### `01 // ENGINE` (Primary Operating Theater)
+- **100% Map Viewport:** Persistent MapLibre GL JS canvas rendering the NYC Tactical Grid.
+- **Docked Departure Matrix:** Pinned to bottom-right corner (380px wide). Monospace tabular matrix tracking live project telemetry:
+  - `LINE`: Project / System Identifier (e.g. `SYS-01 // VAL`)
+  - `DESTINATION`: Target Enterprise / Buying Center
+  - `STATUS`: Deployment date & status (`ACTIVE`, `DEPLOYED // 2024`)
+  - `METRIC`: Core validation proof (`+180% NRR`, `$4.2M ARR`)
+- **Reactive Jump:** Clicking any row triggers a camera `flyTo()` to the associated project node.
 
-1. **Hero** — positioning + organic blob portrait + outline CTAs (résumé, LinkedIn, GitHub)
-2. **Outcome band** — logo marquee from `experience.ts` institutions (`OutcomeBand.tsx`, `animate-marquee`)
-3. **Enterprise GTM blueprints** — accordion cards (`EnterpriseGTMBlueprints.tsx`, `#blueprints`)
-4. **Technical validation** — project proof (`TechnicalValidation.tsx`, `#projects`)
-5. **Growth & value stack** — three labeled skill columns (`Skills.tsx`)
-6. **About / journey** — narrative + `experiences[]` grid with logos, `DateBadge`, tags (`experience.ts`)
-7. **Contact** — gradient CTA band (`ContactCTA.tsx`)
+### `02 // THESIS` (Editorial Strategy Drawer)
+- **Layout:** Left 45% drawer (`border-right: 1px solid var(--border-hairline)`), right 55% map.
+- **Content:** GTM blueprints and enterprise positioning essays from `blueprints.ts`.
+- **Typography:** 68ch max line length, single-column Swiss typography, custom 1px progress indicator.
 
-Gradient dividers separate blueprints → validation and skills → about.
+### `03 // DOSSIER` (Tabular Proof Ledger)
+- **Layout:** Left 55% drawer, right 45% map.
+- **Content:** Two-column tabular ledger combining:
+  - Career timeline & institutional affiliations (`experience.ts`)
+  - Full project proof inventory (`projects.ts`)
+  - Skills inventory (`Skills.tsx`)
+  - Terminal card: `[TRANSMIT // INBOUND]` with direct contact and calendar endpoints.
 
-### Data shapes drive layout
+### `04 // FIELD LOG` (Technical Monograph Reader)
+- **Layout:** Full-width distraction-free monograph reader overlaying the theater.
+- **Content:** Left index sidebar listing case study slugs, rendering raw Markdown files (`src/content/projects/*.md`) with unadorned 1px hairline rules.
 
-**Blueprint** (`blueprints.ts`):
+---
 
-```ts
-interface Blueprint {
-  slug: string;
-  title: string;
-  problem: string;
-  frameworks: string[];  // expandable accordion content
-  proofLine: string;
-  tags: string[];
+## 4. Visual System & Design Tokens
+
+### Token Palette
+
+```css
+:root {
+  /* Surfaces */
+  --canvas-paper: #F4F2EC;
+  --surface-panel: #EBE8E0;
+  --surface-inset: #E2DFD6;
+
+  /* Inks */
+  --ink-primary: #141312;
+  --ink-secondary: #42403B;
+  --ink-muted: #6E6B63;
+
+  /* Hairlines & Geometry */
+  --border-hairline: #BCB8AA;
+  --border-focus: #141312;
+  --crosshair-color: #8C897F;
+
+  /* Tactical Signals */
+  --signal-vermillion: #D92B19;
+  --signal-cobalt: #1B498F;
+  --signal-emerald: #1C6B48;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, "SF Mono", monospace;
 }
 ```
 
-**Project** (`projects.ts`):
-
-```ts
-type ProjectTier = "hero" | "featured" | "experiment";
-
-interface Project {
-  slug: string;
-  title: string;
-  tier: ProjectTier;
-  date: string;
-  tagline: string;
-  description: string;
-  coverImage?: string;
-  videoUrl?: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  caseStudyMd?: string;
-  tags: string[];
-  outcomes?: string[];
-}
-```
-
-- **Hero** tier: full-width card with embedded video
-- **Featured** tier: grid cards
-- **Experiment** tier: available on `/projects` index, not home hero grid
-
-### Routes
-
-From `App.tsx` — do not add routes without a router entry:
-
-| Path | Page |
-|------|------|
-| `/` | `SinglePage` |
-| `/resume` | `Resume` |
-| `/projects` | `ProjectIndex` |
-| `/projects/:slug` | `ProjectDetail` |
-| `/demo/transit-spoke` | `TransitSpokeDemo` |
-
-Do not resurrect README routes (`/media`, `/about`) unless they exist in `App.tsx`.
+### Negative Constraints (Strict Invariants)
+1. **0px Border Radius:** `border-radius: 0px !important;` on all elements. No rounded cards, chips, buttons, or inputs.
+2. **No Box Shadows:** `box-shadow: none !important;` exclusively. Visual layering is achieved via hairlines and surface contrast.
+3. **0ms Transitions:** `transition: 0ms` or `transition: none` exclusively. Panes snap instantaneously.
+4. **No Frosted Glass:** `backdrop-filter: blur()` is strictly prohibited.
+5. **No External Component Libraries:** Build from clean native HTML/SVG elements. No Radix, Shadcn, or Lucide defaults.
 
 ---
 
-## 3. Visual system
+## 5. Viewport Chrome & Perimeter Geometry
 
-Inherit tokens and patterns from the codebase — do not introduce a parallel design system.
-
-### Colors & radius
-
-From `src/index.css` (`:root` / `.dark` HSL variables):
-
-- Warm neutrals for background/foreground
-- Green `primary` ~150°
-- `--radius: 0.5rem`
-
-Use semantic tokens: `bg-background`, `text-foreground`, `border-border`, `text-primary`, etc. Avoid hardcoded hex except where noted below.
-
-### Tailwind mapping
-
-From `tailwind.config.ts`:
-
-- Container max width: `1400px` (`2xl` breakpoint)
-- Font: `font-sans` → Geist (fallback Inter)
-- Colors map to CSS variables via `hsl(var(--*))`
-- Custom animation: `animate-ambient`
-
-### Typography
-
-- **Font:** Geist 300–600 (loaded in `index.css`)
-- **Base scale** (`index.css`): `h1` text-4xl, `h2` text-2xl
-- **Section titles:** lowercase + `border-b-2 border-primary/30` + `text-4xl md:text-5xl font-medium tracking-tight`
-- **Hero:** `text-5xl md:text-6xl font-bold` with gradient name treatment
-
-### Layout
-
-- Content width: `max-w-7xl mx-auto px-4 md:px-8`
-- Section spacing: `py-16 md:py-24` (hero uses tighter `py-10 md:py-14`)
-- Cards: `border border-border bg-card`, hover `hover:border-primary/40`
-
-### Components
-
-shadcn/ui under `src/components/ui/` — compose via existing section components before adding primitives:
-
-- `Card`, `Badge`, `Button`, `Accordion`, `AspectRatio`
-- Section wrappers: `HeroPM`, `OutcomeBand`, `EnterpriseGTMBlueprints`, `TechnicalValidation`, `Skills`, `ContactCTA`
-- Utilities: `Reveal`, `DateBadge`, `PageLayout`
-
-### Motion
-
-- **Reveal:** IntersectionObserver, `duration-700`, directions `up` / `left` / `right`
-- Prefix interactive motion with `motion-safe:`
-- `prefers-reduced-motion` rules in `index.css` disable animations globally
-- Reuse utility classes from `index.css`:
-  - `hover-lift`, `hover-glow`, `hover-float`, `hover-tilt`, `hover-shimmer`
-  - `animate-marquee` (18s, disabled under reduced motion)
-  - `animate-ambient`
-
-### Dark / light mode
-
-`next-themes` via `ThemeToggle`. Always use semantic color tokens so both modes work without per-component overrides.
-
-### Navbar exception
-
-`Navbar.tsx` uses an intentional emerald gradient bar (`from-emerald-950 via-emerald-900 to-emerald-950`) with mouse-tracking glow. Do not flatten it to theme tokens without explicit request.
-
-### Hero portrait
-
-Organic blob via inline `borderRadius` on the hero image in `HeroPM.tsx` — not a separate asset treatment. Image uses `loading="eager"` and `fetchPriority="high"`.
+- **Top Telemetry Rail:** Fixed 28px height, `border-bottom: 1px solid var(--border-hairline)`:
+  - Left: `[SYSTEM RUNTIME // OPERATIONAL]` (10px JetBrains Mono)
+  - Center: Dynamic coordinates readout (`LAT 40.7484° N // LON 73.9857° W`)
+  - Right: Direct action links (`[RÉSUMÉ.PDF]`, `[LINKEDIN]`, `[GITHUB]`) and a 6px × 6px emerald pulse indicator (`#1C6B48`).
+- **Bottom Command Dock:** Fixed 36px height, `border-top: 1px solid var(--border-hairline)`:
+  - 4 mode triggers: `01 // ENGINE`, `02 // THESIS`, `03 // DOSSIER`, `04 // FIELD LOG`.
+  - Active/hover state: Instant color inversion (background: `var(--ink-primary)`, text: `var(--canvas-paper)`).
+- **Operating Theater:** Height `calc(100vh - 64px)`, relative container framed by 10px monospace vertex crosshairs (`+`) at the corners.
 
 ---
 
-## 4. Implementation conventions
+## 6. Cartographic Engine (MapLibre GL JS)
 
-### Paths & imports
-
-- Path alias: `@/` → `src/`
-
-### Adding content
-
-- **Frameworks:** extend `src/content/data/blueprints.ts`
-- **Projects:** extend `src/content/data/projects.ts` + add markdown under `src/content/projects/` with `?raw` import
-- **Experience:** extend `src/content/data/experience.ts`
-- **Skills:** edit inline arrays in `Skills.tsx`
-
-### Project CTAs
-
-Respect optional URL fields on each project:
-
-- `liveUrl` → “Try the Live Demo”
-- `githubUrl` → “View on GitHub”
-- `videoUrl` → embedded player on hero cards
-
-Track interactions with `trackEvent()` using only these event names:
-
-```ts
-type AnalyticsEvent =
-  | "resume_click"
-  | "email_click"
-  | "linkedin_click"
-  | "github_click"
-  | "case_study_click"
-  | "scroll_depth";
-```
-
-### Case study prose
-
-Render markdown with `prose-custom` classes defined in `index.css`.
-
-### Accessibility
-
-- Keyboard navigation on clickable project cards (`role="button"`, `tabIndex`, `onKeyDown`)
-- `aria-label` on marquee (`OutcomeBand.tsx`)
-- Lazy-load non-hero media
-- Reduced-motion support on all animations
+- **Canvas Placement:** Mounted persistently at `z-index: 1`, covering 100% of the operating theater.
+- **Focal Hub:** NYC Tactical Grid centered at `[-73.985, 40.748]` at zoom 12.5.
+- **Cartographic Styling:**
+  - Landmass fill: `#F4F2EC`
+  - Waterway fill: `#E2DFD6`
+  - Road / grid hairlines: `1px solid #BCB8AA`
+  - Transit lines: `#D92B19` (vermillion) and `#1B498F` (cobalt)
+  - Tactical crosshair markers: NYU Stern (Washington Square), Deloitte (Midtown), Fiserv, Julius Education.
+- **Data Source:** Offline, self-contained vector GeoJSON/PMTiles bundled in `public/` (zero external API keys or billable tokens).
 
 ---
 
-## 5. Pre-ship checklist
+## 7. Mobile Architecture (`<768px`)
 
-Before merging or deploying:
-
-- [ ] Every string traceable to a source file in §1
-- [ ] Section order matches credibility stack (or change is intentional and documented)
-- [ ] Tokens and components match existing files — no parallel design system
-- [ ] README claims verified against `App.tsx` and `SinglePage.tsx`
-- [ ] `npm run build` passes
-- [ ] No new routes without a router entry in `App.tsx`
+- **Viewport Lock:** `100dvh` to eliminate mobile browser navigation bar clipping.
+- **Touch Hitboxes:** Minimum 44px padded touch targets across all rail and dock triggers.
+- **Full-Height Snap Sheets:** Modes 02, 03, and 04 snap up as full-height sheets (`calc(100dvh - 64px)`), completely covering the theater with a 1px mechanical handle bar.
+- **Collapsible Departure Drawer:** In Mode 01 on mobile, the 380px Departure Matrix collapses into an expandable bottom drawer.
 
 ---
 
-## 6. Key file map
+## 8. Automated Guardrails & Verification
 
-```
-index.html                          # Meta, OG, JSON-LD
-src/App.tsx                         # Routes
-src/pages/SinglePage.tsx            # Home section order + about copy
-src/pages/ProjectIndex.tsx          # All projects
-src/pages/ProjectDetail.tsx         # Case study detail
-src/components/HeroPM.tsx           # Hero positioning + portrait
-src/components/OutcomeBand.tsx      # Institution marquee
-src/components/EnterpriseGTMBlueprints.tsx
-src/components/TechnicalValidation.tsx
-src/components/Skills.tsx
-src/components/ContactCTA.tsx
-src/components/Navbar.tsx           # Emerald gradient nav
-src/content/data/blueprints.ts
-src/content/data/projects.ts
-src/content/data/experience.ts
-src/content/projects/*.md
-src/index.css                       # Tokens, motion, prose-custom
-tailwind.config.ts                  # Tailwind extensions
-src/lib/analytics.ts                # Event names
-```
+Every pull request or task execution must satisfy:
+1. `npm run lint` passes without disallowed utility classes or banned imports.
+2. `npm run build` generates a clean TypeScript/Vite bundle.
+3. DOM inspection confirms `border-radius: 0px` and `box-shadow: none` across all rendered nodes.
