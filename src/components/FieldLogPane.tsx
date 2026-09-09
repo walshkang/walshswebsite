@@ -31,10 +31,22 @@ export const FieldLogPane: React.FC<FieldLogPaneProps> = ({
       aria-label="Mode 04: Field Log Monograph Reader"
       className="absolute inset-0 w-full h-full flex flex-col bg-canvas-paper z-20 box-border select-none overflow-hidden"
     >
+      {/* 1px Mechanical Handle Bar for Mobile Snap Sheet */}
+      <div
+        id="fieldlog-handle-bar"
+        role="button"
+        tabIndex={0}
+        onClick={onClose}
+        aria-label="Snap sheet down // Return to Engine"
+        className="md:hidden relative flex items-center justify-center w-full h-[18px] min-h-[18px] bg-surface-panel border-b border-border-hairline flex-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
+      >
+        <div className="w-10 h-[1px] bg-ink-muted pointer-events-none" />
+      </div>
+
       {/* 28px Fixed Sub-Rail Header */}
       <header className="flex items-center justify-between h-[28px] min-h-[28px] max-h-[28px] px-3 bg-surface-panel border-b border-border-hairline font-mono text-[10px] text-ink-primary tracking-wider leading-none flex-none">
         <div className="flex items-center gap-2 truncate">
-          <span className="font-semibold text-ink-primary">
+          <span className="font-semibold text-ink-primary truncate">
             [ 04 // FIELD LOG: TECHNICAL MONOGRAPHS ]
           </span>
           {activeProject && (
@@ -43,7 +55,7 @@ export const FieldLogPane: React.FC<FieldLogPaneProps> = ({
             </span>
           )}
         </div>
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <span className="tabular-nums text-ink-muted text-[9.5px] hidden md:inline">
             {projects.length} MONOGRAPHS CATALOGUED
           </span>
@@ -51,7 +63,7 @@ export const FieldLogPane: React.FC<FieldLogPaneProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Return to Engine"
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
           >
             [ESC // ENGINE]
           </button>
@@ -124,7 +136,7 @@ export const FieldLogPane: React.FC<FieldLogPaneProps> = ({
         {/* Right Reader Pane */}
         <main
           id="field-log-reader"
-          className="flex-1 h-full overflow-y-auto p-6 md:p-10 lg:p-14 select-text bg-canvas-paper"
+          className="flex-1 h-full overflow-y-auto p-4 sm:p-6 md:p-10 lg:p-14 select-text bg-canvas-paper"
         >
           {activeProject ? (
             <div className="max-w-[76ch] mx-auto space-y-8 font-sans text-ink-primary">

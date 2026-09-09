@@ -19,25 +19,37 @@ export const DossierPane: React.FC<DossierPaneProps> = ({
       aria-label="Mode 03: Dossier & Tabular Proof Ledger"
       className="relative w-full h-full flex flex-col bg-canvas-paper border-r border-border-hairline z-10 box-border select-none overflow-hidden"
     >
+      {/* 1px Mechanical Handle Bar for Mobile Snap Sheet */}
+      <div
+        id="dossier-handle-bar"
+        role="button"
+        tabIndex={0}
+        onClick={onClose}
+        aria-label="Snap sheet down // Return to Engine"
+        className="md:hidden relative flex items-center justify-center w-full h-[18px] min-h-[18px] bg-surface-panel border-b border-border-hairline flex-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
+      >
+        <div className="w-10 h-[1px] bg-ink-muted pointer-events-none" />
+      </div>
+
       {/* 28px Fixed Sub-Rail Header */}
       <div className="flex items-center justify-between h-[28px] min-h-[28px] max-h-[28px] px-3 bg-surface-panel border-b border-border-hairline font-mono text-[10px] text-ink-primary tracking-wider leading-none flex-none">
         <div className="flex items-center gap-2 truncate">
-          <span className="font-semibold text-ink-primary">
+          <span className="font-semibold text-ink-primary truncate">
             [ 03 // DOSSIER: LEDGER & CAPABILITIES ]
           </span>
           <span className="text-ink-muted hidden sm:inline">
             // TABULAR PROOF LEDGER
           </span>
         </div>
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <span className="tabular-nums text-ink-muted text-[9.5px]">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <span className="tabular-nums text-ink-muted text-[9.5px] hidden sm:inline">
             {experiences.length} ROLES // {projects.length} PROJECTS
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Return to Engine"
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
           >
             [ESC // MAP]
           </button>
@@ -45,7 +57,7 @@ export const DossierPane: React.FC<DossierPaneProps> = ({
       </div>
 
       {/* Scrollable Tabular Ledger Body */}
-      <div className="flex-1 overflow-y-auto px-5 py-6 md:px-7 md:py-8 space-y-10 select-text font-sans text-ink-primary">
+      <div className="flex-1 overflow-y-auto px-4 py-5 md:px-7 md:py-8 space-y-8 md:space-y-10 select-text font-sans text-ink-primary">
         {/* Intro Monograph Header */}
         <section className="space-y-2 max-w-[68ch]">
           <div className="font-mono text-[10px] uppercase text-signal-cobalt tracking-widest font-semibold">

@@ -24,17 +24,29 @@ export const ThesisPane: React.FC<ThesisPaneProps> = ({ onClose }) => {
       aria-label="Mode 02: Thesis & GTM Blueprints"
       className="relative w-full h-full flex flex-col bg-canvas-paper border-r border-border-hairline z-10 box-border select-none overflow-hidden"
     >
+      {/* 1px Mechanical Handle Bar for Mobile Snap Sheet */}
+      <div
+        id="thesis-handle-bar"
+        role="button"
+        tabIndex={0}
+        onClick={onClose}
+        aria-label="Snap sheet down // Return to Engine"
+        className="md:hidden relative flex items-center justify-center w-full h-[18px] min-h-[18px] bg-surface-panel border-b border-border-hairline flex-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
+      >
+        <div className="w-10 h-[1px] bg-ink-muted pointer-events-none" />
+      </div>
+
       {/* 28px Fixed Sub-Rail Header */}
       <div className="flex items-center justify-between h-[28px] min-h-[28px] max-h-[28px] px-3 bg-surface-panel border-b border-border-hairline font-mono text-[10px] text-ink-primary tracking-wider leading-none flex-none">
         <div className="flex items-center gap-2 truncate">
-          <span className="font-semibold text-ink-primary">
+          <span className="font-semibold text-ink-primary truncate">
             [ 02 // THESIS: GTM BLUEPRINTS ]
           </span>
           <span className="text-ink-muted hidden sm:inline">
             // VALUE ARCHITECTURE
           </span>
         </div>
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <span className="tabular-nums text-ink-muted text-[9.5px]">
             {scrollProgress.toFixed(0)}% READ
           </span>
@@ -42,7 +54,7 @@ export const ThesisPane: React.FC<ThesisPaneProps> = ({ onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Return to Engine"
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
           >
             [ESC // MAP]
           </button>
@@ -66,7 +78,7 @@ export const ThesisPane: React.FC<ThesisPaneProps> = ({ onClose }) => {
       {/* Scrollable Single-Column Swiss Editorial Content */}
       <div
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-5 py-6 md:px-7 md:py-8 space-y-10 select-text font-sans text-ink-primary"
+        className="flex-1 overflow-y-auto px-4 py-5 md:px-7 md:py-8 space-y-8 md:space-y-10 select-text font-sans text-ink-primary"
       >
         {/* Thesis Header Monograph */}
         <section className="space-y-3 max-w-[68ch]">

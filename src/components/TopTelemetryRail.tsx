@@ -14,8 +14,8 @@ export const TopTelemetryRail: React.FC<TopTelemetryRailProps> = ({
       className="relative flex items-center justify-between w-full h-[28px] min-h-[28px] max-h-[28px] flex-none px-3 bg-surface-panel text-ink-primary border-b border-border-hairline font-mono text-[10px] leading-none select-none z-30 box-border"
     >
       {/* Left: System Runtime Status */}
-      <div className="flex items-center gap-2 flex-shrink-0">
-        <span className="font-medium tracking-wider text-ink-primary">
+      <div className="flex items-center gap-2 min-w-0 flex-shrink mr-2">
+        <span className="font-medium tracking-wider text-ink-primary truncate max-w-[125px] min-[400px]:max-w-none">
           [SYSTEM RUNTIME // OPERATIONAL]
         </span>
       </div>
@@ -26,14 +26,14 @@ export const TopTelemetryRail: React.FC<TopTelemetryRailProps> = ({
       </div>
 
       {/* Right: Quick Action Links & Emerald Status Indicator */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        <nav aria-label="Quick Links" className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <nav aria-label="Quick Links" className="flex items-center gap-1.5 sm:gap-2">
           <a
             href="/Walsh-Kang-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("resume_click")}
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-tight sm:tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
             title="Download Résumé PDF"
           >
             [RÉSUMÉ.PDF]
@@ -43,7 +43,7 @@ export const TopTelemetryRail: React.FC<TopTelemetryRailProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("linkedin_click")}
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-tight sm:tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
             title="LinkedIn Profile"
           >
             [LINKEDIN]
@@ -53,7 +53,7 @@ export const TopTelemetryRail: React.FC<TopTelemetryRailProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("github_click")}
-            className="text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-wider transition-none cursor-pointer"
+            className="relative flex items-center text-ink-primary hover:bg-ink-primary hover:text-canvas-paper px-1 py-0.5 tracking-tight sm:tracking-wider transition-none cursor-pointer after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-['']"
             title="GitHub Profile"
           >
             [GITHUB]

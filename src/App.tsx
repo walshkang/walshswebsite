@@ -24,18 +24,18 @@ export const App: React.FC = () => {
   return (
     <main
       id="chassis-root"
-      className="w-screen h-screen max-h-[100dvh] flex flex-col bg-canvas-paper text-ink-primary overflow-hidden select-none"
+      className="w-full max-w-[100vw] h-[100dvh] min-h-[100dvh] max-h-[100dvh] flex flex-col bg-canvas-paper text-ink-primary overflow-hidden select-none"
     >
       {/* 28px Fixed Top Telemetry Rail */}
       <TopTelemetryRail coordinates={coordinates} />
 
-      {/* calc(100vh - 64px) Operating Theater with persistent MapLibre canvas & kinetic switchgear drawers */}
+      {/* calc(100dvh - 64px) Operating Theater with persistent MapLibre canvas & kinetic switchgear drawers */}
       <OperatingTheater>
-        {/* Mode 02 // THESIS Drawer: Left 45% */}
+        {/* Mode 02 // THESIS Drawer: Left 45% on desktop, full-height snap sheet over map on mobile */}
         {activeMode === "02" && (
           <div
             id="drawer-thesis-container"
-            className="w-full md:w-[45%] h-full flex-none z-10"
+            className="absolute inset-0 w-full h-full z-10 md:relative md:inset-auto md:w-[45%] md:h-full flex-none"
           >
             <ThesisPane
               onClose={() => setMode("01")}
@@ -47,11 +47,11 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Mode 03 // DOSSIER Drawer: Left 55% */}
+        {/* Mode 03 // DOSSIER Drawer: Left 55% on desktop, full-height snap sheet over map on mobile */}
         {activeMode === "03" && (
           <div
             id="drawer-dossier-container"
-            className="w-full md:w-[55%] h-full flex-none z-10"
+            className="absolute inset-0 w-full h-full z-10 md:relative md:inset-auto md:w-[55%] md:h-full flex-none"
           >
             <DossierPane
               onClose={() => setMode("01")}
@@ -71,17 +71,17 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Persistent WebGL MapLibre Canvas: Always mounted at z-index: 1 */}
+        {/* Persistent WebGL MapLibre Canvas: Always mounted and rendered at z-index: 1 */}
         <div
           id="theater-map-section"
-          className={`h-full relative overflow-hidden transition-none ${
+          className={`h-full relative overflow-hidden transition-none w-full ${
             activeMode === "01"
-              ? "w-full flex-1"
+              ? "flex-1"
               : activeMode === "02"
-              ? "hidden md:block md:w-[55%] md:flex-1"
+              ? "md:w-[55%] md:flex-1"
               : activeMode === "03"
-              ? "hidden md:block md:w-[45%] md:flex-1"
-              : "w-full flex-1"
+              ? "md:w-[45%] md:flex-1"
+              : "flex-1"
           }`}
         >
           <MapTheater
@@ -89,7 +89,7 @@ export const App: React.FC = () => {
             onCoordinateChange={setCoordinates}
           />
 
-          {/* Departure Matrix HUD: Docked in bottom-right corner during 01 // ENGINE */}
+          {/* Departure Matrix HUD: Docked in bottom-right corner or mobile expandable drawer during 01 // ENGINE */}
           {activeMode === "01" && (
             <DepartureMatrix
               activeEntryId={selectedEntry?.id}

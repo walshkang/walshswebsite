@@ -11,7 +11,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 - [x] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
 - [x] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
 - [x] **Sprint 04: Kinetic State Switchgear & Split Panes**
-- [ ] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
+- [x] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
 - [ ] **Sprint 06: Visual Regression & Performance QA**
 
 ---
@@ -165,9 +165,9 @@ Adapt the locked mechanical chassis for mobile viewports (`<768px`) with `100dvh
    - On mobile, collapse the 380px Departure Matrix into an expandable bottom HUD drawer in State 01.
 
 ### Verification Gate
-- [ ] Mobile viewports (tested at 375px and 390px) have zero horizontal overflow.
-- [ ] Bottom dock buttons are comfortably tapable with thumb reach.
-- [ ] Switching states on mobile slides up full-height sheet cleanly over the map.
+- [x] Mobile viewports (tested at 375px and 390px) have zero horizontal overflow.
+- [x] Bottom dock buttons are comfortably tapable with thumb reach.
+- [x] Switching states on mobile slides up full-height sheet cleanly over the map.
 
 ---
 

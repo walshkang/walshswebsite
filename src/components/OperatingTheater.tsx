@@ -8,7 +8,7 @@ export const OperatingTheater: React.FC<OperatingTheaterProps> = ({ children }) 
   return (
     <section
       id="operating-theater"
-      className="relative w-full h-[calc(100vh-64px)] max-h-[calc(100dvh-64px)] flex-1 overflow-hidden bg-canvas-paper border-x border-border-hairline select-none box-border"
+      className="relative w-full h-[calc(100dvh-64px)] min-h-[calc(100dvh-64px)] max-h-[calc(100dvh-64px)] flex-1 overflow-hidden bg-canvas-paper border-x border-border-hairline select-none box-border"
     >
       {/* Monospace Vertex Crosshairs (+) at Outer Frame Corners */}
       <div
