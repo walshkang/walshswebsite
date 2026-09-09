@@ -10,7 +10,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 - [x] **Sprint 01: CSS Token Primitives, Linter Config & Viewport Reset**
 - [x] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
 - [x] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
-- [ ] **Sprint 04: Kinetic State Switchgear & Split Panes**
+- [x] **Sprint 04: Kinetic State Switchgear & Split Panes**
 - [ ] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
 - [ ] **Sprint 06: Visual Regression & Performance QA**
 
@@ -143,9 +143,9 @@ Build the 0ms keyboard switchgear (`1`–`4`, `Esc`), URL synchronizer, and spli
    - Distraction-free markdown reader with unadorned 1px hairline separators.
 
 ### Verification Gate
-- [ ] Toggling between `1`–`4` snaps layouts immediately (0ms transition) without reloading or flickering the MapLibre canvas.
-- [ ] Pressing `Esc` from any pane snaps back to `01 // ENGINE`.
-- [ ] Browser back/forward navigation updates active pane in sync with the URL.
+- [x] Toggling between `1`–`4` snaps layouts immediately (0ms transition) without reloading or flickering the MapLibre canvas.
+- [x] Pressing `Esc` from any pane snaps back to `01 // ENGINE`.
+- [x] Browser back/forward navigation updates active pane in sync with the URL.
 
 ---
 

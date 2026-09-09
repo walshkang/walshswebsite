@@ -1,6 +1,6 @@
 import lastMileMd from "@/content/projects/last-mile.md?raw";
 import gradelineMd from "@/content/projects/gradeline.md?raw";
-
+import acercaMd from "@/content/projects/acerca.md?raw";
 
 export type ProjectTier = "hero" | "featured" | "experiment";
 
@@ -56,6 +56,24 @@ export const projects: Project[] = [
       "Grades entire assignment batches in minutes with structured, schema-enforced Gemini calls.",
       "Produces annotated PDFs plus Brightspace-ready CSVs, diagnostics, and review queues for every run.",
       "Enforces a REVIEW_REQUIRED band when confidence drops, routing edge cases into a local review web app instead of silently assigning grades.",
+    ],
+  },
+  {
+    slug: "acerca",
+    title: "acerca",
+    tier: "featured",
+    date: "2026",
+    tagline:
+      "Logic Over Magic — Building a Travel Planner That Earns Trust.",
+    description:
+      "A travel planning architecture built on the premise that trust comes from predictability. Features frozen entity contracts, deterministic OSRM routing, human-in-the-loop AI verification gates, and compact day-grid scheduling across 130+ commits.",
+    githubUrl: "https://github.com/walshkang/acerca",
+    caseStudyMd: acercaMd,
+    tags: ["React", "TypeScript", "OSRM", "MapLibre", "Deterministic Workflows", "AI Systems"],
+    outcomes: [
+      "Enriches place entities once and freezes them in the database to guarantee zero data drift across sessions.",
+      "Verification gate pattern: AI proposes, human previews, system commits—keeping LLM output strictly advisory.",
+      "Replaced unstructured kanban with deterministic day-grid scheduling, reinforced by real transit vector overlays.",
     ],
   },
 ];

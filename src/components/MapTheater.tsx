@@ -190,14 +190,22 @@ export const MapTheater: React.FC<MapTheaterProps> = ({
 
     map.on("move", updateCoordinates);
 
-    // Window resize observer
+    // Resize observer for container dimension shifts (e.g. split drawer swaps)
     const handleResize = () => {
       map.resize();
     };
     window.addEventListener("resize", handleResize);
 
+    const resizeObserver = new ResizeObserver(() => {
+      map.resize();
+    });
+    if (mapContainerRef.current) {
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
       window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
       map.remove();

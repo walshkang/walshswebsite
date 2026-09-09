@@ -44,7 +44,7 @@ export const OperatingTheater: React.FC<OperatingTheaterProps> = ({ children }) 
       </div>
 
       {/* Main Content Area (persistent MapLibre canvas and split drawers mounted here) */}
-      <div className="relative w-full h-full">
+      <div className="relative w-full h-full flex overflow-hidden">
         {children}
       </div>
     </section>

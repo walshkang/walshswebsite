@@ -1,53 +1,25 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import TopTelemetryRail from "./components/TopTelemetryRail";
 import OperatingTheater from "./components/OperatingTheater";
-import CommandDock, { ChassisMode } from "./components/CommandDock";
+import CommandDock from "./components/CommandDock";
 import MapTheater from "./components/MapTheater";
 import DepartureMatrix from "./components/DepartureMatrix";
+import ThesisPane from "./components/ThesisPane";
+import DossierPane from "./components/DossierPane";
+import FieldLogPane from "./components/FieldLogPane";
+import { useChassisState } from "./hooks/useChassisState";
 import { TelemetryEntry } from "./content/data/telemetry";
 
 export const App: React.FC = () => {
-  const [activeMode, setActiveMode] = useState<ChassisMode>("01");
+  const { activeMode, setMode } = useChassisState();
   const [coordinates, setCoordinates] = useState<string>(
     "LAT 40.7484° N // LON 73.9857° W"
   );
   const [selectedEntry, setSelectedEntry] = useState<TelemetryEntry | null>(
     null
   );
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore keystrokes if focused inside inputs, textareas, etc.
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
-        return;
-      }
-
-      switch (e.key) {
-        case "1":
-          setActiveMode("01");
-          break;
-        case "2":
-          setActiveMode("02");
-          break;
-        case "3":
-          setActiveMode("03");
-          break;
-        case "4":
-          setActiveMode("04");
-          break;
-        case "Escape":
-          setActiveMode("01");
-          break;
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  const [selectedCaseStudySlug, setSelectedCaseStudySlug] =
+    useState<string>("last-mile");
 
   return (
     <main
@@ -57,38 +29,78 @@ export const App: React.FC = () => {
       {/* 28px Fixed Top Telemetry Rail */}
       <TopTelemetryRail coordinates={coordinates} />
 
-      {/* calc(100vh - 64px) Operating Theater with persistent MapLibre canvas & HUD */}
+      {/* calc(100vh - 64px) Operating Theater with persistent MapLibre canvas & kinetic switchgear drawers */}
       <OperatingTheater>
-        {/* Persistent WebGL MapLibre Canvas mounted permanently at z-index: 1 */}
-        <MapTheater
-          selectedEntry={selectedEntry}
-          onCoordinateChange={setCoordinates}
-        />
-
-        {/* Departure Matrix HUD docked in bottom-right corner */}
-        <DepartureMatrix
-          activeEntryId={selectedEntry?.id}
-          onSelectEntry={setSelectedEntry}
-        />
-
-        {/* Mode Overlay Indicator if not in 01 // ENGINE */}
-        {activeMode !== "01" && (
+        {/* Mode 02 // THESIS Drawer: Left 45% */}
+        {activeMode === "02" && (
           <div
-            id="mode-overlay-notice"
-            className="absolute top-3 left-3 z-10 px-2.5 py-1.5 bg-surface-panel border border-border-hairline font-mono text-[10px] text-ink-primary tracking-wider"
+            id="drawer-thesis-container"
+            className="w-full md:w-[45%] h-full flex-none z-10"
           >
-            <span className="font-semibold text-ink-primary">
-              [ MODE {activeMode} ACTIVE ]
-            </span>
-            <span className="text-ink-muted ml-2">
-              DRAWER ARCHITECTURE (SPRINT 04)
-            </span>
+            <ThesisPane
+              onClose={() => setMode("01")}
+              onNavigateToCaseStudy={(slug) => {
+                setSelectedCaseStudySlug(slug);
+                setMode("04");
+              }}
+            />
           </div>
         )}
+
+        {/* Mode 03 // DOSSIER Drawer: Left 55% */}
+        {activeMode === "03" && (
+          <div
+            id="drawer-dossier-container"
+            className="w-full md:w-[55%] h-full flex-none z-10"
+          >
+            <DossierPane
+              onClose={() => setMode("01")}
+              onOpenCaseStudy={(slug) => {
+                setSelectedCaseStudySlug(slug);
+                setMode("04");
+              }}
+            />
+          </div>
+        )}
+
+        {/* Mode 04 // FIELD LOG Monograph Reader: Full-width overlay */}
+        {activeMode === "04" && (
+          <FieldLogPane
+            initialSlug={selectedCaseStudySlug}
+            onClose={() => setMode("01")}
+          />
+        )}
+
+        {/* Persistent WebGL MapLibre Canvas: Always mounted at z-index: 1 */}
+        <div
+          id="theater-map-section"
+          className={`h-full relative overflow-hidden transition-none ${
+            activeMode === "01"
+              ? "w-full flex-1"
+              : activeMode === "02"
+              ? "hidden md:block md:w-[55%] md:flex-1"
+              : activeMode === "03"
+              ? "hidden md:block md:w-[45%] md:flex-1"
+              : "w-full flex-1"
+          }`}
+        >
+          <MapTheater
+            selectedEntry={selectedEntry}
+            onCoordinateChange={setCoordinates}
+          />
+
+          {/* Departure Matrix HUD: Docked in bottom-right corner during 01 // ENGINE */}
+          {activeMode === "01" && (
+            <DepartureMatrix
+              activeEntryId={selectedEntry?.id}
+              onSelectEntry={setSelectedEntry}
+            />
+          )}
+        </div>
       </OperatingTheater>
 
       {/* 36px Fixed Bottom Command Dock */}
-      <CommandDock activeMode={activeMode} onModeChange={setActiveMode} />
+      <CommandDock activeMode={activeMode} onModeChange={setMode} />
     </main>
   );
 };
