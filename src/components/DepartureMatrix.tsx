@@ -89,7 +89,7 @@ export const DepartureMatrix: React.FC<DepartureMatrixProps> = ({
                 }`}
               >
                 <span
-                  className={`font-medium tracking-tight truncate ${
+                  className={`font-medium tracking-tight truncate tabular-nums ${
                     isSelected ? "text-canvas-paper" : "text-ink-primary"
                   }`}
                 >

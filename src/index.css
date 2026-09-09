@@ -56,3 +56,13 @@ html, body {
   transition: 0ms !important;
   transition-duration: 0ms !important;
 }
+
+/* Tabular Geometry: Monospace, tables, and telemetry enforce tabular figures */
+.tabular-nums,
+table,
+th,
+td,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

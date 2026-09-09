@@ -138,7 +138,7 @@ export const DossierPane: React.FC<DossierPaneProps> = ({
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-border-hairline pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-semibold text-signal-cobalt">
+                    <span className="font-mono text-[10px] font-semibold text-signal-cobalt tabular-nums">
                       SYS-0{idx + 1} // {project.slug.toUpperCase()}
                     </span>
                     <span className="px-1.5 py-0.2 bg-canvas-paper border border-border-hairline font-mono text-[9px] uppercase text-ink-muted">
@@ -168,7 +168,7 @@ export const DossierPane: React.FC<DossierPaneProps> = ({
                       {project.outcomes.map((outcome, oIdx) => (
                         <li
                           key={oIdx}
-                          className="flex items-start gap-2 font-mono text-[10px] text-ink-primary"
+                          className="flex items-start gap-2 font-mono text-[10px] text-ink-primary tabular-nums"
                         >
                           <span className="text-signal-emerald">▸</span>
                           <span className="leading-snug">{outcome}</span>

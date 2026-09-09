@@ -38,7 +38,7 @@ export const CommandDock: React.FC<CommandDockProps> = ({
             type="button"
             aria-pressed={isActive}
             onClick={() => onModeChange(mode.id)}
-            className={`relative h-full flex items-center justify-center px-1 sm:px-2 font-mono text-[9px] sm:text-[10px] md:text-[11px] font-medium tracking-tight sm:tracking-wider uppercase border-r border-border-hairline last:border-r-0 cursor-pointer select-none transition-none truncate after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-[''] ${
+            className={`relative h-full flex items-center justify-center px-1 sm:px-2 font-mono text-[9px] sm:text-[10px] md:text-[11px] font-medium tracking-tight sm:tracking-wider tabular-nums uppercase border-r border-border-hairline last:border-r-0 cursor-pointer select-none transition-none truncate after:absolute after:top-1/2 after:-translate-y-1/2 after:inset-x-0 after:h-[44px] after:content-[''] ${
               isActive
                 ? "bg-ink-primary text-canvas-paper"
                 : "bg-surface-panel text-ink-primary hover:bg-ink-primary hover:text-canvas-paper"

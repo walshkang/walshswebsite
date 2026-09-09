@@ -16,6 +16,10 @@ export const MapTheater: React.FC<MapTheaterProps> = ({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
+  const onCoordinateChangeRef = useRef(onCoordinateChange);
+  onCoordinateChangeRef.current = onCoordinateChange;
+  const onSelectNodeRef = useRef(onSelectNode);
+  onSelectNodeRef.current = onSelectNode;
 
   useEffect(() => {
     if (!mapContainerRef.current) return;
@@ -141,7 +145,7 @@ export const MapTheater: React.FC<MapTheaterProps> = ({
       const latStr = `${center.lat.toFixed(4)}° ${center.lat >= 0 ? "N" : "S"}`;
       const lngStr = `${Math.abs(center.lng).toFixed(4)}° ${center.lng >= 0 ? "E" : "W"}`;
       const formatted = `LAT ${latStr} // LON ${lngStr}`;
-      onCoordinateChange?.(formatted);
+      onCoordinateChangeRef.current?.(formatted);
     };
 
     map.on("load", () => {
@@ -168,12 +172,11 @@ export const MapTheater: React.FC<MapTheaterProps> = ({
 
         markerEl.addEventListener("click", (e) => {
           e.stopPropagation();
-          onSelectNode?.(node.id);
-          map.flyTo({
+          onSelectNodeRef.current?.(node.id);
+          // Instant 0ms camera jump without easing animation delay
+          map.jumpTo({
             center: node.coordinates,
             zoom: 14.5,
-            speed: 2.5,
-            essential: true,
           });
         });
 
@@ -211,17 +214,15 @@ export const MapTheater: React.FC<MapTheaterProps> = ({
       map.remove();
       mapInstanceRef.current = null;
     };
-  }, [onCoordinateChange, onSelectNode]);
+  }, []);
 
-  // Handle camera jump when selectedEntry changes
+  // Handle camera jump when selectedEntry changes (0ms instantaneous snap)
   useEffect(() => {
     if (!mapInstanceRef.current || !selectedEntry) return;
 
-    mapInstanceRef.current.flyTo({
+    mapInstanceRef.current.jumpTo({
       center: selectedEntry.coordinates,
       zoom: 14.5,
-      speed: 2.5,
-      essential: true,
     });
   }, [selectedEntry]);
 

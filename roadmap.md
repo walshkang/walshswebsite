@@ -12,7 +12,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 - [x] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
 - [x] **Sprint 04: Kinetic State Switchgear & Split Panes**
 - [x] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
-- [ ] **Sprint 06: Visual Regression & Performance QA**
+- [x] **Sprint 06: Visual Regression & Performance QA**
 
 ---
 
@@ -183,3 +183,8 @@ Execute automated lint checks, pixel-diff regression tests, tabular font consist
    - Inspect Chrome DevTools Memory / Performance monitor while cycling rapidly through states `1` → `2` → `3` → `4` → `1`. Confirm zero canvas context re-creations and no tile re-fetching.
 3. **Task 6.3: Automated Build & Lint Verification**
    - Execute `npm run lint` and `npm run build`. Confirm 100% clean passes.
+
+### Verification Gate
+- [x] Tabular alignment and `font-variant-numeric: tabular-nums` verified across Departure Matrix, Dossier, and telemetry readouts.
+- [x] WebGL canvas context persists across kinetic mode cycling (01 → 02 → 03 → 04 → 01) with zero context re-creations and 0ms instantaneous camera jumps.
+- [x] Automated build and linter pass with 0 errors, 0 warnings, zero border-radius, zero box-shadows, and 0ms transitions (`npm run test:guardrails`, `npm run lint`, `npm run build`).

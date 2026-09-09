@@ -108,7 +108,7 @@ export const ThesisPane: React.FC<ThesisPaneProps> = ({ onClose }) => {
               >
                 {/* Monospace System Header */}
                 <div className="flex items-center justify-between font-mono text-[10px] text-ink-muted tracking-wider border-b border-border-hairline pb-1.5">
-                  <span className="font-semibold text-ink-primary">
+                  <span className="font-semibold text-ink-primary tabular-nums">
                     [ BLUEPRINT // {indexStr} ]
                   </span>
                   <span className="uppercase text-[9px] text-ink-muted">

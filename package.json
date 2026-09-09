@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "test:guardrails": "node scripts/verify-guardrails.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
