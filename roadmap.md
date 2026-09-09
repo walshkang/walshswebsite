@@ -8,7 +8,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 
 - [x] **Sprint 00: Guardrail Pipeline & Branch Initialization**
 - [x] **Sprint 01: CSS Token Primitives, Linter Config & Viewport Reset**
-- [ ] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
+- [x] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
 - [ ] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
 - [ ] **Sprint 04: Kinetic State Switchgear & Split Panes**
 - [ ] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
@@ -85,9 +85,9 @@ Construct the mechanical viewport chrome: fixed 28px Top Telemetry Rail, fixed 3
    - 10px monospace vertex crosshairs (`+`) positioned at outer frame corners with `color: var(--crosshair-color)`.
 
 ### Verification Gate
-- [ ] Rail heights are pixel-exact (28px and 36px).
-- [ ] Dock buttons invert colors instantly on hover and click with 0ms transition delay.
-- [ ] Crosshair vertices align precisely at border intersections.
+- [x] Rail heights are pixel-exact (28px and 36px).
+- [x] Dock buttons invert colors instantly on hover and click with 0ms transition delay.
+- [x] Crosshair vertices align precisely at border intersections.
 
 ---
 
