@@ -2,9 +2,18 @@ import React, { useState, useEffect } from "react";
 import TopTelemetryRail from "./components/TopTelemetryRail";
 import OperatingTheater from "./components/OperatingTheater";
 import CommandDock, { ChassisMode } from "./components/CommandDock";
+import MapTheater from "./components/MapTheater";
+import DepartureMatrix from "./components/DepartureMatrix";
+import { TelemetryEntry } from "./content/data/telemetry";
 
 export const App: React.FC = () => {
   const [activeMode, setActiveMode] = useState<ChassisMode>("01");
+  const [coordinates, setCoordinates] = useState<string>(
+    "LAT 40.7484° N // LON 73.9857° W"
+  );
+  const [selectedEntry, setSelectedEntry] = useState<TelemetryEntry | null>(
+    null
+  );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -46,19 +55,36 @@ export const App: React.FC = () => {
       className="w-screen h-screen max-h-[100dvh] flex flex-col bg-canvas-paper text-ink-primary overflow-hidden select-none"
     >
       {/* 28px Fixed Top Telemetry Rail */}
-      <TopTelemetryRail />
+      <TopTelemetryRail coordinates={coordinates} />
 
-      {/* calc(100vh - 64px) Operating Theater with 4 corner crosshairs */}
+      {/* calc(100vh - 64px) Operating Theater with persistent MapLibre canvas & HUD */}
       <OperatingTheater>
-        {/* Placeholder node center indicating operational state */}
-        <div className="w-full h-full flex flex-col items-center justify-center font-mono text-[11px] text-ink-muted tracking-widest pointer-events-none">
-          <span className="text-ink-secondary font-medium">
-            [ OPERATING THEATER // {activeMode} ]
-          </span>
-          <span className="text-[10px] text-crosshair mt-1">
-            NYC TACTICAL GRID // AWAITING ENGINE MAP MOUNT (SPRINT 03)
-          </span>
-        </div>
+        {/* Persistent WebGL MapLibre Canvas mounted permanently at z-index: 1 */}
+        <MapTheater
+          selectedEntry={selectedEntry}
+          onCoordinateChange={setCoordinates}
+        />
+
+        {/* Departure Matrix HUD docked in bottom-right corner */}
+        <DepartureMatrix
+          activeEntryId={selectedEntry?.id}
+          onSelectEntry={setSelectedEntry}
+        />
+
+        {/* Mode Overlay Indicator if not in 01 // ENGINE */}
+        {activeMode !== "01" && (
+          <div
+            id="mode-overlay-notice"
+            className="absolute top-3 left-3 z-10 px-2.5 py-1.5 bg-surface-panel border border-border-hairline font-mono text-[10px] text-ink-primary tracking-wider"
+          >
+            <span className="font-semibold text-ink-primary">
+              [ MODE {activeMode} ACTIVE ]
+            </span>
+            <span className="text-ink-muted ml-2">
+              DRAWER ARCHITECTURE (SPRINT 04)
+            </span>
+          </div>
+        )}
       </OperatingTheater>
 
       {/* 36px Fixed Bottom Command Dock */}

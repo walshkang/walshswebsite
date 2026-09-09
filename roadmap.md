@@ -9,7 +9,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 - [x] **Sprint 00: Guardrail Pipeline & Branch Initialization**
 - [x] **Sprint 01: CSS Token Primitives, Linter Config & Viewport Reset**
 - [x] **Sprint 02: Viewport Chrome, Perimeter Rails & Crosshairs**
-- [ ] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
+- [x] **Sprint 03: MapLibre Engine Base Layer & Departure Matrix**
 - [ ] **Sprint 04: Kinetic State Switchgear & Split Panes**
 - [ ] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
 - [ ] **Sprint 06: Visual Regression & Performance QA**
@@ -113,9 +113,9 @@ Mount the persistent MapLibre GL JS canvas inside the operating theater and moun
    - Clicking a row in the Departure Matrix executes a camera `map.flyTo()` to the associated project coordinates with 0ms/snappy easing.
 
 ### Verification Gate
-- [ ] Map canvas renders smoothly and does not capture gestures meant for UI chrome.
-- [ ] Departure matrix displays correct project telemetry with `font-variant-numeric: tabular-nums`.
-- [ ] Selecting matrix rows triggers map camera repositioning.
+- [x] Map canvas renders smoothly and does not capture gestures meant for UI chrome.
+- [x] Departure matrix displays correct project telemetry with `font-variant-numeric: tabular-nums`.
+- [x] Selecting matrix rows triggers map camera repositioning.
 
 ---
 
