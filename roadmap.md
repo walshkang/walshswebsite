@@ -13,6 +13,7 @@ This runbook breaks down the overhaul into sequential, independently testable ph
 - [x] **Sprint 04: Kinetic State Switchgear & Split Panes**
 - [x] **Sprint 05: Mobile HUD & Responsive Snap Drawers**
 - [x] **Sprint 06: Visual Regression & Performance QA**
+- [ ] **Sprint 07: Copy Audit & Content Overhaul**
 
 ---
 
@@ -188,3 +189,85 @@ Execute automated lint checks, pixel-diff regression tests, tabular font consist
 - [x] Tabular alignment and `font-variant-numeric: tabular-nums` verified across Departure Matrix, Dossier, and telemetry readouts.
 - [x] WebGL canvas context persists across kinetic mode cycling (01 → 02 → 03 → 04 → 01) with zero context re-creations and 0ms instantaneous camera jumps.
 - [x] Automated build and linter pass with 0 errors, 0 warnings, zero border-radius, zero box-shadows, and 0ms transitions (`npm run test:guardrails`, `npm run lint`, `npm run build`).
+
+---
+
+## Sprint 07: Copy Audit & Content Overhaul
+
+### Status: BLOCKED — Waiting for Walsh's editing pass on `src/content/copy.md`
+
+### Context
+
+A full audit of all externally facing text was completed on 2026-09-15. Every piece of
+visitor-facing copy has been extracted into a single brainstorming file. Walsh is rewriting
+all content in his own voice — deciding what stays, what gets cut, and what needs placeholders.
+
+### Single Source of Truth
+
+**`src/content/copy.md`** — contains all editable copy organized by pane/section with
+source file annotations. This is the file Walsh edits. Case studies are edited separately
+in `src/content/projects/*.md`.
+
+### Sub-Tasks for Agents
+
+#### Task 7.1: Import edited `copy.md` back into source files
+
+Once Walsh finishes editing `src/content/copy.md`, parse the markdown and push updated
+copy into these files:
+
+| Section in `copy.md` | Target File | Fields to Update |
+| :--- | :--- | :--- |
+| SITE IDENTITY & SEO | `index.html` (L6–35) | `<title>`, `<meta description>`, `og:title`, `og:description`, Schema.org `jobTitle` |
+| THESIS PANE headline + intro | `src/components/ThesisPane.tsx` (L86–93) | Hardcoded JSX strings |
+| Blueprint 01 & 02 | `src/content/data/blueprints.ts` | `title`, `problem`, `frameworks[]`, `proofLine` |
+| DOSSIER headline + intro | `src/components/DossierPane.tsx` (L64–71) | Hardcoded JSX strings |
+| Experience entries | `src/content/data/experience.ts` | `role`, `company`, `date`, `description` |
+| Project entries | `src/content/data/projects.ts` | `title`, `tagline`, `description`, `outcomes[]` |
+| Skills | `src/components/Skills.tsx` (L7–35) | Inline data — consider moving to a data file |
+| Contact block headline + subtitle | `src/components/DossierPane.tsx` (L261–265) | Hardcoded JSX strings |
+| Departure Matrix rows | `src/content/data/telemetry.ts` | `line`, `destination`, `status`, `metric`, `nodeLabel` |
+| Institutional Map Nodes | `src/content/data/telemetry.ts` | `name`, `callsign` |
+
+#### Task 7.2: Remove all tags
+
+**Decision:** Tags across experience, blueprints, projects, and skills add no functional value.
+They are not filterable, not searchable, not clickable — purely decorative chips that restate
+what the descriptions already say.
+
+**Files to modify:**
+
+1. `src/content/data/experience.ts` — Remove `tags` field from each entry and the `Experience` interface.
+2. `src/content/data/projects.ts` — Remove `tags` field from each entry and the `Project` interface.
+3. `src/content/data/blueprints.ts` — Remove `tags` field from each entry and the `Blueprint` interface.
+4. `src/components/DossierPane.tsx` — Remove tag chip rendering blocks:
+   - Experience tags (~L108–117)
+   - Project tags (~L182–191)
+5. `src/components/ThesisPane.tsx` — Remove tag chip rendering block (~L125–134).
+6. `src/components/FieldLogPane.tsx` — Remove tag chip rendering block (~L161–170).
+7. `src/components/Skills.tsx` — Evaluate: restructure or remove entirely.
+
+#### Task 7.3: Post-import validation
+
+```bash
+npm run lint
+npm run build
+```
+
+Verify zero build warnings or type errors. Visually confirm all 4 modes render correctly.
+
+### Do NOT Modify
+
+- **Structural chrome** — bracket labels (`[ESC // MAP]`, `[ 02 // THESIS: GTM BLUEPRINTS ]`),
+  mode numbers, coordinate readouts, matrix column headers (`LINE`, `DESTINATION`, `STATUS`, `METRIC`),
+  footer text (`SELECT ROW TO ENGAGE CAMERA JUMP`). These are part of the chassis identity.
+- **Case study markdown files** — Walsh edits those directly.
+- **Map layer styling, GeoJSON sources, or MapLibre configuration.**
+
+### Verification Gate
+
+- [ ] All copy in source files matches the edited `src/content/copy.md`.
+- [ ] All `tags` fields and tag rendering code removed from data files and components.
+- [ ] TypeScript interfaces updated (no orphaned `tags` properties).
+- [ ] `npm run lint` and `npm run build` pass with 0 errors, 0 warnings.
+- [ ] Site renders correctly in all 4 modes with updated copy.
+
