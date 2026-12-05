@@ -1,43 +1,893 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Walsh Kang — GTM Engineer & Product Strategist</title>
-    <meta name="description" content="GTM Engineer & Product Strategist. I design go-to-market systems and value architecture for complex B2B products — shipped to 250+ users; reduced sales cycle by ~20%." />
-    <meta name="author" content="Walsh Kang" />
-    <meta property="subwayline" content="svg" />
-    <link rel="icon" type="image/svg+xml" href="/lovable-uploads/w.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://www.walshkang.com" />
-    <meta property="og:title" content="Walsh Kang — GTM Engineer & Product Strategist" />
-    <meta property="og:description" content="GTM Engineer & Product Strategist. I design go-to-market systems and value architecture for complex B2B products — shipped to 250+ users; reduced sales cycle by ~20%." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.walshkang.com/og-image.png?v=2" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://www.walshkang.com" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://www.walshkang.com/og-image.png?v=2" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Walsh Kang — GTM Engineer &amp; Product Strategist</title>
+<meta name="description" content="Walsh Kang — GTM Engineer &amp; Product Strategist in NYC. Interactive NYC portfolio showcasing Last Mile, GradeLine, Acerca, live MTA subway telemetry, and consulting resume.">
+<meta name="author" content="Walsh Kang">
+<link rel="icon" type="image/svg+xml" href="lovable-uploads/w.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://www.walshkang.com">
+<meta property="og:title" content="Walsh Kang — GTM Engineer &amp; Product Strategist">
+<meta property="og:description" content="Interactive NYC portfolio showcasing Last Mile, GradeLine, and Acerca alongside live NYC subway transit layers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.walshkang.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="629">
+<meta property="og:url" content="https://www.walshkang.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.walshkang.com/og-image.png?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Walsh Kang",
+      "jobTitle": "GTM Engineer & Product Strategist",
+      "url": "https://www.walshkang.com",
+      "email": "mailto:walsh.w.kang@gmail.com",
+      "sameAs": ["https://github.com/walshkang", "https://www.linkedin.com/in/walshkang"]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Last Mile",
+      "description": "Multi-API routing engine combining NYC subway transit, real-time Citi Bike GBFS availability, and Google Maps APIs — saving 20+ minutes per commute.",
+      "url": "https://transit-spoke-navigator.vercel.app/",
+      "codeRepository": "https://github.com/walshkang/transit-spoke-navigator",
+      "datePublished": "2024"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GradeLine",
+      "description": "Deterministic Python CLI automating institutional grading workflows with schema-enforced Gemini outputs, annotated PDFs, and human-in-the-loop review queues.",
+      "codeRepository": "https://github.com/walshkang/sda-grader",
+      "datePublished": "2026"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Acerca",
+      "description": "Deterministic travel planning architecture featuring frozen entity contracts, OSRM routing, vector transit overlays, and human-in-the-loop AI verification gates.",
+      "codeRepository": "https://github.com/walshkang/acerca",
+      "datePublished": "2026"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<style>
+:root{--bg:#F7F6F2;--ink:#18181B;--ink-2:#4A4A52;--ink-3:#63636D;--glass:rgba(255,255,255,.88);--solid:#FFFFFF;--border:rgba(0,0,0,.08);--shadow:0 8px 28px rgba(0,0,0,.09);--accent:#B93220;--accent-soft:rgba(185,50,32,.11);--emerald:#147A4B;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+body.map-ready{width:100vw;height:100vh;height:100dvh;overflow:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:is(button,a,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Walsh Kang",
-        "jobTitle": "GTM Engineer & Product Strategist",
-        "url": "https://www.walshkang.com",
-        "sameAs": [
-          "https://github.com/walshkang",
-          "https://www.linkedin.com/in/walshkang"
-        ]
+/* Header Navigation */
+#hud-nav{max-width:740px;margin:20px auto 12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.brand-row{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:24px;height:24px;border-radius:50%;background:#FCCC0A;color:#18181B;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.brand-name{font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand-role{font:400 11px/1.2 var(--mono);color:var(--ink-3);white-space:nowrap}
+.nav-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav-pills::-webkit-scrollbar{display:none}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;min-height:32px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--ink-2);font:500 12.5px/1 var(--sans);white-space:nowrap;cursor:pointer;text-decoration:none;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+.pill:hover{background:var(--accent-soft);color:var(--ink);text-decoration:none}
+.pill.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill-resume{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pill-resume:hover{background:#9E2818;color:#fff}
+.mobile-actions{display:none;align-items:center;gap:6px}
+
+/* Semantic Main Drawer */
+#project-drawer{max-width:740px;margin:0 auto 48px;padding:22px 24px 30px}
+.plain-toolbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+body.plain .plain-toolbar{display:flex}
+.drawer-header{display:none}
+.sheet-handle{display:none}
+.mobile-peek-pills{display:none}
+h1{font-size:20px;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:17px;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em}
+p{margin:0 0 10px;font-size:14px;color:var(--ink-2)}
+ul{margin:6px 0 12px;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+li{margin-bottom:5px}
+.doc-section{padding:16px 0;border-top:1px solid var(--border)}
+.doc-section:first-of-type{border-top:0;padding-top:4px}
+.meta-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px}
+.meta-mono{font:400 11.5px/1.3 var(--mono);color:var(--ink-3)}
+.stack-line{font:400 11.5px/1.4 var(--mono);color:var(--ink-3);margin:8px 0 4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cta{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600;border:1px solid var(--border);background:var(--solid);color:var(--ink);cursor:pointer}
+.cta:hover{border-color:var(--ink);text-decoration:none}
+.cta-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta-primary:hover{background:#9E2818;border-color:#9E2818}
+.overview-cards{display:none}
+.drawer-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:400 12.5px/1.4 var(--mono)}
+
+/* Map Container & HUD Controls */
+#map{display:none}
+body.map-ready #map{display:block;position:fixed;inset:0;z-index:1;background:#ECEFF2}
+#map-hud{display:none}
+body.map-ready #map-hud{display:block}
+.map-ctrl-wrap{position:fixed;top:16px;right:16px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ctrl-group{display:flex;align-items:center;overflow:hidden}
+.ctrl-btn{border:0;background:transparent;color:var(--ink);min-width:34px;height:34px;padding:0 10px;font:600 12.5px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ctrl-btn+.ctrl-btn{border-left:1px solid var(--border)}
+.ctrl-btn:hover{background:var(--accent-soft)}
+.mta-status{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:500 11px/1 var(--mono);color:var(--ink-2)}
+.status-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink-3)}
+.mta-status.is-live .status-dot{background:var(--emerald);border-color:var(--emerald)}
+
+/* Layer & Line Filter Popover */
+#layer-hud{position:fixed;z-index:35;width:300px;padding:13px 14px;display:none}
+#layer-hud.is-open{display:block}
+.lh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lh-title{font:700 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.lh-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.lh-label{font-size:12.5px;font-weight:600;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.03)}
+.seg button{border:0;background:transparent;padding:5px 9px;font:500 11.5px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.seg button.is-on{background:var(--ink);color:#fff}
+.trunk-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.trunk-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);background:var(--solid);font:700 11px/1 var(--sans);color:var(--ink);cursor:pointer;opacity:.52;transition:opacity 120ms ease,transform 120ms ease,border-color 120ms ease}
+.trunk-pill.is-on{opacity:1;border-color:rgba(0,0,0,.28)}
+.trunk-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lh-note{font:400 11px/1.35 var(--mono);color:var(--ink-3);margin-top:8px}
+
+/* Train Inspection Card */
+#transit-card{position:fixed;right:16px;bottom:16px;width:296px;z-index:25;padding:12px 14px;display:none}
+#transit-card.is-open{display:block}
+.tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tc-line{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.tc-dir{font-size:13px;font-weight:600;color:var(--ink);flex:1;min-width:0}
+.tc-sub{font:400 11px/1.2 var(--mono);color:var(--ink-3)}
+.tc-stops{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.tc-stops li{display:flex;justify-content:space-between;padding:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+.tc-eta{font:600 11.5px/1.3 var(--mono);color:var(--ink)}
+
+/* Custom MapLibre HTML Markers */
+.proj-marker{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--solid);border:1.5px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.16);cursor:pointer;font:600 12px/1 var(--sans);color:var(--ink);transition:transform 140ms ease,background-color 140ms ease,color 140ms ease}
+.proj-marker:hover,.proj-marker.is-active{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.05)}
+.proj-pin-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px rgba(185,50,32,.28);flex:none}
+.proj-marker.is-active .proj-pin-dot{background:#fff;border-color:var(--accent)}
+
+/* Desktop Layout (>= 768px) */
+@media(min-width:768px){
+  body.map-ready #hud-nav{position:fixed;top:16px;left:16px;z-index:30;margin:0;padding:8px 12px;max-width:calc(100vw - 220px);flex-wrap:nowrap}
+  body.map-ready .brand-role{display:none}
+  body.map-ready #project-drawer{position:fixed;top:74px;left:16px;width:380px;max-height:calc(100vh - 96px);margin:0;padding:0 18px 20px;z-index:20;overflow-y:auto;overscroll-behavior:contain;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
+  body.map-ready #project-drawer.is-closed{transform:translateX(-420px);opacity:0;pointer-events:none}
+  body.map-ready .drawer-header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;margin:0 -18px 12px;padding:11px 18px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
+  body.map-ready .doc-section.is-active{display:block}
+  body.map-ready .overview-cards{display:grid;gap:8px;margin-top:12px}
+  #layer-hud{top:74px;right:16px}
+}
+.qcard{text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qcard:hover{border-color:var(--accent)}
+.qcard strong{display:block;font-size:13.5px}
+.qcard span{display:block;font-size:12px;color:var(--ink-2)}
+.qcard em{font:400 11px/1 var(--mono);color:var(--accent);white-space:nowrap}
+
+/* Mobile Layout (< 768px) */
+@media(max-width:767px){
+  body.map-ready #hud-nav{position:fixed;top:10px;left:10px;right:10px;z-index:30;margin:0;padding:8px 12px;flex-wrap:nowrap}
+  body.map-ready .brand-top{width:100%}
+  body.map-ready .brand-role{display:none}
+  body.map-ready .nav-pills{display:none}
+  body.map-ready .mobile-actions{display:flex}
+  body.map-ready #project-drawer{position:fixed;left:0;right:0;bottom:0;height:22dvh;min-height:144px;margin:0;padding:8px 16px 24px;z-index:22;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;transition:height 240ms cubic-bezier(.22,1,.36,1)}
+  body.map-ready.sheet-expanded #project-drawer{height:75dvh}
+  body.map-ready .sheet-handle{display:block;width:38px;height:4px;border-radius:99px;background:var(--ink-3);opacity:.38;margin:2px auto 10px;cursor:pointer}
+  body.map-ready .mobile-peek-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+  body.map-ready .mobile-peek-pills::-webkit-scrollbar{display:none}
+  body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
+  body.map-ready .doc-section.is-active{display:block}
+  body.map-ready .overview-cards{display:grid;gap:8px;margin-top:10px}
+  body.map-ready .map-ctrl-wrap{top:68px;right:10px}
+  body.map-ready #layer-hud{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px)}
+  body.map-ready.sheet-expanded #layer-hud{bottom:calc(75dvh + 10px)}
+  body.map-ready #transit-card{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px);padding:10px 12px}
+  body.map-ready.sheet-expanded #transit-card{bottom:calc(75dvh + 10px)}
+  body.map-ready .tc-stops{display:flex;gap:10px;overflow-x:auto;padding-top:6px}
+  body.map-ready .tc-stops li{flex-direction:column;padding:0;white-space:nowrap}
+}
+
+/* Plain / List View */
+body.plain{overflow:auto!important;height:auto!important}
+body.plain #map,body.plain #map-hud{display:none!important}
+body.plain #hud-nav{position:static;margin:16px auto 12px;max-width:740px}
+body.plain #hud-nav .nav-pills{display:flex}
+body.plain #hud-nav .mobile-actions{display:flex}
+body.plain #project-drawer{position:static;max-width:740px;height:auto!important;max-height:none;margin:0 auto 48px;padding:22px 24px 30px;transform:none!important;opacity:1!important;pointer-events:auto!important;border-radius:14px}
+body.plain .doc-section{display:block!important;border-top:1px solid var(--border);padding:16px 0}
+body.plain #intro-overview{border-top:0;padding-top:4px}
+body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,body.plain .mobile-peek-pills{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hud-nav" class="glass" aria-label="Primary portfolio navigation">
+  <div class="brand-top">
+    <div class="brand-row">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <div>
+        <div class="brand-name">Walsh Kang</div>
+        <div class="brand-role">GTM Engineer &amp; Product Strategist</div>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <a class="pill pill-resume" href="resume.html">Resume →</a>
+      <button type="button" class="pill" id="btn-mobile-list" aria-pressed="false">List</button>
+    </div>
+  </div>
+  <nav class="nav-pills" aria-label="Projects and views">
+    <a class="pill" href="#project-last-mile" data-target="project-last-mile">Last Mile</a>
+    <a class="pill" href="#project-gradeline" data-target="project-gradeline">GradeLine</a>
+    <a class="pill" href="#project-acerca" data-target="project-acerca">Acerca</a>
+    <button type="button" class="pill" id="btn-layers" aria-expanded="false">Layers ▾</button>
+    <button type="button" class="pill" id="btn-plain-view" aria-pressed="false">Plain View</button>
+    <a class="pill pill-resume" href="resume.html">Resume →</a>
+  </nav>
+</header>
+
+<main id="project-drawer" class="glass" aria-label="Personal AI and systems projects">
+  <div class="sheet-handle" id="sheet-handle" role="button" tabindex="0" aria-label="Expand or collapse sheet"></div>
+  <div class="mobile-peek-pills" aria-label="Quick filters">
+    <button type="button" class="pill" data-target="project-last-mile">Last Mile</button>
+    <button type="button" class="pill" data-target="project-gradeline">GradeLine</button>
+    <button type="button" class="pill" data-target="project-acerca">Acerca</button>
+    <button type="button" class="pill" id="btn-mobile-layers" aria-expanded="false">Layers ▾</button>
+  </div>
+  <div class="plain-toolbar">
+    <span class="meta-mono">Agent &amp; List Mode · 3 Projects</span>
+    <button type="button" class="cta" id="btn-copy-md">Copy as Markdown</button>
+  </div>
+  <div class="drawer-header">
+    <span class="meta-mono" id="drawer-kicker">NYC BUILDER MAP · 3 PROJECTS</span>
+    <button type="button" class="pill" id="btn-close-drawer" aria-label="Close drawer">Esc ✕</button>
+  </div>
+
+  <section id="intro-overview" class="doc-section is-active">
+    <h1>Walsh Kang — GTM Engineer &amp; Product Strategist</h1>
+    <p>NYU Stern MBA candidate (May 2026) and former Deloitte Consulting strategist building deterministic AI workflows and urban systems across New York City. For full consulting history, see <a href="resume.html"><strong>Resume →</strong></a></p>
+    <div class="overview-cards">
+      <button type="button" class="qcard" data-jump="project-last-mile"><div><strong>Last Mile (2024)</strong><span>Multi-API NYC subway + Citi Bike router (-20 min/trip)</span></div><em>Williamsburg →</em></button>
+      <button type="button" class="qcard" data-jump="project-gradeline"><div><strong>GradeLine (2026)</strong><span>Deterministic GenAI grading CLI &amp; review queue</span></div><em>NYU Stern →</em></button>
+      <button type="button" class="qcard" data-jump="project-acerca"><div><strong>Acerca (2026)</strong><span>Travel planner with frozen contracts &amp; AI gates</span></div><em>Flatiron →</em></button>
+    </div>
+  </section>
+
+  <article id="project-last-mile" class="doc-section">
+    <div class="meta-row"><h2>Last Mile</h2><span class="meta-mono">2024 · Williamsburg · Bedford Av</span></div>
+    <p><strong>Multi-API routing engine optimizing fragmented urban mobility.</strong> Unifies NYC subway transit, real-time Citi Bike dock availability (GBFS), and mapping APIs into a single mixed-mode route planner.</p>
+    <ul>
+      <li>Saves 20+ minutes per commute (substituting 15-minute walks to Bedford Av L and from Union Sq with 5-minute Citi Bike legs).</li>
+      <li>Integrates live GBFS station bike/dock availability and natural-language destination search.</li>
+      <li>Built by triangulating architectures across 7 AI coding assistants after learning that vague prompting stalls without strict route-state contracts.</li>
+    </ul>
+    <div class="stack-line">STACK: React · TypeScript · Google Maps API · GBFS · Natural Language Search</div>
+    <div class="cta-row">
+      <a class="cta cta-primary" href="https://transit-spoke-navigator.vercel.app/" target="_blank" rel="noopener noreferrer">Try Live Demo ↗</a>
+      <a class="cta" href="https://github.com/walshkang/transit-spoke-navigator" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="cta" href="https://www.youtube.com/watch?v=n3zf-NORBD4" target="_blank" rel="noopener noreferrer">Video Walkthrough ↗</a>
+    </div>
+  </article>
+
+  <article id="project-gradeline" class="doc-section">
+    <div class="meta-row"><h2>GradeLine</h2><span class="meta-mono">2026 · NYU Stern · Wash Sq</span></div>
+    <p><strong>Deterministic CLI automating high-friction institutional grading workflows.</strong> Built in four days (~20 Python files, 112 tests) as a Stern Statistics Teaching Fellow to eliminate manual Brightspace PDF markup overhead.</p>
+    <ul>
+      <li>Grades full assignment batches in minutes via schema-enforced Gemini calls tied to <code>@dataclass(frozen=True)</code> contracts and YAML rubrics.</li>
+      <li>Outputs annotated PDFs, Brightspace-ready CSVs, and complete audit logs (<code>grading_diagnostics.json</code>, <code>grading_audit.csv</code>, <code>review_queue.csv</code>).</li>
+      <li>Enforces a <code>REVIEW_REQUIRED</code> confidence band that routes edge cases into a local review web app rather than silently assigning grades.</li>
+    </ul>
+    <div class="stack-line">STACK: Python · CLI · Gemini Structured Outputs · YAML/TOML · SQLite Cache</div>
+    <div class="cta-row">
+      <a class="cta cta-primary" href="https://github.com/walshkang/sda-grader" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </div>
+  </article>
+
+  <article id="project-acerca" class="doc-section">
+    <div class="meta-row"><h2>Acerca</h2><span class="meta-mono">2026 · Flatiron · Union Sq</span></div>
+    <p><strong>Logic over magic — a travel planner engineered for predictability and trust.</strong> Built across 130+ commits and 196 learning reports around a single rule: separate fuzzy AI exploration from deterministic planning.</p>
+    <ul>
+      <li><em>Enrich once, freeze forever:</em> Resolves places via Google Places → Wikipedia/Wikidata → one-time LLM tag normalization, locking database entities for zero session drift.</li>
+      <li><em>Verification gate pattern:</em> AI discovery and imports enter the same preview → approve → commit pipeline as CSVs; LLM output remains strictly advisory.</li>
+      <li>Deterministic OSRM routing, vector transit overlays, and compact day-grid scheduling enabling multiplayer collaboration.</li>
+    </ul>
+    <div class="stack-line">STACK: TypeScript · React · MapLibre · OSRM · Supabase · Verification Gates</div>
+    <div class="cta-row">
+      <a class="cta cta-primary" href="https://github.com/walshkang/acerca" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </div>
+  </article>
+
+  <div class="drawer-footer">
+    <a href="resume.html"><strong>Complete Consulting Resume →</strong></a>
+    <div>
+      <a href="mailto:walsh.w.kang@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/walshkang" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href="https://github.com/walshkang" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</main>
+
+<div id="map" aria-hidden="true"></div>
+
+<div id="map-hud" aria-hidden="true">
+  <div class="map-ctrl-wrap">
+    <div class="ctrl-group glass" role="group" aria-label="Map controls">
+      <button type="button" class="ctrl-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" class="ctrl-btn" id="btn-zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" class="ctrl-btn" id="btn-reset" aria-label="Reset map view">Reset</button>
+    </div>
+    <div class="mta-status glass" id="mta-status" title="Subway feed status">
+      <span class="status-dot"></span>
+      <span id="mta-status-text">Scheduled</span>
+    </div>
+  </div>
+
+  <aside id="layer-hud" class="glass" aria-label="Map layer controls">
+    <div class="lh-head">
+      <span class="lh-title">Map Layers &amp; Subway</span>
+      <button type="button" class="pill" id="btn-close-layers" aria-label="Close layers">✕</button>
+    </div>
+    <div class="lh-row">
+      <span class="lh-label">Projects (3)</span>
+      <button type="button" class="pill is-active" id="btn-toggle-projects" aria-pressed="true">Visible</button>
+    </div>
+    <div class="lh-row">
+      <span class="lh-label">Map Style</span>
+      <div class="seg" role="group" aria-label="Basemap style">
+        <button type="button" class="is-on" data-style="clean">Clean</button>
+        <button type="button" data-style="topo">Topo / 3D</button>
+      </div>
+    </div>
+    <div class="lh-row" style="margin-bottom:6px">
+      <span class="lh-label">Transit Grid</span>
+      <div class="seg" role="group" aria-label="Transit mode">
+        <button type="button" class="is-on" data-mode="featured">Featured</button>
+        <button type="button" data-mode="all">All</button>
+        <button type="button" data-mode="off">Off</button>
+      </div>
+    </div>
+    <div class="trunk-grid" id="trunk-grid"></div>
+    <div class="lh-note" id="lh-note">Complete NYC grid subtle beneath surfaced trunks.</div>
+  </aside>
+
+  <aside id="transit-card" class="glass" aria-label="Live subway train details">
+    <div class="tc-head">
+      <span class="tc-line" id="tc-line">L</span>
+      <div style="flex:1;min-width:0">
+        <div class="tc-dir" id="tc-dir">8 Av</div>
+        <div class="tc-sub" id="tc-sub">In Transit · Scheduled</div>
+      </div>
+      <button type="button" class="pill" id="btn-close-tc" aria-label="Close train card">✕</button>
+    </div>
+    <ul class="tc-stops" id="tc-stops"></ul>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const body = document.body;
+  const drawer = $("#project-drawer"), kicker = $("#drawer-kicker");
+  const layerHud = $("#layer-hud"), tc = $("#transit-card");
+  const mtaStatus = $("#mta-status"), mtaTxt = $("#mta-status-text");
+  const rm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mob = () => innerWidth < 768;
+
+  const PROJECTS = [
+    { id: "project-last-mile", label: "Last Mile", kicker: "PROJECT 01 · LAST MILE", coords: [-73.9566, 40.7173], zoom: 13.6 },
+    { id: "project-gradeline", label: "GradeLine", kicker: "PROJECT 02 · GRADELINE", coords: [-73.9965, 40.7291], zoom: 14.1 },
+    { id: "project-acerca", label: "Acerca", kicker: "PROJECT 03 · ACERCA", coords: [-73.9897, 40.7410], zoom: 14.1 }
+  ];
+
+  const TRUNKS = [
+    { id: "123", label: "123", color: "#EE352E", fg: "#fff", feed: "123456" },
+    { id: "456", label: "456", color: "#00933C", fg: "#fff", feed: "123456" },
+    { id: "7", label: "7", color: "#B933AD", fg: "#fff", feed: "7" },
+    { id: "ACE", label: "ACE", color: "#0039A6", fg: "#fff", feed: "ace" },
+    { id: "BDFM", label: "BDFM", color: "#FF6319", fg: "#fff", feed: "bdfm" },
+    { id: "G", label: "G", color: "#6CBE45", fg: "#18181B", feed: "g" },
+    { id: "JZ", label: "JZ", color: "#996633", fg: "#fff", feed: "jz" },
+    { id: "L", label: "L", color: "#71767C", fg: "#fff", feed: "l" },
+    { id: "NQRW", label: "NQRW", color: "#FCCC0A", fg: "#18181B", feed: "nqrw" },
+    { id: "S", label: "S", color: "#808183", fg: "#fff", feed: "123456" },
+    { id: "SIR", label: "SIR", color: "#0078C6", fg: "#fff", feed: "si" }
+  ];
+  const LINE_TRUNK = {};
+  TRUNKS.forEach((t) => {
+    if (t.id === "SIR") { LINE_TRUNK.SI = t; LINE_TRUNK.SIR = t; }
+    else if (t.id === "S") { ["S","GS","FS","H"].forEach((x) => LINE_TRUNK[x] = t); }
+    else t.id.split("").forEach((c) => LINE_TRUNK[c] = t);
+  });
+  LINE_TRUNK["6X"] = TRUNKS[1]; LINE_TRUNK["7X"] = TRUNKS[2]; LINE_TRUNK.FX = TRUNKS[4];
+
+  const DEFAULT_TRUNKS = ["L", "ACE", "NQRW"];
+  let transitMode = "featured";
+  let activeTrunks = new Set(DEFAULT_TRUNKS);
+  let showProjects = true;
+  let styleMode = "clean";
+  let map = null, mapLoaded = false, stopsData = {}, linesData = null;
+  let projMarkers = [], liveTrains = [], simTrains = [], isLive = false, selectedTrainId = null;
+  let pollTimer = 0, lastFrame = performance.now();
+
+  // Build trunk filter pills
+  const trunkGrid = $("#trunk-grid");
+  TRUNKS.forEach((t) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "trunk-pill";
+    b.dataset.trunk = t.id;
+    b.innerHTML = `<span class="trunk-dot" style="background:${t.color}"></span>${t.id}`;
+    b.addEventListener("click", () => {
+      if (transitMode === "off" || transitMode === "all") transitMode = "featured";
+      if (activeTrunks.has(t.id) && activeTrunks.size > 1) activeTrunks.delete(t.id);
+      else activeTrunks.add(t.id);
+      syncTransitUI();
+      applyTransitFilters();
+      pollTrains();
+    });
+    trunkGrid.appendChild(b);
+  });
+
+  function syncTransitUI() {
+    $$("[data-mode]").forEach((b) => b.classList.toggle("is-on", b.dataset.mode === transitMode));
+    $$(".trunk-pill").forEach((b) => b.classList.toggle("is-on", transitMode !== "off" && activeTrunks.has(b.dataset.trunk)));
+    $("#lh-note").textContent =
+      transitMode === "all" ? "Showing all 11 NYC subway trunks + live feeds."
+      : transitMode === "off" ? "Transit layers paused."
+      : `Surfacing ${[...activeTrunks].join(", ")} over full NYC context grid.`;
+  }
+
+  function applyTransitFilters() {
+    if (!mapLoaded) return;
+    const ctxVis = transitMode === "off" ? "none" : "visible";
+    const actList = [...activeTrunks];
+    if (map.getLayer("subway-context")) map.setLayoutProperty("subway-context", "visibility", ctxVis);
+    if (map.getLayer("subway-active")) {
+      map.setLayoutProperty("subway-active", "visibility", ctxVis);
+      map.setFilter("subway-active", actList.length ? ["in", ["get", "trunk"], ["literal", actList]] : ["==", "trunk", "__none__"]);
+    }
+    const stopFilter = actList.length
+      ? ["any", ...actList.map((t) => ["in", t, ["get", "trunks"]])]
+      : ["==", "name", "__none__"];
+    if (map.getLayer("subway-stops-circle")) {
+      map.setLayoutProperty("subway-stops-circle", "visibility", ctxVis);
+      map.setFilter("subway-stops-circle", stopFilter);
+    }
+    if (map.getLayer("subway-stops-label")) {
+      map.setLayoutProperty("subway-stops-label", "visibility", ctxVis);
+      map.setFilter("subway-stops-label", stopFilter);
+    }
+    if (map.getLayer("trains-circle")) map.setLayoutProperty("trains-circle", "visibility", ctxVis);
+    if (map.getLayer("trains-label")) map.setLayoutProperty("trains-label", "visibility", ctxVis);
+    updateSimTrains();
+  }
+
+  function setStyleMode(mode) {
+    styleMode = mode;
+    $$("[data-style]").forEach((b) => b.classList.toggle("is-on", b.dataset.style === mode));
+    if (!mapLoaded) return;
+    const isTopo = mode === "topo";
+    if (map.getLayer("building-3d")) map.setLayoutProperty("building-3d", "visibility", isTopo ? "visible" : "none");
+    if (map.getLayer("ne2_shaded")) map.setLayoutProperty("ne2_shaded", "visibility", isTopo ? "visible" : "none");
+    map[rm() ? "jumpTo" : "easeTo"]({ pitch: isTopo ? 42 : 0, duration: 420 });
+  }
+
+  function flyToProject(proj) {
+    if (!map) return;
+    const padding = mob()
+      ? { top: 64, left: 16, right: 16, bottom: Math.round(innerHeight * 0.65) }
+      : { top: 70, left: drawer.classList.contains("is-closed") ? 40 : 400, right: 40, bottom: 40 };
+    map[rm() ? "jumpTo" : "flyTo"]({ center: proj.coords, zoom: proj.zoom, padding, duration: 650, essential: true });
+  }
+
+  function selectSection(id, opts = {}) {
+    const proj = PROJECTS.find((p) => p.id === id);
+    const valid = proj ? proj.id : "intro-overview";
+    drawer.classList.remove("is-closed");
+    drawer.scrollTop = 0;
+    kicker.textContent = proj ? proj.kicker : "NYC BUILDER MAP · 3 PROJECTS";
+    $$(".doc-section").forEach((s) => s.classList.toggle("is-active", s.id === valid));
+    $$("[data-target]").forEach((p) => p.classList.toggle("is-active", p.dataset.target === valid));
+    projMarkers.forEach((m) => m.el.classList.toggle("is-active", m.id === valid));
+    if (mob() && proj) setSheet(true);
+    if (proj && opts.hash !== false) history.replaceState(null, "", `#${proj.id}`);
+    if (proj && opts.fly !== false) flyToProject(proj);
+  }
+
+  function setSheet(open) {
+    body.classList.toggle("sheet-expanded", open);
+  }
+
+  function closeDrawer() {
+    if (layerHud.classList.contains("is-open")) { toggleLayers(false); return; }
+    if (tc.classList.contains("is-open")) { tc.classList.remove("is-open"); selectedTrainId = null; return; }
+    if (mob()) setSheet(false);
+    else {
+      drawer.classList.add("is-closed");
+      $$("[data-target]").forEach((p) => p.classList.remove("is-active"));
+      projMarkers.forEach((m) => m.el.classList.remove("is-active"));
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function toggleLayers(force) {
+    const open = typeof force === "boolean" ? force : !layerHud.classList.contains("is-open");
+    layerHud.classList.toggle("is-open", open);
+    $("#btn-layers").setAttribute("aria-expanded", String(open));
+    $("#btn-mobile-layers").setAttribute("aria-expanded", String(open));
+    $("#btn-layers").classList.toggle("is-active", open);
+  }
+
+  function setPlainMode(on) {
+    body.classList.toggle("plain", on);
+    $("#btn-plain-view").classList.toggle("is-active", on);
+    $("#btn-plain-view").setAttribute("aria-pressed", String(on));
+    $("#btn-mobile-list").classList.toggle("is-active", on);
+    $("#btn-mobile-list").setAttribute("aria-pressed", String(on));
+    $("#btn-mobile-list").textContent = on ? "Map" : "List";
+    if (!on && map) setTimeout(() => map.resize(), 60);
+  }
+
+  // Fallback & Live Train Logic
+  const getStop = (sid) => sid ? (stopsData[sid] || stopsData[sid.replace(/[NS]$/, "")]) : null;
+
+  function updateSimTrains() {
+    if (!linesData) return;
+    simTrains = [];
+    const seen = new Set();
+    linesData.features.forEach((f) => {
+      const tr = f.properties.trunk;
+      if (!activeTrunks.has(tr) || seen.has(tr)) return;
+      const coords = f.geometry.coordinates;
+      if (coords.length < 4) return;
+      seen.add(tr);
+      const line = f.properties.route_id.replace(/X$/, "");
+      const meta = LINE_TRUNK[line] || TRUNKS[0];
+      simTrains.push({
+        id: `sim-${tr}`,
+        line,
+        trunk: tr,
+        color: meta.color,
+        fg: meta.fg,
+        headsign: line === "L" ? "8 Av" : line === "G" ? "Court Sq" : `${line} Local`,
+        status: "IN_TRANSIT_TO",
+        coords,
+        prog: (seen.size * 0.23) % 0.8 + 0.1,
+        dir: seen.size % 2 === 0 ? 1 : -1,
+        upcoming: []
+      });
+    });
+  }
+
+  function pointAlong(coords, t) {
+    const idx = Math.max(0, Math.min(coords.length - 2, Math.floor(t * (coords.length - 1))));
+    const local = t * (coords.length - 1) - idx;
+    const [x1, y1] = coords[idx], [x2, y2] = coords[idx + 1];
+    return [x1 + (x2 - x1) * local, y1 + (y2 - y1) * local];
+  }
+
+  function buildTrainFeatures(dt) {
+    if (transitMode === "off") return [];
+    const src = isLive && liveTrains.length ? liveTrains : simTrains;
+    const feats = [];
+    src.forEach((tr) => {
+      if (!activeTrunks.has(tr.trunk.toUpperCase()) && !activeTrunks.has(tr.trunk)) return;
+      let lngLat = null;
+      if (tr.coords) {
+        if (!rm()) {
+          tr.prog += tr.dir * 0.012 * dt;
+          if (tr.prog >= 0.96) { tr.prog = 0.96; tr.dir = -1; }
+          if (tr.prog <= 0.04) { tr.prog = 0.04; tr.dir = 1; }
+        }
+        lngLat = pointAlong(tr.coords, tr.prog);
+      } else {
+        const s1 = getStop(tr.stopId), s2 = getStop(tr.nextStopId) || s1;
+        if (!s1) return;
+        if (!rm() && tr.etaSec > 0) tr.frac = Math.min(0.95, tr.frac + dt / Math.max(30, tr.etaSec));
+        const f = tr.frac ?? 0.35;
+        lngLat = [s1.lon + (s2.lon - s1.lon) * f, s1.lat + (s2.lat - s1.lat) * f];
       }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-     <script type="module" src="/src/main.tsx"></script>
-  </body>
+      feats.push({
+        type: "Feature",
+        properties: { id: tr.id, line: tr.line, color: tr.color, fg: tr.fg, headsign: tr.headsign, status: tr.status },
+        geometry: { type: "Point", coordinates: lngLat }
+      });
+    });
+    return feats;
+  }
+
+  function animateTrains(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (mapLoaded && !document.hidden && !body.classList.contains("plain") && transitMode !== "off") {
+      const src = map.getSource("trains");
+      if (src) src.setData({ type: "FeatureCollection", features: buildTrainFeatures(dt) });
+    }
+    if (!rm()) requestAnimationFrame(animateTrains);
+  }
+
+  function showTrainCard(trainId) {
+    const list = isLive && liveTrains.length ? liveTrains : simTrains;
+    const tr = list.find((x) => x.id === trainId);
+    if (!tr) return;
+    selectedTrainId = tr.id;
+    $("#tc-line").textContent = tr.line;
+    $("#tc-line").style.cssText = `background:${tr.color};color:${tr.fg}`;
+    $("#tc-dir").textContent = `→ ${tr.headsign}`;
+    const stText = tr.status === "STOPPED_AT" ? "At Station" : tr.status === "INCOMING_AT" ? "Arriving" : "In Transit";
+    $("#tc-sub").textContent = `${stText} · ${isLive ? "Live MTA" : "Scheduled"}`;
+    const stops = (tr.upcoming || []).slice(0, 3).map((u) => {
+      const name = getStop(u.stopId)?.name || u.stop || u.stopId;
+      return `<li><span>${name}</span><span class="tc-eta">${u.etaMin <= 0 ? "Due" : u.etaMin + "m"}</span></li>`;
+    });
+    $("#tc-stops").innerHTML = stops.length ? stops.join("") : `<li><span>Running on ${tr.line} corridor</span><span class="tc-eta">Live</span></li>`;
+    tc.classList.add("is-open");
+  }
+
+  const endpointBase = new URLSearchParams(location.search).get("trains_api") || window.MTA_TRAINS_ENDPOINT || "/api/trains";
+
+  async function pollTrains() {
+    if (document.visibilityState !== "visible" || transitMode === "off" || location.protocol === "file:") return;
+    const feeds = transitMode === "all"
+      ? "all"
+      : [...new Set([...activeTrunks].map((id) => TRUNKS.find((t) => t.id === id)?.feed).filter(Boolean))].join(",");
+    if (!feeds) return;
+    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 2500);
+    try {
+      const sep = endpointBase.includes("?") ? "&" : "?";
+      const res = await fetch(`${endpointBase}${sep}feeds=${encodeURIComponent(feeds)}`, { signal: ctrl.signal, headers: { Accept: "application/json" } });
+      if (!res.ok) throw 0;
+      const data = await res.json();
+      if (!Array.isArray(data.trains) || !data.trains.length) throw 0;
+      liveTrains = data.trains.map((tr) => {
+        const meta = LINE_TRUNK[tr.line] || TRUNKS[0];
+        const frac = tr.etaSec ? Math.max(0.08, Math.min(0.82, 1 - tr.etaSec / 180)) : 0.35;
+        return { ...tr, trunk: meta.id, color: meta.color, fg: meta.fg, frac };
+      });
+      isLive = true;
+      mtaStatus.classList.add("is-live");
+      mtaTxt.textContent = "Live MTA";
+      if (selectedTrainId) showTrainCard(selectedTrainId);
+    } catch {
+      isLive = false;
+      mtaStatus.classList.remove("is-live");
+      mtaTxt.textContent = "Scheduled";
+    } finally {
+      clearTimeout(tm);
+    }
+  }
+
+  // Initialize MapLibre GL JS (Progressive Enhancement)
+  if (typeof maplibregl !== "undefined") {
+    body.classList.add("map-ready");
+    map = new maplibregl.Map({
+      container: "map",
+      style: "https://tiles.openfreemap.org/styles/positron",
+      center: mob() ? [-73.974, 40.726] : [-73.978, 40.731],
+      zoom: mob() ? 11.35 : 12.1,
+      minZoom: 10.5,
+      maxZoom: 17,
+      maxBounds: [[-74.30, 40.48], [-73.68, 40.93]],
+      attributionControl: false
+    });
+
+    map.on("load", async () => {
+      mapLoaded = true;
+      // Strip commercial POIs, highway shields, airports, and generic rail lines
+      map.getStyle().layers.forEach((l) => {
+        if (/^(poi|railway|airport|road_shield|highway-shield)/i.test(l.id)) {
+          map.setLayoutProperty(l.id, "visibility", "none");
+        }
+      });
+      if (map.getLayer("ne2_shaded")) map.setLayoutProperty("ne2_shaded", "visibility", "none");
+
+      if (map.getSource("openmaptiles")) {
+        map.addLayer({
+          id: "building-3d",
+          type: "fill-extrusion",
+          source: "openmaptiles",
+          "source-layer": "building",
+          minzoom: 14,
+          layout: { visibility: "none" },
+          paint: {
+            "fill-extrusion-color": "#DFDDD4",
+            "fill-extrusion-height": ["coalesce", ["get", "render_height"], 12],
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-opacity": 0.65
+          }
+        }, "label_other");
+      }
+
+      try {
+        const [linesRes, stopsRes] = await Promise.all([
+          fetch("data/subway-lines.geojson"),
+          fetch("data/subway-stops.json")
+        ]);
+        linesData = await linesRes.json();
+        stopsData = await stopsRes.json();
+        const stopsGeo = {
+          type: "FeatureCollection",
+          features: Object.entries(stopsData).map(([id, s]) => ({
+            type: "Feature",
+            properties: { id, name: s.name, trunks: s.trunks },
+            geometry: { type: "Point", coordinates: [s.lon, s.lat] }
+          }))
+        };
+
+        map.addSource("subway-lines", { type: "geojson", data: linesData });
+        map.addSource("subway-stops", { type: "geojson", data: stopsGeo });
+        map.addSource("trains", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+
+        const beforeLbl = map.getLayer("label_other") ? "label_other" : undefined;
+        map.addLayer({
+          id: "subway-context",
+          type: "line",
+          source: "subway-lines",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": ["get", "color"], "line-opacity": 0.16, "line-width": 1.5 }
+        }, beforeLbl);
+
+        map.addLayer({
+          id: "subway-active",
+          type: "line",
+          source: "subway-lines",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: {
+            "line-color": ["get", "color"],
+            "line-opacity": 0.9,
+            "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 2.2, 14, 3.6]
+          }
+        }, beforeLbl);
+
+        map.addLayer({
+          id: "subway-stops-circle",
+          type: "circle",
+          source: "subway-stops",
+          minzoom: 11.8,
+          paint: {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.5, 15, 4.5],
+            "circle-color": "#FFFFFF",
+            "circle-stroke-color": "#27272A",
+            "circle-stroke-width": 1.3
+          }
+        }, beforeLbl);
+
+        map.addLayer({
+          id: "subway-stops-label",
+          type: "symbol",
+          source: "subway-stops",
+          minzoom: 13.5,
+          layout: {
+            "text-field": ["get", "name"],
+            "text-size": 10.5,
+            "text-offset": [0, 1.1],
+            "text-anchor": "top",
+            "text-font": ["Noto Sans Regular"]
+          },
+          paint: { "text-color": "#3F3F46", "text-halo-color": "rgba(255,255,255,0.92)", "text-halo-width": 1.5 }
+        }, beforeLbl);
+
+        map.addLayer({
+          id: "trains-circle",
+          type: "circle",
+          source: "trains",
+          paint: {
+            "circle-radius": 8,
+            "circle-color": ["get", "color"],
+            "circle-stroke-color": "#FFFFFF",
+            "circle-stroke-width": 1.8
+          }
+        });
+
+        map.addLayer({
+          id: "trains-label",
+          type: "symbol",
+          source: "trains",
+          layout: {
+            "text-field": ["get", "line"],
+            "text-size": 9.5,
+            "text-font": ["Noto Sans Bold"],
+            "text-allow-overlap": true
+          },
+          paint: { "text-color": ["get", "fg"] }
+        });
+
+        map.on("click", "trains-circle", (e) => {
+          const f = e.features?.[0];
+          if (f) showTrainCard(f.properties.id);
+        });
+        map.on("mouseenter", "trains-circle", () => { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", "trains-circle", () => { map.getCanvas().style.cursor = ""; });
+
+        applyTransitFilters();
+        map.getSource("trains").setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
+        if (!rm()) requestAnimationFrame(animateTrains);
+        pollTrains();
+        pollTimer = setInterval(pollTrains, 30000);
+      } catch {}
+    });
+
+    // Add 3 Project Quest Markers
+    PROJECTS.forEach((p) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "proj-marker";
+      el.setAttribute("aria-label", `${p.label} project pin`);
+      el.innerHTML = `<span class="proj-pin-dot"></span><span>${p.label}</span>`;
+      el.addEventListener("click", (e) => { e.stopPropagation(); selectSection(p.id); });
+      const marker = new maplibregl.Marker({ element: el, anchor: "left" }).setLngLat(p.coords).addTo(map);
+      projMarkers.push({ id: p.id, el, marker });
+    });
+  }
+
+  // Wire UI Events
+  syncTransitUI();
+  $$("[data-target]").forEach((el) => el.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (body.classList.contains("plain")) return $("#" + el.dataset.target)?.scrollIntoView({ behavior: "smooth" });
+    selectSection(el.dataset.target);
+  }));
+  $$("[data-jump]").forEach((b) => b.addEventListener("click", () => selectSection(b.dataset.jump)));
+  $("#btn-close-drawer").addEventListener("click", closeDrawer);
+  $("#sheet-handle").addEventListener("click", () => setSheet(!body.classList.contains("sheet-expanded")));
+  let touchY = 0;
+  $("#sheet-handle").addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  $("#sheet-handle").addEventListener("touchend", (e) => { const dy = e.changedTouches[0].clientY - touchY; if (Math.abs(dy) > 28) setSheet(dy < 0); }, { passive: true });
+  $("#btn-layers").addEventListener("click", () => toggleLayers());
+  $("#btn-mobile-layers").addEventListener("click", () => toggleLayers());
+  $("#btn-close-layers").addEventListener("click", () => toggleLayers(false));
+  $("#btn-toggle-projects").addEventListener("click", (e) => {
+    showProjects = !showProjects;
+    e.currentTarget.classList.toggle("is-active", showProjects);
+    e.currentTarget.setAttribute("aria-pressed", String(showProjects));
+    e.currentTarget.textContent = showProjects ? "Visible" : "Hidden";
+    projMarkers.forEach((m) => m.el.style.display = showProjects ? "inline-flex" : "none");
+  });
+  $$("[data-style]").forEach((b) => b.addEventListener("click", () => setStyleMode(b.dataset.style)));
+  $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    transitMode = b.dataset.mode;
+    if (transitMode === "all") activeTrunks = new Set(TRUNKS.map((t) => t.id));
+    else if (transitMode === "featured") activeTrunks = new Set(DEFAULT_TRUNKS);
+    syncTransitUI();
+    applyTransitFilters();
+    pollTrains();
+  }));
+  $("#btn-plain-view").addEventListener("click", () => setPlainMode(!body.classList.contains("plain")));
+  $("#btn-mobile-list").addEventListener("click", () => setPlainMode(!body.classList.contains("plain")));
+  $("#btn-zoom-in").addEventListener("click", () => map?.zoomIn({ duration: rm() ? 0 : 250 }));
+  $("#btn-zoom-out").addEventListener("click", () => map?.zoomOut({ duration: rm() ? 0 : 250 }));
+  $("#btn-reset").addEventListener("click", () => {
+    selectedTrainId = null;
+    tc.classList.remove("is-open");
+    map?.[rm() ? "jumpTo" : "flyTo"]({ center: mob() ? [-73.974, 40.726] : [-73.978, 40.731], zoom: mob() ? 11.35 : 12.1, pitch: styleMode === "topo" ? 42 : 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+  });
+  $("#btn-close-tc").addEventListener("click", () => { selectedTrainId = null; tc.classList.remove("is-open"); });
+  $("#btn-copy-md").addEventListener("click", async () => {
+    const out = ["# Walsh Kang — GTM Engineer & Product Strategist", "Full Resume: https://www.walshkang.com/resume.html", ""];
+    $$("#project-drawer article").forEach((art) => {
+      out.push(`## ${art.querySelector("h2").textContent} (${art.querySelector(".meta-mono").textContent})`);
+      art.querySelectorAll("p,li,.stack-line").forEach((el) => out.push(el.tagName === "LI" ? `- ${el.textContent}` : el.textContent));
+      art.querySelectorAll(".cta-row a").forEach((a) => out.push(`- ${a.textContent}: ${a.href}`));
+      out.push("");
+    });
+    try { await navigator.clipboard.writeText(out.join("\n")); $("#btn-copy-md").textContent = "Copied ✓"; setTimeout(() => { $("#btn-copy-md").textContent = "Copy as Markdown"; }, 1800); } catch {}
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !body.classList.contains("plain")) closeDrawer(); });
+  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PROJECTS.some((p) => p.id === h)) selectSection(h, { hash: false }); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pollTrains(); });
+  if (PROJECTS.some((p) => p.id === location.hash.slice(1))) selectSection(location.hash.slice(1), { hash: false, fly: false });
+  if (map && PROJECTS.some((p) => p.id === location.hash.slice(1))) map.once("load", () => flyToProject(PROJECTS.find((p) => p.id === location.hash.slice(1))));
+})();
+</script>
+</body>
 </html>
