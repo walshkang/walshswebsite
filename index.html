@@ -153,16 +153,31 @@ body.map-ready #map-hud{display:block}
 .trunk-dot{width:10px;height:10px;border-radius:50%;flex:none}
 .lh-note{font:400 11px/1.35 var(--mono);color:var(--ink-3);margin-top:8px}
 
-/* Train Inspection Card */
-#transit-card{position:fixed;right:16px;bottom:16px;width:296px;z-index:25;padding:12px 14px;display:none}
-#transit-card.is-open{display:block}
+/* Train Inspection Card & Hover Tooltip */
+#train-tooltip{position:fixed;top:0;left:0;z-index:28;pointer-events:none;display:none;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;font:500 11.5px/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+#train-tooltip.is-open{display:inline-flex}
+.tt-badge{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 10.5px/1 var(--sans);flex:none}
+#transit-card{position:fixed;right:16px;bottom:16px;width:336px;max-height:calc(100vh - 108px);overflow:hidden;z-index:25;padding:12px 14px;display:none;flex-direction:column}
+#transit-card.is-open{display:flex}
 .tc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .tc-line{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
-.tc-dir{font-size:13px;font-weight:600;color:var(--ink);flex:1;min-width:0}
-.tc-sub{font:400 11px/1.2 var(--mono);color:var(--ink-3)}
+.tc-dir{font-size:13px;font-weight:600;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-sub{font:400 11px/1.25 var(--mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-refresh{font:600 10.5px/1 var(--mono);color:var(--ink-2);padding:4px 7px;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,.03);white-space:nowrap;flex:none}
 .tc-stops{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-.tc-stops li{display:flex;justify-content:space-between;padding:6px 0 0;font-size:12.5px;color:var(--ink-2)}
-.tc-eta{font:600 11.5px/1.3 var(--mono);color:var(--ink)}
+.tc-stops li{display:flex;justify-content:space-between;gap:8px;padding:5px 0 0;font-size:12px;color:var(--ink-2)}
+.tc-eta{font:600 11px/1.3 var(--mono);color:var(--ink);flex:none}
+.tc-proto-wrap{margin-top:9px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.tc-proto-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.tc-proto-title{font:700 10px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.tc-copy-btn{border:1px solid var(--border);background:transparent;color:var(--ink-2);border-radius:6px;padding:2px 7px;font:600 10px/1.3 var(--mono);cursor:pointer}
+.tc-copy-btn:hover{border-color:var(--ink);color:var(--ink)}
+.tc-proto{margin:0;padding:8px 9px;border-radius:8px;border:1px solid var(--border);background:rgba(24,24,27,.045);font:400 10.5px/1.42 var(--mono);color:var(--ink-2);max-height:175px;overflow:auto;overscroll-behavior:contain;white-space:pre;tab-size:2;user-select:text}
+.tok-k{color:#9E2818}
+.tok-s{color:#0F623C}
+.tok-n{color:#1D4ED8}
+.tok-b{color:#6D28D9}
+.tok-null{color:#52525B}
 
 /* Custom MapLibre HTML Markers */
 .proj-marker{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--solid);border:1.5px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.16);cursor:pointer;font:600 12px/1 var(--sans);color:var(--ink);transition:transform 140ms ease,background-color 140ms ease,color 140ms ease}
@@ -208,10 +223,11 @@ body.map-ready #map-hud{display:block}
   body.map-ready .mobile-layers-btn.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
   body.map-ready #layer-hud{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px)}
   body.map-ready.sheet-expanded #layer-hud{bottom:calc(75dvh + 10px)}
-  body.map-ready #transit-card{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px);padding:10px 12px}
+  body.map-ready #transit-card{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px);padding:10px 12px;max-height:calc(74dvh - 80px)}
   body.map-ready.sheet-expanded #transit-card{bottom:calc(75dvh + 10px)}
   body.map-ready .tc-stops{display:flex;gap:10px;overflow-x:auto;padding-top:6px}
   body.map-ready .tc-stops li{flex-direction:column;padding:0;white-space:nowrap}
+  body.map-ready .tc-proto{max-height:108px}
 }
 
 /* Plain / List View */
@@ -232,7 +248,13 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
   .pill.is-active,.pill.is-active:hover,.seg button.is-on,body.map-ready .mobile-layers-btn.is-active{background:var(--ink);color:#18181B}
   .pill-resume,.cta-primary{color:#18181B}
   .pill-resume:hover,.cta-primary:hover{background:#F59282;border-color:#F59282;color:#18181B}
-  .seg{background:rgba(255,255,255,.05)}
+  .seg,.tc-refresh{background:rgba(255,255,255,.05)}
+  .tc-proto{background:rgba(0,0,0,.34)}
+  .tok-k{color:#F27B68}
+  .tok-s{color:#6EE7B7}
+  .tok-n{color:#93C5FD}
+  .tok-b{color:#C4B5FD}
+  .tok-null{color:#A1A1AA}
   .trunk-pill.is-on{border-color:rgba(255,255,255,.35)}
   .proj-marker{border-color:rgba(255,255,255,.18)}
   .proj-marker:hover,.proj-marker.is-active{background:var(--ink);color:#18181B;border-color:var(--ink)}
@@ -420,6 +442,8 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
     <div class="lh-note" id="lh-note">Complete NYC grid subtle beneath surfaced trunks.</div>
   </aside>
 
+  <div id="train-tooltip" class="glass" role="status" aria-hidden="true"></div>
+
   <aside id="transit-card" class="glass" aria-label="Live subway train details">
     <div class="tc-head">
       <span class="tc-line" id="tc-line">L</span>
@@ -427,12 +451,21 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
         <div class="tc-dir" id="tc-dir">8 Av</div>
         <div class="tc-sub" id="tc-sub">In Transit · Scheduled</div>
       </div>
+      <span class="tc-refresh" id="tc-refresh" title="Next live feed refresh">25s</span>
       <button type="button" class="pill" id="btn-close-tc" aria-label="Close train card">✕</button>
     </div>
     <ul class="tc-stops" id="tc-stops"></ul>
+    <div class="tc-proto-wrap">
+      <div class="tc-proto-bar">
+        <span class="tc-proto-title" id="tc-proto-meta">NYCT-V2 · FEEDENTITY</span>
+        <button type="button" class="tc-copy-btn" id="btn-copy-proto">Copy</button>
+      </div>
+      <pre class="tc-proto" id="tc-proto"></pre>
+    </div>
   </aside>
 </div>
 
+<script src="trains.js"></script>
 <script>
 (() => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -476,9 +509,32 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
   let activeTrunks = new Set(DEFAULT_TRUNKS);
   let showProjects = true;
   let styleMode = "clean";
-  let map = null, mapLoaded = false, stopsData = {}, linesData = null;
-  let projMarkers = [], liveTrains = [], simTrains = [], isLive = false, selectedTrainId = null;
-  let pollTimer = 0, lastFrame = performance.now(), activeTrainCtrl = null;
+  let map = null, mapLoaded = false;
+  let projMarkers = [];
+
+  const endpointBase = new URLSearchParams(location.search).get("trains_api") || window.MTA_TRAINS_ENDPOINT || "/api/trains";
+  const trainCtrl = typeof window.createTrainController === "function"
+    ? window.createTrainController({
+        TRUNKS,
+        LINE_TRUNK,
+        getActiveTrunks: () => activeTrunks,
+        getTransitMode: () => transitMode,
+        isPlain: () => body.classList.contains("plain"),
+        isMobile: mob,
+        reducedMotion: rm,
+        onStatusChange: (live) => {
+          mtaStatus.classList.toggle("is-live", live);
+          mtaTxt.textContent = live ? "Live MTA" : "Scheduled";
+        },
+        onBeforeOpenCard: () => {
+          if (mob()) {
+            setSheet(false);
+            if (layerHud.classList.contains("is-open")) toggleLayers(false);
+          }
+        },
+        endpointBase
+      })
+    : null;
 
   // Build trunk filter pills
   const trunkGrid = $("#trunk-grid");
@@ -493,8 +549,8 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
       if (activeTrunks.has(t.id) && activeTrunks.size > 1) activeTrunks.delete(t.id);
       else activeTrunks.add(t.id);
       syncTransitUI();
-      applyTransitFilters();
-      pollTrains();
+      trainCtrl?.applyFilters();
+      trainCtrl?.poll();
     });
     trunkGrid.appendChild(b);
   });
@@ -506,32 +562,6 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
       transitMode === "all" ? "Showing all 11 NYC subway trunks + live feeds."
       : transitMode === "off" ? "Transit layers paused."
       : `Surfacing ${[...activeTrunks].join(", ")} over full NYC context grid.`;
-  }
-
-  function applyTransitFilters() {
-    if (!mapLoaded) return;
-    const ctxVis = transitMode === "off" ? "none" : "visible";
-    const actList = [...activeTrunks];
-    if (map.getLayer("subway-context")) map.setLayoutProperty("subway-context", "visibility", ctxVis);
-    if (map.getLayer("subway-active")) {
-      map.setLayoutProperty("subway-active", "visibility", ctxVis);
-      map.setFilter("subway-active", actList.length ? ["in", ["get", "trunk"], ["literal", actList]] : ["==", "trunk", "__none__"]);
-    }
-    const stopFilter = actList.length
-      ? ["any", ...actList.map((t) => ["in", t, ["get", "trunks"]])]
-      : ["==", "name", "__none__"];
-    if (map.getLayer("subway-stops-circle")) {
-      map.setLayoutProperty("subway-stops-circle", "visibility", ctxVis);
-      map.setFilter("subway-stops-circle", stopFilter);
-    }
-    if (map.getLayer("subway-stops-label")) {
-      map.setLayoutProperty("subway-stops-label", "visibility", ctxVis);
-      map.setFilter("subway-stops-label", stopFilter);
-    }
-    if (map.getLayer("trains-hit")) map.setLayoutProperty("trains-hit", "visibility", ctxVis);
-    if (map.getLayer("trains-circle")) map.setLayoutProperty("trains-circle", "visibility", ctxVis);
-    if (map.getLayer("trains-label")) map.setLayoutProperty("trains-label", "visibility", ctxVis);
-    updateSimTrains();
   }
 
   function setStyleMode(mode) {
@@ -574,7 +604,7 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
 
   function closeDrawer() {
     if (layerHud.classList.contains("is-open")) { toggleLayers(false); return; }
-    if (tc.classList.contains("is-open")) { tc.classList.remove("is-open"); selectedTrainId = null; return; }
+    if (trainCtrl?.closeInspector()) return;
     if (mob()) setSheet(false);
     else {
       drawer.classList.add("is-closed");
@@ -586,7 +616,10 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
 
   function toggleLayers(force) {
     const open = typeof force === "boolean" ? force : !layerHud.classList.contains("is-open");
-    if (open && mob()) setSheet(false);
+    if (open && mob()) {
+      setSheet(false);
+      trainCtrl?.closeInspector();
+    }
     layerHud.classList.toggle("is-open", open);
     $("#btn-layers").setAttribute("aria-expanded", String(open));
     $("#btn-mobile-layers").setAttribute("aria-expanded", String(open));
@@ -602,154 +635,12 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
     $("#btn-mobile-list").classList.toggle("is-active", on);
     $("#btn-mobile-list").setAttribute("aria-pressed", String(on));
     $("#btn-mobile-list").textContent = on ? "Map" : "List";
+    if (on) trainCtrl?.hideTooltip();
     if (!on && map) {
       setTimeout(() => {
         map.resize();
-        if (mapLoaded && transitMode !== "off") {
-          const src = map.getSource("trains");
-          if (src) src.setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
-          pollTrains();
-        }
+        trainCtrl?.onPlainExit();
       }, 60);
-    }
-  }
-
-  // Fallback & Live Train Logic
-  const getStop = (sid) => sid ? (stopsData[sid] || stopsData[sid.replace(/[NS]$/, "")]) : null;
-
-  function updateSimTrains() {
-    if (!linesData) return;
-    simTrains = [];
-    const seen = new Set();
-    linesData.features.forEach((f) => {
-      const tr = f.properties.trunk;
-      if (!activeTrunks.has(tr) || seen.has(tr)) return;
-      const coords = f.geometry.coordinates;
-      if (coords.length < 4) return;
-      seen.add(tr);
-      const line = f.properties.route_id.replace(/X$/, "");
-      const meta = LINE_TRUNK[line] || TRUNKS[0];
-      simTrains.push({
-        id: `sim-${tr}`,
-        line,
-        trunk: tr,
-        color: meta.color,
-        fg: meta.fg,
-        headsign: line === "L" ? "8 Av" : line === "G" ? "Court Sq" : `${line} Local`,
-        status: "IN_TRANSIT_TO",
-        coords,
-        prog: (seen.size * 0.23) % 0.8 + 0.1,
-        dir: seen.size % 2 === 0 ? 1 : -1,
-        upcoming: []
-      });
-    });
-  }
-
-  function pointAlong(coords, t) {
-    const idx = Math.max(0, Math.min(coords.length - 2, Math.floor(t * (coords.length - 1))));
-    const local = t * (coords.length - 1) - idx;
-    const [x1, y1] = coords[idx], [x2, y2] = coords[idx + 1];
-    return [x1 + (x2 - x1) * local, y1 + (y2 - y1) * local];
-  }
-
-  function buildTrainFeatures(dt) {
-    if (transitMode === "off") return [];
-    const src = isLive && liveTrains.length ? liveTrains : simTrains;
-    const feats = [];
-    src.forEach((tr) => {
-      if (!activeTrunks.has(tr.trunk.toUpperCase()) && !activeTrunks.has(tr.trunk)) return;
-      let lngLat = null;
-      if (tr.coords) {
-        if (!rm()) {
-          tr.prog += tr.dir * 0.012 * dt;
-          if (tr.prog >= 0.96) { tr.prog = 0.96; tr.dir = -1; }
-          if (tr.prog <= 0.04) { tr.prog = 0.04; tr.dir = 1; }
-        }
-        lngLat = pointAlong(tr.coords, tr.prog);
-      } else {
-        const s1 = getStop(tr.stopId), s2 = getStop(tr.nextStopId) || s1;
-        if (!s1) return;
-        if (!rm() && tr.etaSec > 0) tr.frac = Math.min(0.95, tr.frac + dt / Math.max(30, tr.etaSec));
-        const f = tr.frac ?? 0.35;
-        lngLat = [s1.lon + (s2.lon - s1.lon) * f, s1.lat + (s2.lat - s1.lat) * f];
-      }
-      feats.push({
-        type: "Feature",
-        properties: { id: tr.id, line: tr.line, color: tr.color, fg: tr.fg, headsign: tr.headsign, status: tr.status },
-        geometry: { type: "Point", coordinates: lngLat }
-      });
-    });
-    return feats;
-  }
-
-  function animateTrains(now) {
-    const dt = Math.min(0.1, (now - lastFrame) / 1000);
-    lastFrame = now;
-    if (mapLoaded && !document.hidden && !body.classList.contains("plain") && transitMode !== "off") {
-      const src = map.getSource("trains");
-      if (src) src.setData({ type: "FeatureCollection", features: buildTrainFeatures(dt) });
-    }
-    if (!rm()) requestAnimationFrame(animateTrains);
-  }
-
-  function showTrainCard(trainId) {
-    const list = isLive && liveTrains.length ? liveTrains : simTrains;
-    const tr = list.find((x) => x.id === trainId);
-    if (!tr) return;
-    selectedTrainId = tr.id;
-    $("#tc-line").textContent = tr.line;
-    $("#tc-line").style.cssText = `background:${tr.color};color:${tr.fg}`;
-    $("#tc-dir").textContent = `→ ${tr.headsign}`;
-    const stText = tr.status === "STOPPED_AT" ? "At Station" : tr.status === "INCOMING_AT" ? "Arriving" : "In Transit";
-    $("#tc-sub").textContent = `${stText} · ${isLive ? "Live MTA" : "Scheduled"}`;
-    const stops = (tr.upcoming || []).slice(0, 3).map((u) => {
-      const name = getStop(u.stopId)?.name || u.stop || u.stopId;
-      return `<li><span>${name}</span><span class="tc-eta">${u.etaMin <= 0 ? "Due" : u.etaMin + "m"}</span></li>`;
-    });
-    $("#tc-stops").innerHTML = stops.length ? stops.join("") : `<li><span>Running on ${tr.line} corridor</span><span class="tc-eta">Live</span></li>`;
-    tc.classList.add("is-open");
-  }
-
-  const endpointBase = new URLSearchParams(location.search).get("trains_api") || window.MTA_TRAINS_ENDPOINT || "/api/trains";
-
-  async function pollTrains() {
-    if (document.visibilityState !== "visible" || transitMode === "off" || location.protocol === "file:") return;
-    const feeds = transitMode === "all"
-      ? "all"
-      : [...new Set([...activeTrunks].map((id) => TRUNKS.find((t) => t.id === id)?.feed).filter(Boolean))].join(",");
-    if (!feeds) return;
-    if (activeTrainCtrl) activeTrainCtrl.abort();
-    const ctrl = new AbortController();
-    activeTrainCtrl = ctrl;
-    let timedOut = false;
-    const tm = setTimeout(() => { timedOut = true; ctrl.abort(); }, 3500);
-    try {
-      const sep = endpointBase.includes("?") ? "&" : "?";
-      const res = await fetch(`${endpointBase}${sep}feeds=${encodeURIComponent(feeds)}`, { signal: ctrl.signal, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (ctrl.signal.aborted) return;
-      if (!Array.isArray(data.trains) || !data.trains.length) throw new Error("Empty trains");
-      liveTrains = data.trains.map((tr) => {
-        const meta = LINE_TRUNK[tr.line] || TRUNKS[0];
-        const frac = tr.etaSec ? Math.max(0.08, Math.min(0.82, 1 - tr.etaSec / 180)) : 0.35;
-        return { ...tr, trunk: meta.id, color: meta.color, fg: meta.fg, frac };
-      });
-      isLive = true;
-      mtaStatus.classList.add("is-live");
-      mtaTxt.textContent = "Live MTA";
-      if (mapLoaded && transitMode !== "off") {
-        map.getSource("trains")?.setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
-      }
-      if (selectedTrainId) showTrainCard(selectedTrainId);
-    } catch {
-      if (ctrl.signal.aborted && !timedOut) return;
-      isLive = false;
-      mtaStatus.classList.remove("is-live");
-      mtaTxt.textContent = "Scheduled";
-    } finally {
-      clearTimeout(tm);
-      if (activeTrainCtrl === ctrl) activeTrainCtrl = null;
     }
   }
 
@@ -794,125 +685,10 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
         }, "label_other");
       }
 
-      try {
-        const [linesRes, stopsRes] = await Promise.all([
-          fetch("data/subway-lines.geojson"),
-          fetch("data/subway-stops.json")
-        ]);
-        linesData = await linesRes.json();
-        stopsData = await stopsRes.json();
-        const stopsGeo = {
-          type: "FeatureCollection",
-          features: Object.entries(stopsData).map(([id, s]) => ({
-            type: "Feature",
-            properties: { id, name: s.name, trunks: s.trunks },
-            geometry: { type: "Point", coordinates: [s.lon, s.lat] }
-          }))
-        };
-
-        map.addSource("subway-lines", { type: "geojson", data: linesData });
-        map.addSource("subway-stops", { type: "geojson", data: stopsGeo });
-        map.addSource("trains", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-
-        const beforeLbl = map.getLayer("label_other") ? "label_other" : undefined;
-        map.addLayer({
-          id: "subway-context",
-          type: "line",
-          source: "subway-lines",
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: { "line-color": ["get", "color"], "line-opacity": 0.16, "line-width": 1.5 }
-        }, beforeLbl);
-
-        map.addLayer({
-          id: "subway-active",
-          type: "line",
-          source: "subway-lines",
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: {
-            "line-color": ["get", "color"],
-            "line-opacity": 0.9,
-            "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 2.2, 14, 3.6]
-          }
-        }, beforeLbl);
-
-        map.addLayer({
-          id: "subway-stops-circle",
-          type: "circle",
-          source: "subway-stops",
-          minzoom: 11.8,
-          paint: {
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.5, 15, 4.5],
-            "circle-color": "#FFFFFF",
-            "circle-stroke-color": "#27272A",
-            "circle-stroke-width": 1.3
-          }
-        }, beforeLbl);
-
-        map.addLayer({
-          id: "subway-stops-label",
-          type: "symbol",
-          source: "subway-stops",
-          minzoom: 13.5,
-          layout: {
-            "text-field": ["get", "name"],
-            "text-size": 10.5,
-            "text-offset": [0, 1.1],
-            "text-anchor": "top",
-            "text-font": ["Noto Sans Regular"]
-          },
-          paint: { "text-color": "#3F3F46", "text-halo-color": "rgba(255,255,255,0.92)", "text-halo-width": 1.5 }
-        }, beforeLbl);
-
-        map.addLayer({
-          id: "trains-hit",
-          type: "circle",
-          source: "trains",
-          paint: { "circle-radius": 16, "circle-opacity": 0 }
-        });
-
-        map.addLayer({
-          id: "trains-circle",
-          type: "circle",
-          source: "trains",
-          paint: {
-            "circle-radius": 8,
-            "circle-color": ["get", "color"],
-            "circle-stroke-color": "#FFFFFF",
-            "circle-stroke-width": 1.8
-          }
-        });
-
-        map.addLayer({
-          id: "trains-label",
-          type: "symbol",
-          source: "trains",
-          layout: {
-            "text-field": ["get", "line"],
-            "text-size": 9.5,
-            "text-font": ["Noto Sans Bold"],
-            "text-allow-overlap": true
-          },
-          paint: { "text-color": ["get", "fg"] }
-        });
-
-        ["trains-hit", "trains-circle"].forEach((layer) => {
-          map.on("click", layer, (e) => {
-            const f = e.features?.[0];
-            if (f) showTrainCard(f.properties.id);
-          });
-          map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
-          map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
-        });
-
-        applyTransitFilters();
-        map.getSource("trains").setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
-        if (!rm()) requestAnimationFrame(animateTrains);
-        pollTrains();
-        pollTimer = setInterval(pollTrains, 30000);
-      } catch {}
+      await trainCtrl?.init(map);
     });
 
-    // Add 3 Project Quest Markers
+    // Add 4 Project Markers
     PROJECTS.forEach((p) => {
       const el = document.createElement("button");
       el.type = "button";
@@ -962,19 +738,18 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
     if (transitMode === "all") activeTrunks = new Set(TRUNKS.map((t) => t.id));
     else if (transitMode === "featured") activeTrunks = new Set(DEFAULT_TRUNKS);
     syncTransitUI();
-    applyTransitFilters();
-    pollTrains();
+    trainCtrl?.applyFilters();
+    trainCtrl?.poll();
   }));
   $("#btn-plain-view").addEventListener("click", () => setPlainMode(!body.classList.contains("plain")));
   $("#btn-mobile-list").addEventListener("click", () => setPlainMode(!body.classList.contains("plain")));
   $("#btn-zoom-in").addEventListener("click", () => map?.zoomIn({ duration: rm() ? 0 : 250 }));
   $("#btn-zoom-out").addEventListener("click", () => map?.zoomOut({ duration: rm() ? 0 : 250 }));
   $("#btn-reset").addEventListener("click", () => {
-    selectedTrainId = null;
-    tc.classList.remove("is-open");
+    trainCtrl?.closeInspector();
     map?.[rm() ? "jumpTo" : "flyTo"]({ center: mob() ? [-73.974, 40.726] : [-73.978, 40.731], zoom: mob() ? 11.35 : 12.1, pitch: styleMode === "topo" ? 42 : 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
   });
-  $("#btn-close-tc").addEventListener("click", () => { selectedTrainId = null; tc.classList.remove("is-open"); });
+  $("#btn-close-tc").addEventListener("click", () => trainCtrl?.closeInspector());
   $("#btn-copy-md").addEventListener("click", async () => {
     const out = ["# Walsh Kang — Strategy & Applied AI", "Full Resume: https://www.walshkang.com/resume.html", ""];
     $$("#project-drawer article").forEach((art) => {
@@ -988,7 +763,7 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
   const hasSection = (h) => h === "reads-list" || PROJECTS.some((p) => p.id === h);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !body.classList.contains("plain")) closeDrawer(); });
   addEventListener("hashchange", () => { const h = location.hash.slice(1); if (hasSection(h)) selectSection(h, { hash: false }); });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pollTrains(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") trainCtrl?.poll(); });
   if (hasSection(location.hash.slice(1))) selectSection(location.hash.slice(1), { hash: false, fly: false });
   if (map && PROJECTS.some((p) => p.id === location.hash.slice(1))) map.once("load", () => flyToProject(PROJECTS.find((p) => p.id === location.hash.slice(1))));
 })();

@@ -191,7 +191,8 @@ function decodeFeedTrains(buf, nowSec, routeFilter) {
       : "S";
 
     const currentStatus = STATUS[v?.status ?? 2] || "IN_TRANSIT_TO";
-    const lastBase = (stops[stops.length - 1]?.stopId || "").replace(/[NS]$/, "");
+    const lastStopId = stops[stops.length - 1]?.stopId || null;
+    const lastBase = (lastStopId || "").replace(/[NS]$/, "");
     const headsign = TERMINALS[lastBase] || (direction === "N" ? "Uptown / Bronx" : "Downtown / Brooklyn");
     const line = t.routeId.replace(/X$/, "");
     const upcoming = stops
@@ -209,6 +210,7 @@ function decodeFeedTrains(buf, nowSec, routeFilter) {
       trunk: TRUNK_OF[t.routeId],
       direction,
       headsign,
+      lastStopId,
       trainId: t.nyct?.trainId || null,
       track: toStop.track,
       fromStopId: fromStop.stopId,

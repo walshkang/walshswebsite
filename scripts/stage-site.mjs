@@ -7,6 +7,7 @@ const OUT = path.join(ROOT, "_site");
 const FILES = [
   "index.html",
   "resume.html",
+  "trains.js",
   "CNAME",
   ".nojekyll",
   "robots.txt",
