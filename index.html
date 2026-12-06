@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Walsh Kang — GTM Engineer &amp; Product Strategist</title>
-<meta name="description" content="Walsh Kang — GTM Engineer &amp; Product Strategist in NYC. Interactive NYC portfolio showcasing Last Mile, GradeLine, Acerca, live MTA subway telemetry, and consulting resume.">
+<title>Walsh Kang — Strategy &amp; Applied AI</title>
+<meta name="description" content="Walsh Kang — Strategy &amp; Applied AI in NYC. Deloitte Senior Consultant and NYU Stern MBA building practical AI workflows, transit tools, and agent harnesses.">
 <meta name="author" content="Walsh Kang">
 <link rel="icon" type="image/svg+xml" href="lovable-uploads/w.svg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://www.walshkang.com">
-<meta property="og:title" content="Walsh Kang — GTM Engineer &amp; Product Strategist">
-<meta property="og:description" content="Interactive NYC portfolio showcasing Last Mile, GradeLine, and Acerca alongside live NYC subway transit layers.">
+<meta property="og:title" content="Walsh Kang — Strategy &amp; Applied AI">
+<meta property="og:description" content="Walsh Kang — Strategy &amp; Applied AI in NYC. Deloitte Senior Consultant and NYU Stern MBA building practical AI workflows, transit tools, and agent harnesses.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.walshkang.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -26,9 +26,9 @@
     {
       "@type": "Person",
       "name": "Walsh Kang",
-      "jobTitle": "GTM Engineer & Product Strategist",
+      "jobTitle": "Strategy & Applied AI",
       "url": "https://www.walshkang.com",
-      "email": "mailto:walsh.w.kang@gmail.com",
+      "email": "mailto:walsh@walshkang.com",
       "sameAs": ["https://github.com/walshkang", "https://www.linkedin.com/in/walshkang"]
     },
     {
@@ -52,6 +52,12 @@
       "description": "Deterministic travel planning architecture featuring frozen entity contracts, OSRM routing, vector transit overlays, and human-in-the-loop AI verification gates.",
       "codeRepository": "https://github.com/walshkang/acerca",
       "datePublished": "2026"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Consulting AI Harness",
+      "description": "Local-first SQLite index of project SharePoint files, queryable meeting notes, and deterministic Python scripts built to analyze and redline M&A deal documents.",
+      "datePublished": "2026"
     }
   ]
 }
@@ -60,6 +66,7 @@
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <style>
 :root{--bg:#F7F6F2;--ink:#18181B;--ink-2:#4A4A52;--ink-3:#63636D;--glass:rgba(255,255,255,.88);--solid:#FFFFFF;--border:rgba(0,0,0,.08);--shadow:0 8px 28px rgba(0,0,0,.09);--accent:#B93220;--accent-soft:rgba(185,50,32,.11);--emerald:#147A4B;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--ink:#F4F4F5;--ink-2:#D0D0D8;--ink-3:#9A9AA6;--glass:rgba(25,28,34,.88);--solid:#191C22;--border:rgba(255,255,255,.12);--shadow:0 8px 28px rgba(0,0,0,.45);--accent:#F27B68;--accent-soft:rgba(242,123,104,.16);--emerald:#34D399}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
 body.map-ready{width:100vw;height:100vh;height:100dvh;overflow:hidden}
@@ -71,15 +78,15 @@ a:hover{text-decoration:underline}
 /* Header Navigation */
 #hud-nav{max-width:740px;margin:20px auto 12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .brand-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.brand-row{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-row{display:flex;align-items:center;gap:9px;min-width:0;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px}
 .brand-mark{width:24px;height:24px;border-radius:50%;background:#FCCC0A;color:#18181B;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
-.brand-name{font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
-.brand-role{font:400 11px/1.2 var(--mono);color:var(--ink-3);white-space:nowrap}
+.brand-name{display:block;font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand-role{display:block;font:400 11px/1.2 var(--mono);color:var(--ink-3);white-space:nowrap}
 .nav-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .nav-pills::-webkit-scrollbar{display:none}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;min-height:32px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--ink-2);font:500 12.5px/1 var(--sans);white-space:nowrap;cursor:pointer;text-decoration:none;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
 .pill:hover{background:var(--accent-soft);color:var(--ink);text-decoration:none}
-.pill.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.is-active,.pill.is-active:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pill-resume{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .pill-resume:hover{background:#9E2818;color:#fff}
 .mobile-actions{display:none;align-items:center;gap:6px}
@@ -87,6 +94,7 @@ a:hover{text-decoration:underline}
 /* Semantic Main Drawer */
 #project-drawer{max-width:740px;margin:0 auto 48px;padding:22px 24px 30px}
 .plain-toolbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+#btn-copy-md{white-space:nowrap;flex-shrink:0}
 body.plain .plain-toolbar{display:flex}
 .drawer-header{display:none}
 .sheet-handle{display:none}
@@ -106,6 +114,11 @@ li{margin-bottom:5px}
 .cta:hover{border-color:var(--ink);text-decoration:none}
 .cta-primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .cta-primary:hover{background:#9E2818;border-color:#9E2818}
+.cta-muted{display:inline-flex;align-items:center;padding:6px 10px;border-radius:9px;font:500 12px/1.2 var(--mono);color:var(--ink-3);border:1px dashed var(--border);background:transparent}
+.reads-list{list-style:none;padding:0;margin:10px 0 0}
+.reads-list li{padding:10px 0;border-top:1px solid var(--border);font-size:13.5px;color:var(--ink-2)}
+.reads-list li:first-child{border-top:0;padding-top:4px}
+.reads-list strong{color:var(--ink)}
 .overview-cards{display:none}
 .drawer-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:400 12.5px/1.4 var(--mono)}
 
@@ -120,6 +133,7 @@ body.map-ready #map-hud{display:block}
 .ctrl-btn+.ctrl-btn{border-left:1px solid var(--border)}
 .ctrl-btn:hover{background:var(--accent-soft)}
 .mta-status{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font:500 11px/1 var(--mono);color:var(--ink-2)}
+.mobile-layers-btn{display:none}
 .status-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink-3)}
 .mta-status.is-live .status-dot{background:var(--emerald);border-color:var(--emerald)}
 
@@ -166,7 +180,7 @@ body.map-ready #map-hud{display:block}
   body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
   body.map-ready .doc-section.is-active{display:block}
   body.map-ready .overview-cards{display:grid;gap:8px;margin-top:12px}
-  #layer-hud{top:74px;right:16px}
+  #layer-hud{top:104px;right:16px}
 }
 .qcard{text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qcard:hover{border-color:var(--accent)}
@@ -184,12 +198,14 @@ body.map-ready #map-hud{display:block}
   body.map-ready #project-drawer{position:fixed;left:0;right:0;bottom:0;height:22dvh;min-height:144px;margin:0;padding:8px 16px 24px;z-index:22;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;transition:height 240ms cubic-bezier(.22,1,.36,1)}
   body.map-ready.sheet-expanded #project-drawer{height:75dvh}
   body.map-ready .sheet-handle{display:block;width:38px;height:4px;border-radius:99px;background:var(--ink-3);opacity:.38;margin:2px auto 10px;cursor:pointer}
-  body.map-ready .mobile-peek-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+  body.map-ready .mobile-peek-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;padding-right:18px;margin-bottom:8px;border-bottom:1px solid var(--border);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%)}
   body.map-ready .mobile-peek-pills::-webkit-scrollbar{display:none}
   body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
   body.map-ready .doc-section.is-active{display:block}
   body.map-ready .overview-cards{display:grid;gap:8px;margin-top:10px}
   body.map-ready .map-ctrl-wrap{top:68px;right:10px}
+  body.map-ready .mobile-layers-btn{display:inline-flex;align-items:center;padding:5px 10px;min-height:28px;font:600 11.5px/1 var(--sans);color:var(--ink);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+  body.map-ready .mobile-layers-btn.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
   body.map-ready #layer-hud{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px)}
   body.map-ready.sheet-expanded #layer-hud{bottom:calc(75dvh + 10px)}
   body.map-ready #transit-card{left:10px;right:10px;width:auto;bottom:calc(22dvh + 10px);padding:10px 12px}
@@ -200,27 +216,41 @@ body.map-ready #map-hud{display:block}
 
 /* Plain / List View */
 body.plain{overflow:auto!important;height:auto!important}
-body.plain #map,body.plain #map-hud{display:none!important}
+body.plain #map,body.plain #map-hud,body.plain #btn-layers{display:none!important}
 body.plain #hud-nav{position:static;margin:16px auto 12px;max-width:740px}
+body.plain .brand-role{display:block}
 body.plain #hud-nav .nav-pills{display:flex}
-body.plain #hud-nav .mobile-actions{display:flex}
-body.plain #project-drawer{position:static;max-width:740px;height:auto!important;max-height:none;margin:0 auto 48px;padding:22px 24px 30px;transform:none!important;opacity:1!important;pointer-events:auto!important;border-radius:14px}
+body.plain #project-drawer{position:static;width:100%!important;max-width:740px!important;height:auto!important;max-height:none;margin:0 auto 48px;padding:22px 24px 30px;transform:none!important;opacity:1!important;pointer-events:auto!important;border-radius:14px}
+@media(min-width:768px){body.plain #hud-nav .mobile-actions{display:none!important}}
+@media(max-width:767px){body.plain #hud-nav .mobile-actions{display:flex}body.plain #hud-nav #btn-plain-view,body.plain #hud-nav .nav-pills .pill-resume{display:none!important}}
 body.plain .doc-section{display:block!important;border-top:1px solid var(--border);padding:16px 0}
 body.plain #intro-overview{border-top:0;padding-top:4px}
 body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,body.plain .mobile-peek-pills{display:none!important}
+body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-color-scheme:dark){
+  .pill.is-active,.pill.is-active:hover,.seg button.is-on,body.map-ready .mobile-layers-btn.is-active{background:var(--ink);color:#18181B}
+  .pill-resume,.cta-primary{color:#18181B}
+  .pill-resume:hover,.cta-primary:hover{background:#F59282;border-color:#F59282;color:#18181B}
+  .seg{background:rgba(255,255,255,.05)}
+  .trunk-pill.is-on{border-color:rgba(255,255,255,.35)}
+  .proj-marker{border-color:rgba(255,255,255,.18)}
+  .proj-marker:hover,.proj-marker.is-active{background:var(--ink);color:#18181B;border-color:var(--ink)}
+  .proj-marker.is-active .proj-pin-dot{background:#18181B;border-color:var(--accent)}
+  body.map-ready #map{background:#121417}
+}
 </style>
 </head>
 <body>
 <header id="hud-nav" class="glass" aria-label="Primary portfolio navigation">
   <div class="brand-top">
-    <div class="brand-row">
+    <button type="button" class="brand-row" id="btn-home" aria-label="Walsh Kang — return to overview">
       <span class="brand-mark" aria-hidden="true">W</span>
-      <div>
-        <div class="brand-name">Walsh Kang</div>
-        <div class="brand-role">GTM Engineer &amp; Product Strategist</div>
-      </div>
-    </div>
+      <span>
+        <span class="brand-name">Walsh Kang</span>
+        <span class="brand-role">Strategy &amp; Applied AI</span>
+      </span>
+    </button>
     <div class="mobile-actions">
       <a class="pill pill-resume" href="resume.html">Resume →</a>
       <button type="button" class="pill" id="btn-mobile-list" aria-pressed="false">List</button>
@@ -230,6 +260,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
     <a class="pill" href="#project-last-mile" data-target="project-last-mile">Last Mile</a>
     <a class="pill" href="#project-gradeline" data-target="project-gradeline">GradeLine</a>
     <a class="pill" href="#project-acerca" data-target="project-acerca">Acerca</a>
+    <a class="pill" href="#project-harness" data-target="project-harness">AI Harness</a>
     <button type="button" class="pill" id="btn-layers" aria-expanded="false">Layers ▾</button>
     <button type="button" class="pill" id="btn-plain-view" aria-pressed="false">Plain View</button>
     <a class="pill pill-resume" href="resume.html">Resume →</a>
@@ -242,24 +273,26 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
     <button type="button" class="pill" data-target="project-last-mile">Last Mile</button>
     <button type="button" class="pill" data-target="project-gradeline">GradeLine</button>
     <button type="button" class="pill" data-target="project-acerca">Acerca</button>
-    <button type="button" class="pill" id="btn-mobile-layers" aria-expanded="false">Layers ▾</button>
+    <button type="button" class="pill" data-target="project-harness">AI Harness</button>
+    <button type="button" class="pill" data-target="reads-list">Reads</button>
   </div>
   <div class="plain-toolbar">
-    <span class="meta-mono">Agent &amp; List Mode · 3 Projects</span>
+    <span class="meta-mono">Agent &amp; List Mode · 4 Projects</span>
     <button type="button" class="cta" id="btn-copy-md">Copy as Markdown</button>
   </div>
   <div class="drawer-header">
-    <span class="meta-mono" id="drawer-kicker">NYC BUILDER MAP · 3 PROJECTS</span>
+    <span class="meta-mono" id="drawer-kicker">NYC BUILDER MAP · 4 PROJECTS</span>
     <button type="button" class="pill" id="btn-close-drawer" aria-label="Close drawer">Esc ✕</button>
   </div>
 
   <section id="intro-overview" class="doc-section is-active">
-    <h1>Walsh Kang — GTM Engineer &amp; Product Strategist</h1>
-    <p>NYU Stern MBA candidate (May 2026) and former Deloitte Consulting strategist building deterministic AI workflows and urban systems across New York City. For full consulting history, see <a href="resume.html"><strong>Resume →</strong></a></p>
+    <h1>Walsh Kang — Strategy &amp; Applied AI</h1>
+    <p>MTA enthusiast; proud Citi Bike key fob holder; prouder cat dad; strategist; AI builder. Senior Consultant at Deloitte (Strategy &amp; Transactions) and NYU Stern MBA ('26) building practical AI tools and urban systems in New York. For the full work history, see <a href="resume.html"><strong>Resume →</strong></a></p>
     <div class="overview-cards">
       <button type="button" class="qcard" data-jump="project-last-mile"><div><strong>Last Mile (2024)</strong><span>Multi-API NYC subway + Citi Bike router (-20 min/trip)</span></div><em>Williamsburg →</em></button>
       <button type="button" class="qcard" data-jump="project-gradeline"><div><strong>GradeLine (2026)</strong><span>Deterministic GenAI grading CLI &amp; review queue</span></div><em>NYU Stern →</em></button>
       <button type="button" class="qcard" data-jump="project-acerca"><div><strong>Acerca (2026)</strong><span>Travel planner with frozen contracts &amp; AI gates</span></div><em>Flatiron →</em></button>
+      <button type="button" class="qcard" data-jump="project-harness"><div><strong>Consulting AI Harness (2026)</strong><span>Claude Code / Codex harness for M&amp;A and consulting workflows</span></div><em>30 Rock →</em></button>
     </div>
   </section>
 
@@ -307,10 +340,36 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
     </div>
   </article>
 
+  <article id="project-harness" class="doc-section">
+    <div class="meta-row"><h2>Consulting AI Harness</h2><span class="meta-mono">2026 · Midtown · 30 Rock</span></div>
+    <p><strong>An overeager intern with access to the same files and notes I have.</strong> A local-first SQLite index of project SharePoint files, queryable meeting notes, and Python scripts built to analyze and redline M&amp;A deal documents.</p>
+    <ul>
+      <li><strong>Source of truth at scale:</strong> Across a 200+ person engagement, everyone has access to the same folders—yet finding the current source of truth is still hard. The harness indexes 10,000+ SharePoint files into a locally queryable SQLite database with deterministic Python scripts so I can instantly verify what changed after yesterday's Steering Committee.</li>
+      <li><strong>Strict read-only guardrails:</strong> it relies on written alignment artifacts rather than hearsay, cannot send emails or pings, and never edits source files directly—only generating new draft slides or briefs when ready to answer a question.</li>
+      <li><strong>Cross-functional lookup:</strong> When I need a cross-functional update from Finance or HR, it inspects their active working folders first, then reasons across core deliverables and meeting notes so every answer stays grounded in real team outputs.</li>
+    </ul>
+    <div class="stack-line">STACK: Claude Code · Codex · SQLite · Python (PyMuPDF, RapidOCR, Pillow) · LibreOffice</div>
+    <div class="cta-row">
+      <span class="cta-muted">Internal enterprise tooling (private repo)</span>
+    </div>
+  </article>
+
+  <section id="reads-list" class="doc-section">
+    <div class="meta-row"><h2>Books I Keep Coming Back To</h2><span class="meta-mono">READING LIST · 3 BOOKS</span></div>
+    <ul class="reads-list">
+      <li><strong>The Brothers Karamazov</strong> — <em>"There are many approaches to life, but honesty and a love for one another should be first."</em></li>
+      <li><strong>Gödel, Escher, Bach</strong> — <em>"Loops all the way down, and we are uniquely able to 'pop out' and think ahead."</em></li>
+      <li><strong>Middlemarch</strong> — <em>"Give me an incentive and I'll show you a behavior. Those incentives live deep in our hearts, and connecting with others allows us to have deep compassion for what our incentives are."</em></li>
+    </ul>
+  </section>
+
   <div class="drawer-footer">
-    <a href="resume.html"><strong>Complete Consulting Resume →</strong></a>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a href="resume.html"><strong>Complete Consulting Resume →</strong></a>
+      <button type="button" class="pill" data-target="reads-list">Reads</button>
+    </div>
     <div>
-      <a href="mailto:walsh.w.kang@gmail.com">Email</a> ·
+      <a href="mailto:walsh@walshkang.com">Email</a> ·
       <a href="https://www.linkedin.com/in/walshkang" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
       <a href="https://github.com/walshkang" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
@@ -319,7 +378,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
 
 <div id="map" aria-hidden="true"></div>
 
-<div id="map-hud" aria-hidden="true">
+<div id="map-hud">
   <div class="map-ctrl-wrap">
     <div class="ctrl-group glass" role="group" aria-label="Map controls">
       <button type="button" class="ctrl-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
@@ -330,6 +389,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
       <span class="status-dot"></span>
       <span id="mta-status-text">Scheduled</span>
     </div>
+    <button type="button" class="pill mobile-layers-btn" id="btn-mobile-layers" aria-expanded="false">Layers ▾</button>
   </div>
 
   <aside id="layer-hud" class="glass" aria-label="Map layer controls">
@@ -338,7 +398,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
       <button type="button" class="pill" id="btn-close-layers" aria-label="Close layers">✕</button>
     </div>
     <div class="lh-row">
-      <span class="lh-label">Projects (3)</span>
+      <span class="lh-label">Projects (4)</span>
       <button type="button" class="pill is-active" id="btn-toggle-projects" aria-pressed="true">Visible</button>
     </div>
     <div class="lh-row">
@@ -386,7 +446,8 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
   const PROJECTS = [
     { id: "project-last-mile", label: "Last Mile", kicker: "PROJECT 01 · LAST MILE", coords: [-73.9566, 40.7173], zoom: 13.6 },
     { id: "project-gradeline", label: "GradeLine", kicker: "PROJECT 02 · GRADELINE", coords: [-73.9965, 40.7291], zoom: 14.1 },
-    { id: "project-acerca", label: "Acerca", kicker: "PROJECT 03 · ACERCA", coords: [-73.9897, 40.7410], zoom: 14.1 }
+    { id: "project-acerca", label: "Acerca", kicker: "PROJECT 03 · ACERCA", coords: [-73.9897, 40.7410], zoom: 14.1 },
+    { id: "project-harness", label: "AI Harness", kicker: "PROJECT 04 · CONSULTING AI HARNESS", coords: [-73.9816, 40.7590], zoom: 14.1 }
   ];
 
   const TRUNKS = [
@@ -417,7 +478,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
   let styleMode = "clean";
   let map = null, mapLoaded = false, stopsData = {}, linesData = null;
   let projMarkers = [], liveTrains = [], simTrains = [], isLive = false, selectedTrainId = null;
-  let pollTimer = 0, lastFrame = performance.now();
+  let pollTimer = 0, lastFrame = performance.now(), activeTrainCtrl = null;
 
   // Build trunk filter pills
   const trunkGrid = $("#trunk-grid");
@@ -467,6 +528,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
       map.setLayoutProperty("subway-stops-label", "visibility", ctxVis);
       map.setFilter("subway-stops-label", stopFilter);
     }
+    if (map.getLayer("trains-hit")) map.setLayoutProperty("trains-hit", "visibility", ctxVis);
     if (map.getLayer("trains-circle")) map.setLayoutProperty("trains-circle", "visibility", ctxVis);
     if (map.getLayer("trains-label")) map.setLayoutProperty("trains-label", "visibility", ctxVis);
     updateSimTrains();
@@ -492,15 +554,17 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
 
   function selectSection(id, opts = {}) {
     const proj = PROJECTS.find((p) => p.id === id);
-    const valid = proj ? proj.id : "intro-overview";
+    const isReads = id === "reads-list";
+    const valid = proj ? proj.id : isReads ? "reads-list" : "intro-overview";
     drawer.classList.remove("is-closed");
     drawer.scrollTop = 0;
-    kicker.textContent = proj ? proj.kicker : "NYC BUILDER MAP · 3 PROJECTS";
+    kicker.textContent = proj ? proj.kicker : isReads ? "READING LIST · 3 BOOKS" : "NYC BUILDER MAP · 4 PROJECTS";
     $$(".doc-section").forEach((s) => s.classList.toggle("is-active", s.id === valid));
     $$("[data-target]").forEach((p) => p.classList.toggle("is-active", p.dataset.target === valid));
     projMarkers.forEach((m) => m.el.classList.toggle("is-active", m.id === valid));
-    if (mob() && proj) setSheet(true);
+    if (mob() && (proj || isReads)) setSheet(true);
     if (proj && opts.hash !== false) history.replaceState(null, "", `#${proj.id}`);
+    else if (isReads && opts.hash !== false) history.replaceState(null, "", "#reads-list");
     if (proj && opts.fly !== false) flyToProject(proj);
   }
 
@@ -522,20 +586,32 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
 
   function toggleLayers(force) {
     const open = typeof force === "boolean" ? force : !layerHud.classList.contains("is-open");
+    if (open && mob()) setSheet(false);
     layerHud.classList.toggle("is-open", open);
     $("#btn-layers").setAttribute("aria-expanded", String(open));
     $("#btn-mobile-layers").setAttribute("aria-expanded", String(open));
     $("#btn-layers").classList.toggle("is-active", open);
+    $("#btn-mobile-layers").classList.toggle("is-active", open);
   }
 
   function setPlainMode(on) {
     body.classList.toggle("plain", on);
     $("#btn-plain-view").classList.toggle("is-active", on);
     $("#btn-plain-view").setAttribute("aria-pressed", String(on));
+    $("#btn-plain-view").textContent = on ? "← Map" : "Plain View";
     $("#btn-mobile-list").classList.toggle("is-active", on);
     $("#btn-mobile-list").setAttribute("aria-pressed", String(on));
     $("#btn-mobile-list").textContent = on ? "Map" : "List";
-    if (!on && map) setTimeout(() => map.resize(), 60);
+    if (!on && map) {
+      setTimeout(() => {
+        map.resize();
+        if (mapLoaded && transitMode !== "off") {
+          const src = map.getSource("trains");
+          if (src) src.setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
+          pollTrains();
+        }
+      }, 60);
+    }
   }
 
   // Fallback & Live Train Logic
@@ -642,13 +718,18 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
       ? "all"
       : [...new Set([...activeTrunks].map((id) => TRUNKS.find((t) => t.id === id)?.feed).filter(Boolean))].join(",");
     if (!feeds) return;
-    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 2500);
+    if (activeTrainCtrl) activeTrainCtrl.abort();
+    const ctrl = new AbortController();
+    activeTrainCtrl = ctrl;
+    let timedOut = false;
+    const tm = setTimeout(() => { timedOut = true; ctrl.abort(); }, 3500);
     try {
       const sep = endpointBase.includes("?") ? "&" : "?";
       const res = await fetch(`${endpointBase}${sep}feeds=${encodeURIComponent(feeds)}`, { signal: ctrl.signal, headers: { Accept: "application/json" } });
-      if (!res.ok) throw 0;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (!Array.isArray(data.trains) || !data.trains.length) throw 0;
+      if (ctrl.signal.aborted) return;
+      if (!Array.isArray(data.trains) || !data.trains.length) throw new Error("Empty trains");
       liveTrains = data.trains.map((tr) => {
         const meta = LINE_TRUNK[tr.line] || TRUNKS[0];
         const frac = tr.etaSec ? Math.max(0.08, Math.min(0.82, 1 - tr.etaSec / 180)) : 0.35;
@@ -657,13 +738,18 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
       isLive = true;
       mtaStatus.classList.add("is-live");
       mtaTxt.textContent = "Live MTA";
+      if (mapLoaded && transitMode !== "off") {
+        map.getSource("trains")?.setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
+      }
       if (selectedTrainId) showTrainCard(selectedTrainId);
     } catch {
+      if (ctrl.signal.aborted && !timedOut) return;
       isLive = false;
       mtaStatus.classList.remove("is-live");
       mtaTxt.textContent = "Scheduled";
     } finally {
       clearTimeout(tm);
+      if (activeTrainCtrl === ctrl) activeTrainCtrl = null;
     }
   }
 
@@ -778,6 +864,13 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
         }, beforeLbl);
 
         map.addLayer({
+          id: "trains-hit",
+          type: "circle",
+          source: "trains",
+          paint: { "circle-radius": 16, "circle-opacity": 0 }
+        });
+
+        map.addLayer({
           id: "trains-circle",
           type: "circle",
           source: "trains",
@@ -802,12 +895,14 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
           paint: { "text-color": ["get", "fg"] }
         });
 
-        map.on("click", "trains-circle", (e) => {
-          const f = e.features?.[0];
-          if (f) showTrainCard(f.properties.id);
+        ["trains-hit", "trains-circle"].forEach((layer) => {
+          map.on("click", layer, (e) => {
+            const f = e.features?.[0];
+            if (f) showTrainCard(f.properties.id);
+          });
+          map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
+          map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
         });
-        map.on("mouseenter", "trains-circle", () => { map.getCanvas().style.cursor = "pointer"; });
-        map.on("mouseleave", "trains-circle", () => { map.getCanvas().style.cursor = ""; });
 
         applyTransitFilters();
         map.getSource("trains").setData({ type: "FeatureCollection", features: buildTrainFeatures(0) });
@@ -832,6 +927,14 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
 
   // Wire UI Events
   syncTransitUI();
+  $("#btn-home").addEventListener("click", () => {
+    if (body.classList.contains("plain")) {
+      window.scrollTo({ top: 0, behavior: rm() ? "auto" : "smooth" });
+      return;
+    }
+    selectSection("intro-overview", { hash: false });
+    history.replaceState(null, "", location.pathname + location.search);
+  });
   $$("[data-target]").forEach((el) => el.addEventListener("click", (e) => {
     e.preventDefault();
     if (body.classList.contains("plain")) return $("#" + el.dataset.target)?.scrollIntoView({ behavior: "smooth" });
@@ -873,7 +976,7 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
   });
   $("#btn-close-tc").addEventListener("click", () => { selectedTrainId = null; tc.classList.remove("is-open"); });
   $("#btn-copy-md").addEventListener("click", async () => {
-    const out = ["# Walsh Kang — GTM Engineer & Product Strategist", "Full Resume: https://www.walshkang.com/resume.html", ""];
+    const out = ["# Walsh Kang — Strategy & Applied AI", "Full Resume: https://www.walshkang.com/resume.html", ""];
     $$("#project-drawer article").forEach((art) => {
       out.push(`## ${art.querySelector("h2").textContent} (${art.querySelector(".meta-mono").textContent})`);
       art.querySelectorAll("p,li,.stack-line").forEach((el) => out.push(el.tagName === "LI" ? `- ${el.textContent}` : el.textContent));
@@ -882,10 +985,11 @@ body.plain .drawer-header,body.plain .overview-cards,body.plain .sheet-handle,bo
     });
     try { await navigator.clipboard.writeText(out.join("\n")); $("#btn-copy-md").textContent = "Copied ✓"; setTimeout(() => { $("#btn-copy-md").textContent = "Copy as Markdown"; }, 1800); } catch {}
   });
+  const hasSection = (h) => h === "reads-list" || PROJECTS.some((p) => p.id === h);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !body.classList.contains("plain")) closeDrawer(); });
-  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PROJECTS.some((p) => p.id === h)) selectSection(h, { hash: false }); });
+  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (hasSection(h)) selectSection(h, { hash: false }); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pollTrains(); });
-  if (PROJECTS.some((p) => p.id === location.hash.slice(1))) selectSection(location.hash.slice(1), { hash: false, fly: false });
+  if (hasSection(location.hash.slice(1))) selectSection(location.hash.slice(1), { hash: false, fly: false });
   if (map && PROJECTS.some((p) => p.id === location.hash.slice(1))) map.once("load", () => flyToProject(PROJECTS.find((p) => p.id === location.hash.slice(1))));
 })();
 </script>

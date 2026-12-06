@@ -1,133 +1,371 @@
-const FEEDS = {
-  "123456": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs",
-  ace: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace",
-  bdfm: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-bdfm",
-  g: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-g",
-  jz: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-jz",
-  l: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-l",
-  nqrw: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-nqrw",
-  "7": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-7",
-  si: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si",
-};
-const TRUNK_OF = {
-  "1": "123", "2": "123", "3": "123", "4": "456", "5": "456", "6": "456", "6X": "456", "7": "7", "7X": "7",
-  A: "ace", C: "ace", E: "ace", B: "bdfm", D: "bdfm", F: "bdfm", FX: "bdfm", M: "bdfm", G: "g", J: "jz", Z: "jz",
-  L: "l", N: "nqrw", Q: "nqrw", R: "nqrw", W: "nqrw", GS: "s", FS: "s", H: "s", S: "s", SI: "sir",
-};
-const TERMINALS = {
-  L01: "8 Av", L29: "Canarsie–Rockaway Pkwy", G22: "Court Sq", G36: "Church Av",
-  A02: "Inwood–207 St", A65: "Ozone Park", H11: "Far Rockaway", F14: "Jamaica–179 St",
-  G05: "Jamaica Center", R01: "Astoria–Ditmars Blvd", D43: "Coney Island", "701": "Flushing–Main St",
-  "726": "34 St–Hudson Yards", "101": "Van Cortlandt–242 St", "142": "South Ferry",
-  "401": "Woodlawn", "423": "Utica Av", "601": "Pelham Bay Park", "640": "Brooklyn Bridge",
-};
-const STATUS = ["INCOMING_AT", "STOPPED_AT", "IN_TRANSIT_TO"];
-const DEC = new TextDecoder();
+import protoRoot from "./lib/nyct-proto.js";
 
-function readVarint(b, p) {
-  let lo = 0, hi = 0, s = 0;
-  while (p.i < b.length) {
-    const byte = b[p.i++];
-    if (s < 28) lo |= (byte & 0x7f) << s; else hi |= (byte & 0x7f) << (s - 28);
-    if ((byte & 0x80) === 0) return hi * 268435456 + (lo >>> 0);
-    s += 7;
-  }
+const FeedMessage = protoRoot.transit_realtime.FeedMessage;
+
+const FEEDS = {
+  "123456": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs",
+  ace: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-ace",
+  bdfm: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-bdfm",
+  g: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-g",
+  jz: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-jz",
+  l: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-l",
+  nqrw: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-nqrw",
+  si: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct-v2%2Fgtfs-si",
+};
+
+const FEED_ALIASES = {
+  "7": "123456",
+  "7x": "123456",
+};
+
+const ROUTE_TO_FEED = {
+  "1": "123456", "2": "123456", "3": "123456",
+  "4": "123456", "5": "123456", "6": "123456", "6X": "123456",
+  "7": "123456", "7X": "123456", GS: "123456",
+  A: "ace", C: "ace", E: "ace", H: "ace",
+  B: "bdfm", D: "bdfm", F: "bdfm", FX: "bdfm", M: "bdfm", FS: "bdfm",
+  G: "g",
+  J: "jz", Z: "jz",
+  L: "l",
+  N: "nqrw", Q: "nqrw", R: "nqrw", W: "nqrw",
+  SI: "si", SIR: "si",
+};
+
+const TRUNK_OF = {
+  "1": "123", "2": "123", "3": "123",
+  "4": "456", "5": "456", "6": "456", "6X": "456",
+  "7": "7", "7X": "7",
+  A: "ace", C: "ace", E: "ace",
+  B: "bdfm", D: "bdfm", F: "bdfm", FX: "bdfm", M: "bdfm",
+  G: "g",
+  J: "jz", Z: "jz",
+  L: "l",
+  N: "nqrw", Q: "nqrw", R: "nqrw", W: "nqrw",
+  GS: "s", FS: "s", H: "s", S: "s",
+  SI: "sir", SIR: "sir",
+};
+
+const TERMINALS = {
+  L01: "8 Av", L29: "Canarsie–Rockaway Pkwy",
+  G22: "Court Sq", G36: "Church Av",
+  A02: "Inwood–207 St", A65: "Ozone Park", H11: "Far Rockaway",
+  F14: "Jamaica–179 St", G05: "Jamaica Center",
+  R01: "Astoria–Ditmars Blvd", D43: "Coney Island",
+  "701": "Flushing–Main St", "726": "34 St–Hudson Yards",
+  "101": "Van Cortlandt–242 St", "142": "South Ferry",
+  "401": "Woodlawn", "423": "Utica Av",
+  "601": "Pelham Bay Park", "640": "Brooklyn Bridge",
+};
+
+const STATUS = ["INCOMING_AT", "STOPPED_AT", "IN_TRANSIT_TO"];
+const MEM_TTL_MS = 20_000;
+const MAX_MEM_ENTRIES = 64;
+const memCache = new Map();
+const inflight = new Map();
+
+function toNum(v) {
+  if (typeof v === "number") return v;
+  if (v && typeof v.toNumber === "function") return v.toNumber();
+  if (v && typeof v.low === "number") return v.low >>> 0;
   return 0;
 }
-function parseMsg(b, start, end, fn) {
-  const p = { i: start };
-  while (p.i < end) {
-    const tag = readVarint(b, p), num = tag >>> 3, wt = tag & 7;
-    if (wt === 0) fn(num, readVarint(b, p));
-    else if (wt === 1) p.i += 8;
-    else if (wt === 2) { const len = readVarint(b, p); fn(num, [p.i, p.i + len]); p.i += len; }
-    else if (wt === 5) p.i += 4;
-    else break;
-  }
-}
-const str = (b, r) => DEC.decode(b.subarray(r[0], r[1]));
 
-function decodeFeed(buf, nowSec) {
-  const trips = new Map(), vehicles = new Map();
-  parseMsg(buf, 0, buf.length, (f, v) => {
-    if (f !== 2 || !Array.isArray(v)) return;
-    parseMsg(buf, v[0], v[1], (ef, ev) => {
-      if (ef === 3) {
-        let tripId = "", route = "", stops = [];
-        parseMsg(buf, ev[0], ev[1], (tf, tv) => {
-          if (tf === 1) parseMsg(buf, tv[0], tv[1], (df, dv) => { if (df === 1) tripId = str(buf, dv); if (df === 5) route = str(buf, dv); });
-          if (tf === 2) {
-            let stopId = "", time = 0;
-            parseMsg(buf, tv[0], tv[1], (sf, sv) => {
-              if (sf === 4) stopId = str(buf, sv);
-              if ((sf === 2 || sf === 3) && !time) parseMsg(buf, sv[0], sv[1], (af, av) => { if (af === 2) time = av; });
-            });
-            if (stopId && time >= nowSec - 30) stops.push({ stopId, time });
-          }
+function normalizeJson(val) {
+  if (val === null || val === undefined) return val;
+  if (typeof val !== "object") return val;
+  if (typeof val.toNumber === "function") return val.toNumber();
+  if (Array.isArray(val)) return val.map(normalizeJson);
+  const out = {};
+  for (const [k, v] of Object.entries(val)) {
+    const cleanKey = k.startsWith(".") ? k.slice(1) : k;
+    out[cleanKey] = normalizeJson(v);
+  }
+  return out;
+}
+
+function getMem(key) {
+  const hit = memCache.get(key);
+  if (!hit) return null;
+  if (Date.now() > hit.expiresAt) {
+    memCache.delete(key);
+    return null;
+  }
+  return hit.body;
+}
+
+function setMem(key, body) {
+  if (memCache.size >= MAX_MEM_ENTRIES) {
+    const oldest = memCache.keys().next().value;
+    if (oldest !== undefined) memCache.delete(oldest);
+  }
+  memCache.set(key, { expiresAt: Date.now() + MEM_TTL_MS, body });
+}
+
+function decodeFeedTrains(buf, nowSec, routeFilter) {
+  const msg = FeedMessage.decode(buf);
+  const trips = new Map();
+  const vehicles = new Map();
+
+  for (const entity of msg.entity || []) {
+    if (entity.tripUpdate?.trip?.tripId) {
+      const tu = entity.tripUpdate;
+      const trip = tu.trip;
+      const routeId = trip.routeId || "";
+      if (!TRUNK_OF[routeId]) continue;
+      if (routeFilter && !routeFilter.has(routeId)) continue;
+
+      const nyct = trip[".nyctTripDescriptor"] || null;
+      if (nyct && nyct.isAssigned === false) continue;
+
+      const stops = [];
+      for (const stu of tu.stopTimeUpdate || []) {
+        if (!stu.stopId) continue;
+        const arr = toNum(stu.arrival?.time);
+        const dep = toNum(stu.departure?.time);
+        if (!arr && !dep) continue;
+        const nstu = stu[".nyctStopTimeUpdate"] || null;
+        stops.push({
+          seq: stu.stopSequence || 0,
+          stopId: stu.stopId,
+          arr: arr || dep,
+          dep: dep || arr,
+          track: nstu?.actualTrack || nstu?.scheduledTrack || null,
         });
-        if (tripId && TRUNK_OF[route] && stops.length) trips.set(tripId, { route, stops });
       }
-      if (ef === 4) {
-        let tripId = "", route = "", stopId = "", status = 2;
-        parseMsg(buf, ev[0], ev[1], (vf, vv) => {
-          if (vf === 1) parseMsg(buf, vv[0], vv[1], (df, dv) => { if (df === 1) tripId = str(buf, dv); if (df === 5) route = str(buf, dv); });
-          if (vf === 4) status = vv;
-          if (vf === 7) stopId = str(buf, vv);
-        });
-        if (tripId && TRUNK_OF[route] && stopId) vehicles.set(tripId, { route, stopId, status });
-      }
-    });
-  });
+      if (!stops.length) continue;
+
+      trips.set(trip.tripId, {
+        tripId: trip.tripId,
+        routeId,
+        nyct,
+        stops,
+      });
+    } else if (entity.vehicle?.trip?.tripId) {
+      const vp = entity.vehicle;
+      const trip = vp.trip;
+      const routeId = trip.routeId || "";
+      if (!TRUNK_OF[routeId]) continue;
+      if (routeFilter && !routeFilter.has(routeId)) continue;
+
+      vehicles.set(trip.tripId, {
+        stopId: vp.stopId || "",
+        seq: vp.currentStopSequence || 0,
+        status: typeof vp.currentStatus === "number" ? vp.currentStatus : 2,
+        timestamp: toNum(vp.timestamp),
+      });
+    }
+  }
 
   const out = [];
-  const cap = new Map();
   for (const [tripId, t] of trips) {
     const v = vehicles.get(tripId);
-    const stopId = v?.stopId || t.stops[0].stopId;
-    const nxt = t.stops.find((s) => s.stopId !== stopId && s.time >= nowSec) || t.stops.find((s) => s.time >= nowSec) || t.stops[0];
-    const dir = stopId.endsWith("N") ? "N" : "S";
-    const key = `${t.route}-${dir}`;
-    if ((cap.get(key) || 0) >= 2) continue;
-    cap.set(key, (cap.get(key) || 0) + 1);
-    const lastId = t.stops[t.stops.length - 1]?.stopId.replace(/[NS]$/, "") || "";
-    const headsign = TERMINALS[lastId] || (dir === "N" ? "Uptown / Manhattan" : "Downtown / Brooklyn");
-    out.push({
-      id: `${t.route}-${tripId}`,
-      line: t.route.replace(/X$/, ""),
-      trunk: TRUNK_OF[t.route],
-      headsign,
-      stopId,
-      nextStopId: nxt.stopId,
-      status: STATUS[v?.status ?? 2] || "IN_TRANSIT_TO",
-      etaSec: Math.max(0, nxt.time - nowSec),
-      upcoming: t.stops.slice(0, 3).map((s) => ({
+    const stops = t.stops;
+    const firstTime = stops[0].dep || stops[0].arr;
+
+    // Skip unstarted future trips lingering at origin terminals
+    if (!v && firstTime > nowSec + 120) continue;
+    if (v && v.seq <= 1 && firstTime > nowSec + 90) continue;
+
+    let idx = -1;
+    if (v?.stopId) {
+      idx = stops.findIndex((s) => s.stopId === v.stopId);
+    }
+    if (idx === -1 && v?.seq) {
+      idx = stops.findIndex((s) => s.seq === v.seq);
+    }
+    if (idx === -1) {
+      idx = stops.findIndex((s) => (s.arr || s.dep) >= nowSec - 15);
+    }
+    if (idx === -1) continue;
+
+    const toStop = stops[idx];
+    const fromStop = idx > 0 ? stops[idx - 1] : stops[idx];
+    const depTime = fromStop.dep || fromStop.arr;
+    const arrTime = toStop.arr || toStop.dep;
+
+    const nyctDir = t.nyct?.direction;
+    const direction =
+      nyctDir === 1 ? "N"
+      : nyctDir === 3 ? "S"
+      : toStop.stopId.endsWith("N") ? "N"
+      : "S";
+
+    const currentStatus = STATUS[v?.status ?? 2] || "IN_TRANSIT_TO";
+    const lastBase = (stops[stops.length - 1]?.stopId || "").replace(/[NS]$/, "");
+    const headsign = TERMINALS[lastBase] || (direction === "N" ? "Uptown / Bronx" : "Downtown / Brooklyn");
+    const line = t.routeId.replace(/X$/, "");
+    const upcoming = stops
+      .slice(idx, idx + 3)
+      .map((s) => ({
         stopId: s.stopId,
-        etaMin: Math.max(0, Math.round((s.time - nowSec) / 60)),
-      })),
+        etaMin: Math.max(0, Math.round(((s.arr || s.dep) - nowSec) / 60)),
+      }));
+
+    out.push({
+      id: `${t.routeId}-${tripId}`,
+      tripId,
+      routeId: t.routeId,
+      line,
+      trunk: TRUNK_OF[t.routeId],
+      direction,
+      headsign,
+      trainId: t.nyct?.trainId || null,
+      track: toStop.track,
+      fromStopId: fromStop.stopId,
+      toStopId: toStop.stopId,
+      depTime,
+      arrTime,
+      currentStatus,
+      // Backward-compatible fields for v1 client
+      stopId: fromStop.stopId,
+      nextStopId: toStop.stopId,
+      status: currentStatus,
+      etaSec: Math.max(0, arrTime - nowSec),
+      upcoming,
     });
   }
   return out;
 }
 
+function resolveFeedKeys(url) {
+  const rawRoutes = url.searchParams.get("routes");
+  if (rawRoutes) {
+    const routes = rawRoutes
+      .split(",")
+      .map((s) => s.trim().toUpperCase())
+      .filter((r) => ROUTE_TO_FEED[r]);
+    const routeSet = new Set(routes);
+    // Automatically allow express variants when base route is requested
+    if (routeSet.has("6")) routeSet.add("6X");
+    if (routeSet.has("7")) routeSet.add("7X");
+    if (routeSet.has("F")) routeSet.add("FX");
+    const feedKeys = [...new Set([...routeSet].map((r) => ROUTE_TO_FEED[r]).filter(Boolean))].sort();
+    return { feedKeys, routeFilter: routeSet };
+  }
+
+  const rawFeeds = (url.searchParams.get("feeds") || "l,ace,nqrw").toLowerCase();
+  const feedKeys =
+    rawFeeds === "all"
+      ? Object.keys(FEEDS).sort()
+      : [
+          ...new Set(
+            rawFeeds
+              .split(",")
+              .map((s) => FEED_ALIASES[s.trim()] || s.trim())
+              .filter((k) => FEEDS[k])
+          ),
+        ].sort();
+  return { feedKeys, routeFilter: null };
+}
+
+async function fetchInspectEntity(tripId, routeParam) {
+  const routeKey = (routeParam || "").trim().toUpperCase();
+  const feedKey = ROUTE_TO_FEED[routeKey] || "123456";
+  const res = await fetch(FEEDS[feedKey]);
+  if (!res.ok) throw new Error(`Upstream MTA feed ${feedKey} HTTP ${res.status}`);
+  const msg = FeedMessage.decode(new Uint8Array(await res.arrayBuffer()));
+  const entities = (msg.entity || [])
+    .filter((e) => e.tripUpdate?.trip?.tripId === tripId || e.vehicle?.trip?.tripId === tripId)
+    .map(normalizeJson);
+  return JSON.stringify({
+    updatedAt: Math.floor(Date.now() / 1000),
+    feed: feedKey,
+    header: normalizeJson(msg.header),
+    tripId,
+    route: routeKey || null,
+    entities,
+  });
+}
+
+async function fetchFeedTrains(feedKeys, routeFilter) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const results = await Promise.allSettled(
+    feedKeys.map((k) =>
+      fetch(FEEDS[k]).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    )
+  );
+  const trains = results.flatMap((r) =>
+    r.status === "fulfilled" ? decodeFeedTrains(new Uint8Array(r.value), nowSec, routeFilter) : []
+  );
+  return JSON.stringify({
+    updatedAt: nowSec,
+    feeds: feedKeys,
+    routes: routeFilter ? [...routeFilter].sort() : null,
+    count: trains.length,
+    trains,
+  });
+}
+
+function jsonResponse(body, cacheHeader = "public, max-age=15, s-maxage=20, stale-while-revalidate=30") {
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": cacheHeader,
+      "Access-Control-Allow-Origin": "*",
+    },
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
-    if (request.method === "OPTIONS") return new Response(null, { headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,OPTIONS" } });
     const url = new URL(request.url);
-    const raw = (url.searchParams.get("feeds") || "l,ace,nqrw").toLowerCase();
-    const feeds = raw === "all" ? Object.keys(FEEDS) : [...new Set(raw.split(",").map((s) => s.trim()).filter((k) => FEEDS[k]))];
+    if (!url.pathname.startsWith("/api/trains")) {
+      return env.ASSETS ? env.ASSETS.fetch(request) : new Response("Not found", { status: 404 });
+    }
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS",
+        },
+      });
+    }
+
+    const tripId = url.searchParams.get("tripId");
+    if (tripId) {
+      const routeParam = url.searchParams.get("route") || "";
+      const cacheKey = `inspect:${routeParam.toUpperCase()}:${tripId}`;
+      const memHit = getMem(cacheKey);
+      if (memHit) return jsonResponse(memHit, "public, max-age=10, s-maxage=15");
+
+      let p = inflight.get(cacheKey);
+      if (!p) {
+        p = fetchInspectEntity(tripId, routeParam).finally(() => inflight.delete(cacheKey));
+        inflight.set(cacheKey, p);
+      }
+      const body = await p;
+      setMem(cacheKey, body);
+      return jsonResponse(body, "public, max-age=10, s-maxage=15");
+    }
+
+    const { feedKeys, routeFilter } = resolveFeedKeys(url);
+    const cacheKey = `trains:${feedKeys.join(",")}:${routeFilter ? [...routeFilter].sort().join(",") : "all"}`;
+    const memHit = getMem(cacheKey);
+    if (memHit) return jsonResponse(memHit);
+
     const cache = typeof caches !== "undefined" ? caches.default : null;
-    if (cache) { const hit = await cache.match(request); if (hit) return hit; }
-    const nowSec = Math.floor(Date.now() / 1000);
-    const results = await Promise.allSettled(feeds.map((k) => fetch(FEEDS[k]).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))));
-    const trains = results.flatMap((r) => (r.status === "fulfilled" ? decodeFeed(new Uint8Array(r.value), nowSec) : []));
-    const res = new Response(JSON.stringify({ updatedAt: nowSec, feeds, trains }), {
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=20, s-maxage=25, stale-while-revalidate=60",
-        "Access-Control-Allow-Origin": "*",
-      },
-    });
-    if (cache && ctx?.waitUntil) ctx.waitUntil(cache.put(request, res.clone()));
+    const cacheReq = new Request(`${url.origin}/api/trains?_k=${encodeURIComponent(cacheKey)}`);
+    if (cache) {
+      const edgeHit = await cache.match(cacheReq);
+      if (edgeHit) {
+        const body = await edgeHit.text();
+        setMem(cacheKey, body);
+        return jsonResponse(body);
+      }
+    }
+
+    let p = inflight.get(cacheKey);
+    if (!p) {
+      p = fetchFeedTrains(feedKeys, routeFilter).finally(() => inflight.delete(cacheKey));
+      inflight.set(cacheKey, p);
+    }
+    const body = await p;
+    setMem(cacheKey, body);
+    const res = jsonResponse(body);
+    if (cache && ctx?.waitUntil) {
+      ctx.waitUntil(cache.put(cacheReq, res.clone()));
+    }
     return res;
   },
 };

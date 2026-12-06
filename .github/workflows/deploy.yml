@@ -24,7 +24,7 @@ jobs:
       - name: Assemble static artifact
         run: |
           mkdir -p _site/lovable-uploads _site/data
-          cp index.html resume.html CNAME .nojekyll robots.txt Walsh-Kang-Resume.pdf favicon.ico apple-touch-icon.png og-image.png _site/
+          cp index.html resume.html CNAME .nojekyll robots.txt llms.txt Walsh-Kang-Resume.pdf favicon.ico apple-touch-icon.png og-image.png _site/
           cp -R lovable-uploads/. _site/lovable-uploads/
           cp -R data/. _site/data/
           cp _site/index.html _site/404.html

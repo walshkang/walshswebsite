@@ -1,0 +1,16 @@
+# Walsh Kang — Strategy & Applied AI
+
+> Senior Consultant at Deloitte (Strategy & Transactions) and NYU Stern MBA ('26) building practical AI workflows, transit tools, and agent harnesses in New York City.
+
+- Website: https://www.walshkang.com
+- Full Resume: https://www.walshkang.com/resume.html
+- Email: walsh@walshkang.com
+- GitHub: https://github.com/walshkang
+- LinkedIn: https://www.linkedin.com/in/walshkang
+
+## Projects
+
+- **Last Mile (2024)** — Williamsburg / Bedford Av: Multi-API routing engine unifying NYC subway transit, real-time Citi Bike dock availability (GBFS), and mapping APIs into a single mixed-mode route planner (-20+ min/commute). Demo: https://transit-spoke-navigator.vercel.app/ | Repo: https://github.com/walshkang/transit-spoke-navigator
+- **GradeLine (2026)** — NYU Stern / Wash Sq: Deterministic Python CLI automating institutional grading workflows with schema-enforced Gemini outputs, annotated PDFs, and human-in-the-loop review queues (112 tests). Repo: https://github.com/walshkang/sda-grader
+- **Acerca (2026)** — Flatiron / Union Sq: Deterministic travel planning architecture built across 130+ commits with frozen entity contracts, OSRM routing, vector transit overlays, and human-in-the-loop AI verification gates. Repo: https://github.com/walshkang/acerca
+- **Consulting AI Harness (2026)** — Midtown / 30 Rock: Local-first SQLite index of 10,000+ project SharePoint files, queryable meeting notes, and deterministic Python scripts built to analyze and redline M&A deal documents with strict read-only guardrails (internal enterprise tooling, private repo).

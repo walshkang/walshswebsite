@@ -13,6 +13,8 @@ engine.bin
 node_modules
 dist
 dist-ssr
+_site
+.wrangler
 *.local
 
 # Editor directories and files

@@ -1,13 +1,18 @@
-# Demand-Driven Live MTA GTFS-RT Edge Proxy (`/api/trains`)
+# Live MTA GTFS-RT Edge Worker (`/api/trains`)
 
-Zero-dependency Cloudflare Worker decoding all 9 keyless NYC Subway GTFS-Realtime feeds (`123456`, `ace`, `bdfm`, `g`, `jz`, `l`, `nqrw`, `7`, `si`) on demand via `?feeds=l,ace,nqrw` or `?feeds=all`.
+Zero-`eval` Cloudflare Worker (using compiled static `protobufjs/minimal` in `worker/lib/nyct-proto.js`) decoding all MTA `nyct-v2` NYC Subway GTFS-Realtime feeds alongside static assets staged into `_site/`.
 
-## Deploy
+## Endpoints
+- `GET /api/trains?feeds=l,ace,nqrw` (or `feeds=all`) — returns compact live train telemetry (`depTime`, `arrTime`, `fromStopId`, `toStopId`, `trainId`, `track`, `direction`, `currentStatus`).
+- `GET /api/trains?routes=A,B,D,2,3,4,5,N,Q,L,G,7` — fetches only the required feeds (`7` mapped directly to `nyct-v2/gtfs`) and filters to requested routes.
+- `GET /api/trains?tripId=...&route=...` — fetches and decodes only the single feed for `route` and returns the full normalized `FeedEntity` protobuf JSON (including `nyctTripDescriptor` and `nyctStopTimeUpdate`) for click inspection.
+
+## Local Dev & Deploy
 ```bash
-cd worker
-npx wrangler deploy
+npm run stage
+npx wrangler dev
 ```
-
-## Wiring to `www.walshkang.com`
-1. **Same-origin route (if DNS is on Cloudflare):** Route `www.walshkang.com/api/trains*` to `walshkang-mta-trains`.
-2. **Cross-origin `workers.dev` URL (if keeping GitHub Pages DNS directly):** Set `window.MTA_TRAINS_ENDPOINT = "https://walshkang-mta-trains.<your-subdomain>.workers.dev/api/trains";` in `index.html`, or test live via `?trains_api=https://...`.
+Deploy to preview (`*.workers.dev`):
+```bash
+npm run deploy
+```

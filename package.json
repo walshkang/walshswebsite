@@ -1,0 +1,21 @@
+{
+  "name": "walshswebsite",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "build:gtfs": "node scripts/build-gtfs.mjs",
+    "build:proto": "pbjs -t static-module -w es6 --no-create --no-encode --no-verify --no-convert --no-delimited --no-typeurl --no-comments --no-beautify --force-number -o worker/lib/nyct-proto.js proto/gtfs-realtime.proto proto/nyct-subway.proto",
+    "stage": "node scripts/stage-site.mjs",
+    "dev": "npm run stage && wrangler dev",
+    "deploy": "npm run stage && wrangler deploy"
+  },
+  "dependencies": {
+    "protobufjs": "^8.8.1"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.6.1",
+    "protobufjs-cli": "^2.7.1",
+    "wrangler": "~4.85.0"
+  }
+}
