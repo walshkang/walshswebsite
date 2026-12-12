@@ -104,7 +104,11 @@
     let mapLoaded = false;
     let tracksData = null;
     let stopsData = {};
+    let stopsLoaded = false;
     let segmentsData = null;
+    let ensureInflight = null;
+    let hoverBound = false;
+    let copyBound = false;
 
     const trainStates = new Map();
     let simTrains = [];
@@ -373,7 +377,11 @@
       if (inspectCtrl) inspectCtrl.abort();
       const ctrl = new AbortController();
       inspectCtrl = ctrl;
-      const tm = setTimeout(() => ctrl.abort(), INSPECT_TIMEOUT_MS);
+      let timedOut = false;
+      const tm = setTimeout(() => {
+        timedOut = true;
+        ctrl.abort();
+      }, INSPECT_TIMEOUT_MS);
       try {
         const sep = endpointBase.includes("?") ? "&" : "?";
         const url = `${endpointBase}${sep}tripId=${encodeURIComponent(tr.tripId)}&route=${encodeURIComponent(tr.routeId || tr.line)}`;
@@ -393,7 +401,7 @@
         tcProto.innerHTML = highlightJson(payload);
         tcProto.scrollTop = prevScroll;
       } catch (err) {
-        if (ctrl.signal.aborted && selectedTripId !== tr.tripId) return;
+        if ((ctrl.signal.aborted && !timedOut) || selectedTripId !== tr.tripId) return;
         const fallback = {
           tripId: tr.tripId,
           routeId: tr.routeId,
@@ -467,6 +475,14 @@
       }
     }
 
+    function showCardStale(subText, stopText, badgeText, metaText) {
+      if (!tc.classList.contains("is-open")) return;
+      tcSub.textContent = subText;
+      tcStops.innerHTML = `<li><span>${escapeHtml(stopText)}</span><span class="tc-eta">—</span></li>`;
+      if (tcRefresh && badgeText) tcRefresh.textContent = badgeText;
+      if (tcProtoMeta && metaText) tcProtoMeta.textContent = metaText;
+    }
+
     function closeInspector() {
       if (inspectCtrl) {
         inspectCtrl.abort();
@@ -512,7 +528,7 @@
             color: meta.color,
             fg: meta.fg,
           });
-        } else if (existing.toStopId === tr.fromStopId && existing.visualT < 0.98) {
+        } else if (!reducedMotion() && existing.toStopId === tr.fromStopId && existing.visualT < 0.98) {
           existing.pending = {
             ...tr,
             trunk: meta.id,
@@ -545,7 +561,7 @@
 
     function schedulePoll() {
       if (pollTimer) clearTimeout(pollTimer);
-      if (getTransitMode() === "off" || location.protocol === "file:") {
+      if (isPlain() || getTransitMode() === "off" || location.protocol === "file:") {
         nextPollAt = 0;
         pollTimer = 0;
         return;
@@ -557,12 +573,12 @@
 
     async function poll() {
       const mode = getTransitMode();
-      if (document.visibilityState !== "visible" || mode === "off" || location.protocol === "file:") return;
+      if (document.visibilityState !== "visible" || isPlain() || mode === "off" || location.protocol === "file:") return;
       const active = getActiveTrunks();
       const feeds =
         mode === "all"
           ? "all"
-          : [...new Set([...active].map((id) => TRUNKS.find((t) => t.id === id)?.feed).filter(Boolean))].join(",");
+          : [...new Set([...active].flatMap((id) => (TRUNKS.find((t) => t.id === id)?.feed || "").split(",")).filter(Boolean))].join(",");
       if (!feeds) return;
 
       if (activeTrainCtrl) activeTrainCtrl.abort();
@@ -590,8 +606,14 @@
         onStatusChange(true, trainStates.size);
         schedulePoll();
         if (mapLoaded && getTransitMode() !== "off") pushFrame(0);
-        if (selectedTripId && trainStates.has(selectedTripId)) {
-          openInspector(selectedTripId, false);
+        if (selectedTripId) {
+          if (selectedTripId.startsWith("sim-")) {
+            closeInspector();
+          } else if (trainStates.has(selectedTripId)) {
+            openInspector(selectedTripId, false);
+          } else {
+            showCardStale("Trip completed · Removed from feed", "No longer active on MTA feed", "Ended", "TRIP COMPLETED");
+          }
         }
       } catch {
         if (ctrl.signal.aborted && !timedOut) return;
@@ -599,6 +621,9 @@
         onStatusChange(false, 0);
         schedulePoll();
         if (mapLoaded && getTransitMode() !== "off") pushFrame(0);
+        if (selectedTripId && !selectedTripId.startsWith("sim-")) {
+          showCardStale("Feed offline · Scheduled fallback", "Live telemetry paused", "Sched", "OFFLINE FALLBACK");
+        }
       } finally {
         clearTimeout(tm);
         if (activeTrainCtrl === ctrl) activeTrainCtrl = null;
@@ -607,13 +632,29 @@
 
     function applyFilters() {
       if (!mapLoaded || !map) return;
+      if (!map.getLayer("subway-active")) {
+        ensureSubwayLayers().then((ok) => {
+          if (ok && map.getLayer("subway-active")) applyFilters();
+        });
+        return;
+      }
       const mode = getTransitMode();
       const ctxVis = mode === "off" ? "none" : "visible";
-      const actList = [...getActiveTrunks()];
+      const active = getActiveTrunks();
+      const actList = [...active];
 
       if (mode === "off") {
         if (activeTrainCtrl) activeTrainCtrl.abort();
+        if (pollTimer) {
+          clearTimeout(pollTimer);
+          pollTimer = 0;
+        }
+        nextPollAt = 0;
         clearHover();
+        closeInspector();
+      } else if (selectedTripId) {
+        const tr = isLive && trainStates.size ? trainStates.get(selectedTripId) : simTrains.find((x) => x.tripId === selectedTripId);
+        if (tr && !active.has(tr.trunk)) closeInspector();
       }
       if (map.getLayer("subway-context")) map.setLayoutProperty("subway-context", "visibility", ctxVis);
       if (map.getLayer("subway-active")) {
@@ -639,6 +680,17 @@
       pushFrame(0);
     }
 
+    function onPlainEnter() {
+      clearHover();
+      if (activeTrainCtrl) activeTrainCtrl.abort();
+      if (inspectCtrl) inspectCtrl.abort();
+      if (pollTimer) {
+        clearTimeout(pollTimer);
+        pollTimer = 0;
+      }
+      nextPollAt = 0;
+    }
+
     function onPlainExit() {
       clearHover();
       if (mapLoaded && map && getTransitMode() !== "off") {
@@ -648,224 +700,316 @@
       }
     }
 
+    function handleMapClick(e) {
+      if (!mapLoaded || !map) return false;
+      const layers = ["trains-hit", "trains-circle"].filter((id) => map.getLayer(id));
+      if (!layers.length) return false;
+      const hit = map.queryRenderedFeatures(e.point, { layers });
+      if (!hit || !hit.length) return false;
+      const f = hit[0];
+      openInspector(f.properties.tripId || f.properties.id);
+      return true;
+    }
+
+    function onPageShow() {
+      if (!mapLoaded || !map || isPlain() || getTransitMode() === "off") return;
+      pushFrame(0);
+      ensureAnimationLoop();
+      if (!countdownTimer) countdownTimer = setInterval(updateRefreshBadge, 1000);
+      poll();
+    }
+
+    const REQUIRED_SOURCES = ["subway-lines", "subway-stops", "trains"];
+    const REQUIRED_LAYERS = [
+      "subway-context",
+      "subway-active",
+      "subway-stops-circle",
+      "subway-stops-label",
+      "trains-hit",
+      "trains-circle",
+      "trains-label",
+    ];
+
+    function hasAllLayers() {
+      return Boolean(
+        map &&
+          REQUIRED_SOURCES.every((id) => map.getSource(id)) &&
+          REQUIRED_LAYERS.every((id) => map.getLayer(id))
+      );
+    }
+
+    async function ensureSubwayLayers() {
+      if (!map) return false;
+      if (hasAllLayers()) return true;
+      if (ensureInflight) return ensureInflight;
+
+      ensureInflight = (async () => {
+        try {
+          if (!tracksData) {
+            let tracksRes = await fetch("data/mta-tracks.geojson");
+            if (!tracksRes.ok) {
+              console.error("[trains] Failed mta-tracks.geojson HTTP", tracksRes.status);
+              tracksRes = await fetch("data/subway-lines.geojson");
+            }
+            if (!tracksRes.ok) throw new Error(`Track GeoJSON HTTP ${tracksRes.status}`);
+            tracksData = await tracksRes.json();
+          }
+
+          if (!segmentsData) {
+            const segsRes = await fetch("data/mta-segments.json");
+            if (!segsRes.ok) console.error("[trains] mta-segments.json HTTP", segsRes.status);
+            else segmentsData = await segsRes.json();
+          }
+
+          if (!stopsLoaded) {
+            const stopsRes = await fetch("data/subway-stops.json");
+            if (!stopsRes.ok) throw new Error(`subway-stops.json HTTP ${stopsRes.status}`);
+            stopsData = await stopsRes.json();
+            stopsLoaded = true;
+          }
+
+          const stopsGeo = {
+            type: "FeatureCollection",
+            features: Object.entries(stopsData).map(([id, s]) => ({
+              type: "Feature",
+              properties: { id, name: s.name, trunks: s.trunks },
+              geometry: { type: "Point", coordinates: [s.lon, s.lat] },
+            })),
+          };
+
+          if (!map.getSource("subway-lines")) map.addSource("subway-lines", { type: "geojson", data: tracksData });
+          if (!map.getSource("subway-stops")) map.addSource("subway-stops", { type: "geojson", data: stopsGeo });
+          if (!map.getSource("trains")) {
+            map.addSource("trains", {
+              type: "geojson",
+              promoteId: "tripId",
+              data: { type: "FeatureCollection", features: [] },
+            });
+          }
+
+          const firstSymbolId = map.getStyle()?.layers?.find((l) => l.type === "symbol")?.id;
+
+          if (!map.getLayer("subway-context")) {
+            map.addLayer(
+              {
+                id: "subway-context",
+                type: "line",
+                source: "subway-lines",
+                layout: { "line-join": "round", "line-cap": "round" },
+                paint: {
+                  "line-color": ["get", "color"],
+                  "line-opacity": 0.14,
+                  "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 1.0, 14, 2.0],
+                },
+              },
+              firstSymbolId
+            );
+          }
+
+          if (!map.getLayer("subway-active")) {
+            map.addLayer(
+              {
+                id: "subway-active",
+                type: "line",
+                source: "subway-lines",
+                layout: { "line-join": "round", "line-cap": "round" },
+                paint: {
+                  "line-color": ["get", "color"],
+                  "line-opacity": 0.58,
+                  "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 1.5, 14, 2.7],
+                },
+              },
+              firstSymbolId
+            );
+          }
+
+          if (!map.getLayer("subway-stops-circle")) {
+            map.addLayer(
+              {
+                id: "subway-stops-circle",
+                type: "circle",
+                source: "subway-stops",
+                minzoom: 11.8,
+                paint: {
+                  "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.2, 15, 4.2],
+                  "circle-color": "#FFFFFF",
+                  "circle-stroke-color": "#27272A",
+                  "circle-stroke-width": 1.2,
+                },
+              },
+              firstSymbolId
+            );
+          }
+
+          if (!map.getLayer("subway-stops-label")) {
+            map.addLayer(
+              {
+                id: "subway-stops-label",
+                type: "symbol",
+                source: "subway-stops",
+                minzoom: 13.5,
+                layout: {
+                  "text-field": ["get", "name"],
+                  "text-size": 10.5,
+                  "text-offset": [0, 1.1],
+                  "text-anchor": "top",
+                  "text-font": ["Noto Sans Regular"],
+                },
+                paint: {
+                  "text-color": "#3F3F46",
+                  "text-halo-color": "rgba(255,255,255,0.92)",
+                  "text-halo-width": 1.5,
+                },
+              },
+              firstSymbolId
+            );
+          }
+
+          if (!map.getLayer("trains-hit")) {
+            map.addLayer({
+              id: "trains-hit",
+              type: "circle",
+              source: "trains",
+              paint: { "circle-radius": 16, "circle-opacity": 0 },
+            });
+          }
+
+          if (!map.getLayer("trains-circle")) {
+            map.addLayer({
+              id: "trains-circle",
+              type: "circle",
+              source: "trains",
+              paint: {
+                "circle-radius": [
+                  "interpolate",
+                  ["linear"],
+                  ["zoom"],
+                  10.5,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 9, 5],
+                  12.5,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 10.5, 7],
+                  15,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 12, 8.5],
+                ],
+                "circle-color": ["get", "color"],
+                "circle-opacity": [
+                  "interpolate",
+                  ["linear"],
+                  ["zoom"],
+                  10.5,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.72],
+                  14,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.92],
+                ],
+                "circle-stroke-color": "#FFFFFF",
+                "circle-stroke-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.5, 1.5],
+              },
+            });
+          }
+
+          if (!map.getLayer("trains-label")) {
+            map.addLayer({
+              id: "trains-label",
+              type: "symbol",
+              source: "trains",
+              layout: {
+                "text-field": ["get", "line"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 10.5, 7, 13, 8.5, 15, 10],
+                "text-font": ["Noto Sans Bold"],
+                "text-allow-overlap": true,
+              },
+              paint: {
+                "text-color": ["get", "fg"],
+                "text-opacity": [
+                  "interpolate",
+                  ["linear"],
+                  ["zoom"],
+                  10.5,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.78],
+                  13,
+                  ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.96],
+                ],
+              },
+            });
+          }
+
+          if (!hoverBound) {
+            hoverBound = true;
+            map.on("mousemove", "trains-hit", (e) => {
+              const f = e.features?.[0];
+              if (!f) return;
+              const tid = f.properties.tripId;
+              if (hoveredTripId && hoveredTripId !== tid) {
+                try {
+                  map.setFeatureState({ source: "trains", id: hoveredTripId }, { hover: false });
+                } catch {}
+              }
+              hoveredTripId = tid;
+              try {
+                map.setFeatureState({ source: "trains", id: tid }, { hover: true });
+              } catch {}
+              map.getCanvas().style.cursor = "pointer";
+              if (e.originalEvent?.pointerType !== "touch") {
+                renderTooltip(f.properties, e.point);
+              }
+            });
+
+            map.on("mouseleave", "trains-hit", clearHover);
+            map.on("movestart", clearHover);
+          }
+
+          return true;
+        } catch (err) {
+          console.error("[trains] ensureSubwayLayers failed:", err);
+          return false;
+        } finally {
+          ensureInflight = null;
+        }
+      })();
+
+      return ensureInflight;
+    }
+
     async function init(mapInstance) {
       map = mapInstance;
       mapLoaded = true;
 
-      if (btnCopyProto) {
+      if (btnCopyProto && !copyBound) {
+        copyBound = true;
+        let copyTimer = 0;
         btnCopyProto.addEventListener("click", async () => {
           if (!lastInspectedJson) return;
+          clearTimeout(copyTimer);
           try {
             await navigator.clipboard.writeText(lastInspectedJson);
             btnCopyProto.textContent = "Copied ✓";
-            setTimeout(() => {
-              btnCopyProto.textContent = "Copy";
-            }, 1500);
-          } catch {}
+          } catch {
+            btnCopyProto.textContent = "Failed";
+          }
+          copyTimer = setTimeout(() => {
+            btnCopyProto.textContent = "Copy";
+          }, 1500);
         });
       }
 
-      try {
-        const [tracksRes, segsRes, stopsRes] = await Promise.all([
-          fetch("data/mta-tracks.geojson"),
-          fetch("data/mta-segments.json"),
-          fetch("data/subway-stops.json"),
-        ]);
-        tracksData = tracksRes.ok ? await tracksRes.json() : null;
-        segmentsData = segsRes.ok ? await segsRes.json() : null;
-        stopsData = stopsRes.ok ? await stopsRes.json() : {};
-        if (!tracksData) return;
-
-        const stopsGeo = {
-          type: "FeatureCollection",
-          features: Object.entries(stopsData).map(([id, s]) => ({
-            type: "Feature",
-            properties: { id, name: s.name, trunks: s.trunks },
-            geometry: { type: "Point", coordinates: [s.lon, s.lat] },
-          })),
-        };
-
-        map.addSource("subway-lines", { type: "geojson", data: tracksData });
-        map.addSource("subway-stops", { type: "geojson", data: stopsGeo });
-        map.addSource("trains", {
-          type: "geojson",
-          promoteId: "tripId",
-          data: { type: "FeatureCollection", features: [] },
-        });
-
-        const firstSymbolId = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
-
-        map.addLayer(
-          {
-            id: "subway-context",
-            type: "line",
-            source: "subway-lines",
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": ["get", "color"],
-              "line-opacity": 0.14,
-              "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 1.0, 14, 2.0],
-            },
-          },
-          firstSymbolId
-        );
-
-        map.addLayer(
-          {
-            id: "subway-active",
-            type: "line",
-            source: "subway-lines",
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": ["get", "color"],
-              "line-opacity": 0.58,
-              "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 1.5, 14, 2.7],
-            },
-          },
-          firstSymbolId
-        );
-
-        map.addLayer(
-          {
-            id: "subway-stops-circle",
-            type: "circle",
-            source: "subway-stops",
-            minzoom: 11.8,
-            paint: {
-              "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.2, 15, 4.2],
-              "circle-color": "#FFFFFF",
-              "circle-stroke-color": "#27272A",
-              "circle-stroke-width": 1.2,
-            },
-          },
-          firstSymbolId
-        );
-
-        map.addLayer(
-          {
-            id: "subway-stops-label",
-            type: "symbol",
-            source: "subway-stops",
-            minzoom: 13.5,
-            layout: {
-              "text-field": ["get", "name"],
-              "text-size": 10.5,
-              "text-offset": [0, 1.1],
-              "text-anchor": "top",
-              "text-font": ["Noto Sans Regular"],
-            },
-            paint: {
-              "text-color": "#3F3F46",
-              "text-halo-color": "rgba(255,255,255,0.92)",
-              "text-halo-width": 1.5,
-            },
-          },
-          firstSymbolId
-        );
-
-        map.addLayer({
-          id: "trains-hit",
-          type: "circle",
-          source: "trains",
-          paint: { "circle-radius": 16, "circle-opacity": 0 },
-        });
-
-        map.addLayer({
-          id: "trains-circle",
-          type: "circle",
-          source: "trains",
-          paint: {
-            "circle-radius": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              10.5,
-              ["case", ["boolean", ["feature-state", "hover"], false], 9, 5],
-              12.5,
-              ["case", ["boolean", ["feature-state", "hover"], false], 10.5, 7],
-              15,
-              ["case", ["boolean", ["feature-state", "hover"], false], 12, 8.5],
-            ],
-            "circle-color": ["get", "color"],
-            "circle-opacity": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              10.5,
-              ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.72],
-              14,
-              ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.92],
-            ],
-            "circle-stroke-color": "#FFFFFF",
-            "circle-stroke-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.5, 1.5],
-          },
-        });
-
-        map.addLayer({
-          id: "trains-label",
-          type: "symbol",
-          source: "trains",
-          layout: {
-            "text-field": ["get", "line"],
-            "text-size": ["interpolate", ["linear"], ["zoom"], 10.5, 7, 13, 8.5, 15, 10],
-            "text-font": ["Noto Sans Bold"],
-            "text-allow-overlap": true,
-          },
-          paint: {
-            "text-color": ["get", "fg"],
-            "text-opacity": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              10.5,
-              ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.78],
-              13,
-              ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.96],
-            ],
-          },
-        });
-
-        map.on("mousemove", "trains-hit", (e) => {
-          const f = e.features?.[0];
-          if (!f) return;
-          const tid = f.properties.tripId;
-          if (hoveredTripId && hoveredTripId !== tid) {
-            try {
-              map.setFeatureState({ source: "trains", id: hoveredTripId }, { hover: false });
-            } catch {}
-          }
-          hoveredTripId = tid;
-          try {
-            map.setFeatureState({ source: "trains", id: tid }, { hover: true });
-          } catch {}
-          map.getCanvas().style.cursor = "pointer";
-          if (e.originalEvent?.pointerType !== "touch") {
-            renderTooltip(f.properties, e.point);
-          }
-        });
-
-        map.on("mouseleave", "trains-hit", clearHover);
-        map.on("movestart", clearHover);
-
-        ["trains-hit", "trains-circle"].forEach((layer) => {
-          map.on("click", layer, (e) => {
-            const f = e.features?.[0];
-            if (f) openInspector(f.properties.tripId || f.properties.id);
-          });
-        });
-
+      const ok = await ensureSubwayLayers();
+      if (ok) {
         applyFilters();
         ensureAnimationLoop();
         poll();
-        if (!countdownTimer) countdownTimer = setInterval(updateRefreshBadge, 1000);
-      } catch {}
+      }
+      if (!countdownTimer) countdownTimer = setInterval(updateRefreshBadge, 1000);
     }
 
     return {
       init,
+      ensureSubwayLayers,
+      handleMapClick,
       applyFilters,
       poll,
+      onPlainEnter,
       onPlainExit,
+      onPageShow,
       closeInspector,
       hideTooltip: clearHover,
     };

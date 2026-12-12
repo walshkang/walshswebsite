@@ -1,6 +1,6 @@
 # walshkang.com — Implementation & QA Roadmap
 
-**Current Position:** Phases 1–4 of the live MTA architecture, the project-local `verify-walshkang` skill, and an adversarial `/interrogate` audit across recruiters, map/mobile users, and zero-JS agents are complete. **Next up:** fix the 16 verified findings from `/interrogate` under `/poteto-mode`, refresh `Walsh-Kang-Resume.pdf`, run copy/UX polish (`/unslop`, `ux-audit`), and deploy to Cloudflare Workers (`npm run deploy`).
+**Current Position:** Phase 5 remediation and the Pre-Phase 6 UX & Bug Fix Pass are complete and verified across desktop, mobile (`375px`), `@media print`, `pageshow` recovery, and `wrangler dev` (`200 OK` across all routes). **Next up:** Phase 6 (`/unslop`, `/no-prose`, `/no-comments`, `/maintain-verification-skill`, `/reflect`) and Phase 7 Cloudflare Workers preview deploy (`npm run deploy`) + `www.walshkang.com` DNS cutover.
 
 ---
 
@@ -11,13 +11,15 @@
 - [x] **Phases 3–4 Live Trains & Protobuf Inspector (`739ff1f`):** Extracted modular `trains.js` (`promoteId: "tripId"`, curved `cumDist` 30fps gliding, `STOPPED_AT` holding, `16px` `trains-hit` targets, `#train-tooltip`, bottom-right `#transit-card` syntax-highlighted `FeedEntity` inspector with 25s refresh countdown) and added `lastStopId` to `worker/index.js`.
 - [x] **Verification Harness (`.agents/skills/verify-walshkang/`):** Created `verify-walshkang` (`SKILL.md`, `scripts/doctor.mjs`, `scripts/verify-agent-surface.mjs`, and 4 feature recipes covering desktop map, mobile sheet, recruiter resume/print, and agent zero-JS/API contracts) and proved it end-to-end against `wrangler dev`.
 - [x] **Adversarial Stress Test (`/interrogate`):** Ran 3 parallel adversaries (`inherit`, `pro`, `pro` in isolated workspaces) and independently verified 16 reproducible bugs across deployment parity, Worker caching/security, `trains.js` state transitions, WCAG AA contrast, responsive collisions, `Walsh-Kang-Resume.pdf`, `Copy as Markdown`, and zero-JS controls.
+- [x] **Phase 5 Remediation & Regression Verification:** Fixed all 16 verified findings across `.github/workflows/deploy.yml`, `Walsh-Kang-Resume.pdf`, `worker/index.js`, `trains.js`, `index.html`, and `resume.html`, and verified every fix live against `wrangler dev` and `verify-walshkang`.
+- [x] **Pre-Phase 6 UX, Navigation & Routing Pass:** Implemented Pointer Events draggable mobile bottom sheet, empty-map click-to-dismiss, idempotent `ensureSubwayLayers()` + `pageshow` (`bfcache`) recovery, 2-item `#hud-nav` (`W Walsh Kang` + `Experience`) with unified `Layers` pill, progressive `Reset`, `← All` drawer back button, `Text view` in drawer footer, mobile `Strategy & Applied AI` header cleanup, and `wrangler.toml` `html_handling = "none"` direct `200 OK` routing for `/`, `/resume`, `/resume.html`, and `/index.html`.
 
 ---
 
 ## Next Up
 
-### Phase 5: Remediate Verified `/interrogate` Findings (`/poteto-mode` + `/arena` + `/blast-radius`)
-Fix the 16 proven defects without breaking `Plain View`, 1-page `@media print`, or `Scheduled` fallback:
+### Phase 5 (Completed): Remediate Verified `/interrogate` Findings (`/poteto-mode` + `/arena` + `/blast-radius`)
+Fixed the 16 proven defects without breaking `Plain View`, 1-page `@media print`, or `Scheduled` fallback:
 
 1. **Deployment & Asset Parity:**
    - Add `trains.js` to `.github/workflows/deploy.yml` (or run `node scripts/stage-site.mjs`) so GitHub Pages stops 404ing `trains.js`.
