@@ -1,6 +1,6 @@
 # walshkang.com — Implementation & QA Roadmap
 
-**Current Position:** Phase 7 preview deploy is live and verified on `https://walshkang-site.walsh-8de.workers.dev` (`695dc7eb`). **Next up:** Configure Cloudflare WAF Rate Limiting on `/api/trains` and cut over `www.walshkang.com` custom domain / DNS once ready.
+**Current Position:** All phases (Phases 1–7) are complete! `https://www.walshkang.com` is live on Cloudflare Workers (`33ab75a9`), WAF rate limiting is active (`429` on `/api/trains` burst), and apex `walshkang.com` `301`-redirects to `https://www.walshkang.com`.
 
 ---
 
@@ -13,7 +13,8 @@
 - [x] **Adversarial Stress Test (`/interrogate`):** Ran 3 parallel adversaries (`inherit`, `pro`, `pro` in isolated workspaces) and independently verified 16 reproducible bugs across deployment parity, Worker caching/security, `trains.js` state transitions, WCAG AA contrast, responsive collisions, `Walsh-Kang-Resume.pdf`, `Copy as Markdown`, and zero-JS controls.
 - [x] **Phase 5 Remediation & Regression Verification:** Fixed all 16 verified findings across `.github/workflows/deploy.yml`, `Walsh-Kang-Resume.pdf`, `worker/index.js`, `trains.js`, `index.html`, and `resume.html`, and verified every fix live against `wrangler dev` and `verify-walshkang`.
 - [x] **Pre-Phase 6 UX, Navigation & Routing Pass (`40c5519`):** Implemented Pointer Events draggable mobile bottom sheet, empty-map click-to-dismiss, idempotent `ensureSubwayLayers()` + `pageshow` (`bfcache`) recovery, 2-item `#hud-nav` (`W Walsh Kang` + `Experience`) with unified `Layers` pill, progressive `Reset`, `← All` drawer back button, `Text view` in drawer footer, mobile `Strategy & Applied AI` header cleanup, and `wrangler.toml` `html_handling = "none"` direct `200 OK` routing for `/`, `/resume`, `/resume.html`, and `/index.html`.
-- [x] **Phase 6 Cleanup & Verification Sync:** Ran `/no-comments`, `/unslop`, `/no-prose`, and `/maintain-verification-skill` (replaced `60ms` layout/click timers with `requestAnimationFrame` + pointer/keyboard `e.detail === 0` handling, replaced magic simulation constants in `trains.js`, dropped legacy `subway-lines.geojson` / `route_id` fallback shims, updated all 4 `verify-walshkang` feature specs, added non-redirect checks to `doctor.mjs`, and verified live via `doctor.mjs`, `verify-agent-surface.mjs`, and Playwright).
+- [x] **Phase 6 Cleanup, Verification Sync & Polish (`11f22fe`, `bfb9a9d`):** Ran `/no-comments`, `/unslop`, `/no-prose`, `/maintain-verification-skill`, `/reflect`, and `/create-formal-verification-skill` (`.agents/skills/verify-invariants/`), plus final pre-cutover `Live MTA · Layers`, `.live-telemetry-cue`, drawer padding, mobile `Reads` peek, 1-page `@media print` bullet alignment, regenerated `Walsh-Kang-Resume.pdf`, and voice copy pass.
+- [x] **Phase 7 Cloudflare Workers Production Cutover (`www.walshkang.com`):** Onboarded `walshkang.com` DNS from Porkbun to Cloudflare (`magnolia` / `owen`), set SSL Full (strict), deployed WAF rate limiting (`30 req / 10s` -> `429`), bound `www.walshkang.com` custom domain (`33ab75a9`) with `workers_dev` disabled, configured `301` apex redirect (`walshkang.com` -> `www.walshkang.com`), and verified live end-to-end across desktop/mobile/API/WAF.
 
 ---
 
@@ -44,7 +45,7 @@ Fixed the 16 proven defects without breaking `Plain View`, 1-page `@media print`
 - [x] **State Invariant Hardening (`/create-formal-verification-skill`):** Added `.agents/skills/verify-invariants/` (`SKILL.md` + `scripts/verify-invariants.mjs`) verifying 216 exhaustive `trains.js` corridor/motion/reduced-motion traces and `worker/index.js` per-feed inflight coalescing, 5xx negative-cache exclusion, and stale degraded fallback (mutation-proven).
 - [x] **Verification Maintenance (`/maintain-verification-skill` & `/reflect`):** Synced all `verify-walshkang` feature specs and `doctor.mjs` / `verify-agent-surface.mjs`, applied `/reflect` SwiftShader/`window.__map` lessons, and re-ran end-to-end against `wrangler dev`.
 
-### Phase 7: Cloudflare Workers Rollout (`www.walshkang.com`)
-- [x] Run `npm run deploy` to verify on `https://walshkang-site.walsh-8de.workers.dev` (`Version ID: 695dc7eb-5191-4063-8881-3a3dda7c8781`; verified live with `doctor.mjs`, `verify-agent-surface.mjs`, and desktop/mobile browser checks).
-- [ ] Add Cloudflare WAF Rate Limiting on `/api/trains` (and Access gate if testing privately).
-- [ ] Cut over `www.walshkang.com` DNS to Cloudflare Workers Static Assets once preview checks pass.
+### Phase 7 (Completed): Cloudflare Workers Rollout (`www.walshkang.com`)
+- [x] Run `npm run deploy` to verify preview URL (`695dc7eb`, `d225a1ad`), then bind `www.walshkang.com` (`33ab75a9`, disabling `workers.dev`).
+- [x] Add Cloudflare WAF Rate Limiting on `/api/trains` (`30 req / 10s` per IP -> `429` verified live).
+- [x] Cut over `www.walshkang.com` DNS and `walshkang.com/*` `301` redirect to Cloudflare Workers Static Assets, and verify live via `doctor.mjs`, `verify-agent-surface.mjs`, and real browser checks (`0` console errors).

@@ -12,7 +12,7 @@
 - **Visual System:** Apple Maps-inspired frosted glass (`rgba(255,255,255,0.88)`, `backdrop-filter: blur(12px)`, `border-radius: 14px`, soft shadow), `prefers-color-scheme: dark` support, `@media (prefers-reduced-motion: reduce)` support, WCAG AA (`>= 4.5:1`) contrast.
 - **Source of Truth:** Preserve real bio, consulting resume bullets, education, metrics, and links from `Walsh-Kang-Resume.pdf` and `legacy/v2-chassis/src/content/`. Never invent metrics or placeholder projects.
 - **Hosting & Edge Backend:**
-  - Static files + edge API deploy via **Cloudflare Workers with Static Assets** (`wrangler.toml`, staging clean `_site/` via `npm run stage`, `html_handling = "none"`, `run_worker_first = ["/", "/resume", "/api/*"]`, domain `www.walshkang.com`; GitHub Pages `.github/workflows/deploy.yml` remains cleanly isolated to static files).
+  - Static files + edge API deploy via **Cloudflare Workers with Static Assets** (`wrangler.toml`, staging clean `_site/` via `npm run stage`, `html_handling = "none"`, `run_worker_first = ["/", "/resume", "/api/*"]`, custom domain `www.walshkang.com` with apex `walshkang.com/*` `301` redirect and Zone WAF rate limiting on `/api/trains`; `.github/workflows/deploy.yml` verifies invariants and deploys via `cloudflare/wrangler-action`).
   - Live MTA proxy lives in `worker/index.js` (`GET /api/trains`) using `worker/lib/nyct-proto.js` on MTA `nyct-v2` feeds (`7` mapped directly to `nyct-v2/gtfs`), an isolate 20s in-memory TTL cache + `caches.default`, on-demand `?tripId=...&route=...` raw `FeedEntity` inspection, and silent client-side Scheduled fallback when unavailable.
 
 ## Interaction & QA Standards
