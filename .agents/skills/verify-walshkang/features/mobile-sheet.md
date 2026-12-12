@@ -5,7 +5,7 @@ At narrow viewports (`< 768px`), the portfolio renders a single-row `#hud-nav` (
 ## Sub-features
 
 - `mobile-hud` renders `#hud-nav` with `#btn-home` (`Walsh Kang`, `.brand-role` hidden) and `Experience` without horizontal overflow or clipping.
-- `mobile-controls` hides `.ctrl-group` (`#btn-zoom-in`, `#btn-zoom-out`) below `768px`, shows unified `#btn-layers` (`Layers` + `.is-live` status dot), keeps `#btn-reset` hidden until pan/zoom/pin focus, and displays `#mta-status` inside `#layer-hud`.
+- `mobile-controls` hides `.ctrl-group` (`#btn-zoom-in`, `#btn-zoom-out`) below `768px`, shows compact `#btn-layers` (`Layers` + `.is-live` status dot; `.layers-live-prefix` hidden on mobile), keeps `#btn-reset` hidden until pan/zoom/pin focus, and displays `#mta-status` inside `#layer-hud`.
 - `mobile-peek-header` hides `.sr-mobile-map` inside `#intro-overview h1` on mobile map mode (`< 768px`, not `body.plain`) so peek opens on `Strategy & Applied AI`, while `.mobile-peek-pills` (`Last Mile`, `GradeLine`, `Acerca`, `AI Harness`, `Reads`) renders un-squeezed (`flex: 0 0 auto`) with a right-edge fade.
 - `mobile-sheet-drag` exposes sticky `>= 44px` `#sheet-handle` (`touch-action: none`) using Pointer Events (`18dvh`–`82dvh` live clamp, snapping to `clamp(110px,22dvh,184px)` vs `75dvh` at `45dvh` or `|dy| > 36px`), supports handle tap-to-toggle, and supports downward body pull-to-collapse when `body.sheet-expanded` and `drawer.scrollTop === 0`.
 - `mobile-dismiss-and-inspector` collapses expanded sheet + closes `#layer-hud`/`#transit-card` on empty map click, and anchors `#transit-card` between `#hud-nav` and collapsed `#project-drawer`.
@@ -32,5 +32,5 @@ Preconditions:
 ## Gotchas
 
 - Opening `#transit-card` on mobile collapses an expanded sheet (`setSheet(false)`) and closes `#layer-hud` so overlays never collide inside `812px` height.
-- Do not assert `Reads` is clickable without scrolling `.mobile-peek-pills` first; the 4 project pills fill the initial `375px` width by design.
+- Do not tap `Reads` if clipped past the right fade edge without scrolling `.mobile-peek-pills` first; verify `Reads` either fits cleanly or visibly peeks inside `.mobile-peek-pills` at `375px` (`min-height: 44px`).
 - Keyboard `Enter`/`Space` on `#sheet-handle` uses `click` (`e.detail === 0`), whereas pointer taps resolve in `pointerup` so synthetic clicks never double-toggle.

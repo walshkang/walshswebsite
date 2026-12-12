@@ -119,7 +119,9 @@ li{margin-bottom:5px}
 .reads-list li:first-child{border-top:0;padding-top:4px}
 .reads-list strong{color:var(--ink)}
 .overview-cards{display:none}
-.drawer-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:400 12.5px/1.4 var(--mono)}
+.live-telemetry-cue{margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--ink-3)}
+body:not(.map-ready) .live-telemetry-cue,body.plain .live-telemetry-cue{display:none}
+.drawer-footer{margin-top:16px;padding:12px 0 4px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:400 12.5px/1.4 var(--mono)}
 
 #map{display:none}
 body.map-ready #map{display:block;position:fixed;inset:0;z-index:1;background:#ECEFF2}
@@ -133,6 +135,7 @@ body.map-ready #map-hud{display:block}
 .mta-status{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border);font:500 10.5px/1 var(--mono);color:var(--ink-2)}
 .layers-pill,.reset-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;min-height:34px;font:600 12px/1 var(--sans);color:var(--ink);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
 .layers-pill.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layers-live-prefix{display:none}
 .reset-pill[hidden],#btn-drawer-back[hidden]{display:none}
 .status-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink-3);flex:none}
 .mta-status.is-live .status-dot,.layers-pill.is-live .status-dot{background:var(--emerald);border-color:var(--emerald)}
@@ -188,7 +191,8 @@ body.map-ready #map-hud{display:block}
   body.map-ready #hud-nav{position:fixed;top:16px;left:16px;z-index:30;margin:0;padding:8px 12px;width:auto;max-width:calc(100vw - 140px);flex-wrap:nowrap}
   body.map-ready .brand-top{width:auto;gap:14px}
   body.map-ready .brand-role{display:none}
-  body.map-ready #project-drawer{position:fixed;top:74px;left:16px;width:380px;max-height:calc(100vh - 96px);margin:0;padding:0 18px 20px;z-index:20;overflow-y:auto;overscroll-behavior:contain;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
+  body.map-ready #project-drawer{position:fixed;top:74px;left:16px;width:380px;max-height:calc(100vh - 96px);margin:0;padding:0 18px 28px;z-index:20;overflow-y:auto;overscroll-behavior:contain;transition:transform 200ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
+  body.map-ready .layers-pill.is-live .layers-live-prefix{display:inline}
   body.map-ready #project-drawer.is-closed{transform:translateX(-420px);opacity:0;pointer-events:none}
   body.map-ready .drawer-header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:5;margin:0 -18px 12px;padding:11px 18px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
   body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
@@ -201,7 +205,7 @@ body.map-ready #map-hud{display:block}
   .tc-proto{max-height:110px}
 }
 .qcard{text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.qcard:hover{border-color:var(--accent)}
+@media(hover:hover){.qcard:hover{border-color:var(--accent)}}
 .qcard strong{display:block;font-size:13.5px}
 .qcard span{display:block;font-size:12px;color:var(--ink-2)}
 .qcard em{font:400 11px/1 var(--mono);color:var(--accent);white-space:nowrap}
@@ -217,9 +221,9 @@ body.map-ready #map-hud{display:block}
   body.map-ready.sheet-expanded #project-drawer{height:75dvh}
   body.map-ready .sheet-handle{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:center;width:calc(100% + 32px);margin:0 -16px;padding:0;min-height:44px;border:0;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:grab;touch-action:none}
   body.map-ready .sheet-handle::after{content:"";width:38px;height:4px;border-radius:99px;background:var(--ink-3);opacity:.42}
-  body.map-ready .mobile-peek-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;padding-right:18px;margin-bottom:8px;border-bottom:1px solid var(--border);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%)}
+  body.map-ready .mobile-peek-pills{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;padding-right:16px;margin-bottom:8px;border-bottom:1px solid var(--border);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),transparent 100%)}
   body.map-ready .mobile-peek-pills::-webkit-scrollbar{display:none}
-  body.map-ready .mobile-peek-pills .pill{flex:0 0 auto;white-space:nowrap}
+  body.map-ready .mobile-peek-pills .pill{flex:0 0 auto;white-space:nowrap;padding:5px 9px;font-size:12px}
   body.map-ready .doc-section{display:none;border-top:0;padding-top:0}
   body.map-ready .doc-section.is-active{display:block}
   body.map-ready .overview-cards{display:grid;gap:8px;margin-top:10px}
@@ -306,18 +310,19 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
 
   <section id="intro-overview" class="doc-section is-active">
     <h1><span class="sr-mobile-map">Walsh Kang — </span>Strategy &amp; Applied AI</h1>
-    <p>MTA enthusiast; proud Citi Bike key fob holder; prouder cat dad; strategist; AI builder. Senior Consultant at Deloitte (Strategy &amp; Transactions) and NYU Stern MBA ('26) building practical AI tools and urban systems in New York. For the full work history, see <a href="resume.html"><strong>Resume →</strong></a></p>
+    <p>MTA enthusiast; proud Citi Bike key fob holder; prouder cat dad; strategist; AI builder. Senior Consultant at Deloitte (Strategy &amp; Transactions) and NYU Stern MBA ('26) building practical AI tools and urban systems in New York.</p>
     <div class="overview-cards">
       <button type="button" class="qcard" data-jump="project-last-mile"><div><strong>Last Mile (2024)</strong><span>Multi-API NYC subway + Citi Bike router (-20 min/trip)</span></div><em>Williamsburg →</em></button>
       <button type="button" class="qcard" data-jump="project-gradeline"><div><strong>GradeLine (2026)</strong><span>Deterministic GenAI grading CLI &amp; review queue</span></div><em>NYU Stern →</em></button>
       <button type="button" class="qcard" data-jump="project-acerca"><div><strong>Acerca (2026)</strong><span>Travel planner with frozen contracts &amp; AI gates</span></div><em>Flatiron →</em></button>
       <button type="button" class="qcard" data-jump="project-harness"><div><strong>Consulting AI Harness (2026)</strong><span>Claude Code / Codex harness for M&amp;A and consulting workflows</span></div><em>30 Rock →</em></button>
     </div>
+    <div class="live-telemetry-cue">Live NYC subway telemetry — click any moving train to inspect its GTFS-RT feed.</div>
   </section>
 
   <article id="project-last-mile" class="doc-section">
     <div class="meta-row"><h2>Last Mile</h2><span class="meta-mono">2024 · Williamsburg · Bedford Av</span></div>
-    <p><strong>Multi-API routing engine optimizing fragmented urban mobility.</strong> Unifies NYC subway transit, real-time Citi Bike dock availability (GBFS), and mapping APIs into a single mixed-mode route planner.</p>
+    <p><strong>Built to stop spending 25 minutes of a 30-minute commute walking to the train.</strong> Combines NYC subway transit, live Citi Bike dock availability (GBFS), and Google Maps routing into one mixed-mode trip planner.</p>
     <ul>
       <li>Saves 20+ minutes per commute (substituting 15-minute walks to Bedford Av L and from Union Sq with 5-minute Citi Bike legs).</li>
       <li>Integrates live GBFS station bike/dock availability and natural-language destination search.</li>
@@ -333,7 +338,7 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
 
   <article id="project-gradeline" class="doc-section">
     <div class="meta-row"><h2>GradeLine</h2><span class="meta-mono">2026 · NYU Stern · Wash Sq</span></div>
-    <p><strong>Deterministic CLI automating high-friction institutional grading workflows.</strong> Built in four days (~20 Python files, 112 tests) as a Stern Statistics Teaching Fellow to eliminate manual Brightspace PDF markup overhead.</p>
+    <p><strong>Built over four days to grade a massive stack of statistics assignments without cutting corners.</strong> A Python CLI (~20 files, 112 tests) created as a Stern Teaching Fellow to replace manual Brightspace PDF markup with an auditable pipeline.</p>
     <ul>
       <li>Grades full assignment batches in minutes via schema-enforced Gemini calls tied to <code>@dataclass(frozen=True)</code> contracts and YAML rubrics.</li>
       <li>Outputs annotated PDFs, Brightspace-ready CSVs, and complete audit logs (<code>grading_diagnostics.json</code>, <code>grading_audit.csv</code>, <code>review_queue.csv</code>).</li>
@@ -406,7 +411,7 @@ body.map-ready:not(.plain) #reads-list .meta-mono{display:none}
     </div>
     <button type="button" class="pill glass layers-pill" id="btn-layers" aria-expanded="false" title="Map layers and live subway status">
       <span class="status-dot" aria-hidden="true"></span>
-      <span>Layers</span>
+      <span><span class="layers-live-prefix">Live MTA · </span>Layers</span>
     </button>
     <button type="button" class="pill glass reset-pill" id="btn-reset" aria-label="Reset map view" hidden>Reset</button>
   </div>

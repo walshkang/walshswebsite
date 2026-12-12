@@ -4,7 +4,7 @@ The default desktop view pairs an interactive MapLibre NYC map (four project pin
 
 ## Sub-features
 
-- `map-load` renders OpenFreeMap Positron tiles, 4 project pins, `L, ACE, NQRW` featured tracks, `#btn-layers.is-live` status dot, and `0` console errors.
+- `map-load` renders OpenFreeMap Positron tiles, 4 project pins, `L, ACE, NQRW` featured tracks, `#btn-layers.is-live` (`Live MTA · Layers` on desktop `>= 768px`), `.live-telemetry-cue`, and `0` console errors.
 - `drawer-nav` switches between `#intro-overview`, the 4 project `<article>` views, `#reads-list` (`Reads`), `#btn-drawer-back` (`<- All`), `#btn-close-drawer` (`✕`), `#btn-home` (`W Walsh Kang`), and empty-map click-to-dismiss.
 - `layers-filter` opens `#layer-hud` (housing `#mta-status`) cleanly below `#map-ctrl-wrap`, toggling project pins, `Clean` vs `Topo / 3D`, and `Featured` / `All` / `Off` / individual trunk pills optimistically.
 - `progressive-reset` reveals `#btn-reset` (`Reset`) after pan/zoom away from the default NYC view or selecting a project pin, and hides it again upon returning home.
