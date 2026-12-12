@@ -57,6 +57,7 @@ async function main() {
   }
   assert(!/walsh\.w\.kang|GTM Engineer/i.test(indexHtml), "Legacy email or role string found in index.html");
   assert(indexHtml.includes("walsh@walshkang.com"), "Canonical email missing from index.html");
+  assert(indexHtml.includes('id="btn-text-view"') && indexHtml.includes('id="btn-map-return"'), "Text view navigation IDs missing from index.html");
   assert(indexHtml.includes('src="trains.js"'), "trains.js script tag missing from index.html");
 
   const indexLd = extractJsonLd(indexHtml);

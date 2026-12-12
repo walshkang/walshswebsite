@@ -1,14 +1,11 @@
-/**
- * Modular real-time NYC subway engine for MapLibre GL JS v5.24.1.
- * Handles GTFS track/segment loading, 30fps monotonic curved gliding,
- * Scheduled offline fallback, hover feature-state tooltips, and on-demand
- * GTFS-RT FeedEntity protobuf inspection.
- */
 (() => {
   const POLL_INTERVAL_MS = 25000;
   const FRAME_INTERVAL_MS = 33;
   const POLL_TIMEOUT_MS = 4000;
   const INSPECT_TIMEOUT_MS = 6000;
+  const SIM_CRUISE_SPEED_MPS = 140;
+  const SIM_BOUNCE_MIN_T = 0.04;
+  const SIM_BOUNCE_MAX_T = 0.96;
 
   const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
   const baseStopId = (sid) => (sid ? String(sid).replace(/[NS]$/, "") : "");
@@ -185,7 +182,7 @@
         const seg = buildPolySegment(coords);
         if (!seg || seg.totalDist <= 0) continue;
         seen.add(tr);
-        const rawRoute = f.properties.routeId || f.properties.route_id || tr;
+        const rawRoute = f.properties.routeId || tr;
         const line = rawRoute.replace(/X$/, "");
         const meta = LINE_TRUNK[rawRoute] || LINE_TRUNK[line] || TRUNKS[0];
         simTrains.push({
@@ -289,14 +286,13 @@
         for (const tr of simTrains) {
           if (!active.has(tr.trunk)) continue;
           if (!rmOn && tr.seg && tr.seg.totalDist > 0) {
-            // Steady ~14 m/s simulated cruising speed along curved track
-            const step = (dt * 140) / tr.seg.totalDist;
+            const step = (dt * SIM_CRUISE_SPEED_MPS) / tr.seg.totalDist;
             tr.visualT += tr.dirSign * step;
-            if (tr.visualT >= 0.96) {
-              tr.visualT = 0.96;
+            if (tr.visualT >= SIM_BOUNCE_MAX_T) {
+              tr.visualT = SIM_BOUNCE_MAX_T;
               tr.dirSign = -1;
-            } else if (tr.visualT <= 0.04) {
-              tr.visualT = 0.04;
+            } else if (tr.visualT <= SIM_BOUNCE_MIN_T) {
+              tr.visualT = SIM_BOUNCE_MIN_T;
               tr.dirSign = 1;
             }
           }
@@ -746,12 +742,8 @@
       ensureInflight = (async () => {
         try {
           if (!tracksData) {
-            let tracksRes = await fetch("data/mta-tracks.geojson");
-            if (!tracksRes.ok) {
-              console.error("[trains] Failed mta-tracks.geojson HTTP", tracksRes.status);
-              tracksRes = await fetch("data/subway-lines.geojson");
-            }
-            if (!tracksRes.ok) throw new Error(`Track GeoJSON HTTP ${tracksRes.status}`);
+            const tracksRes = await fetch("data/mta-tracks.geojson");
+            if (!tracksRes.ok) throw new Error(`mta-tracks.geojson HTTP ${tracksRes.status}`);
             tracksData = await tracksRes.json();
           }
 

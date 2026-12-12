@@ -15,7 +15,7 @@ This directory is the maintained feature map for verifying `walshkang.com` acros
 - Drive interactive UI journeys with Antigravity's `browser` subagent (`Model: "flash"`); do not replace browser UI clicks with `curl` or JS DOM setters.
 - Drive static HTML, JSON-LD, `llms.txt`, `/api/trains` contract checks, and headless `@media print` PDF page-count checks with `scripts/verify-agent-surface.mjs`.
 - Assert non-vacuous visibility (`width > 0 && height > 0`, non-empty text, `0` console/page errors) on every step.
-- Prefer accessible names and stable IDs (`#btn-home`, `#btn-layers`, `#btn-plain-view`, `#btn-copy-md`, `#transit-card`, `#train-tooltip`, `#layer-hud`).
+- Prefer accessible names and stable IDs (`#btn-home`, `#btn-layers`, `#btn-reset`, `#btn-drawer-back`, `#btn-text-view`, `#btn-map-return`, `#btn-copy-md`, `#transit-card`, `#train-tooltip`, `#layer-hud`).
 
 ## Proof and skip reporting
 
@@ -37,5 +37,5 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 - [Interactive NYC Map & Live Trains](./map-trains.md) covers desktop map loading, project pins, `Layers` trunk filtering, 30fps curved train gliding, hover tooltip, and bottom-right GTFS-RT protobuf inspector.
 - [Mobile Sheet & Touch HUD](./mobile-sheet.md) covers `375x812` HUD layout, compact mobile `Layers` pill, `.mobile-peek-pills` horizontal scroll + `Reads`, sheet snap states, and `#transit-card` non-overlap.
-- [Recruiter Flows & Resume Print](./recruiter-resume.md) covers `Plain View`, `Copy as Markdown`, `Resume →`, `resume.html` navigation, `Download PDF ↓`, and 1-page Letter `@media print` fit.
+- [Recruiter Flows & Resume Print](./recruiter-resume.md) covers `Text view` (`← Map`), `Copy as Markdown`, `Experience`, `resume.html`, `Download PDF ↓`, and 1-page Letter `@media print` fit.
 - [Agent & Semantic Surface](./agent-surface.md) covers zero-JS HTML DOM order, `Person` + 4 `CreativeWork` JSON-LD, `llms.txt`, `robots.txt`, and `/api/trains` proxy contract + segment coverage.

@@ -1,21 +1,21 @@
 # Mobile Sheet & Touch HUD
 
-At narrow viewports (`< 768px`), the portfolio collapses into a single-row top HUD, a stacked zoom/`Live MTA`/`Layers` control cluster, and a draggable bottom sheet with horizontally scrollable project + `Reads` pills.
+At narrow viewports (`< 768px`), the portfolio renders a single-row `#hud-nav` (`W Walsh Kang` + `Experience`), a top-right `.map-ctrl-wrap` with unified `#btn-layers` and progressive `#btn-reset` (zoom `+`/`-` hidden), and a Pointer Events draggable bottom sheet (`#project-drawer`) with horizontally scrollable `.mobile-peek-pills`.
 
 ## Sub-features
 
-- `mobile-hud` renders `#hud-nav` with `Walsh Kang`, `Resume →`, and `List` without horizontal clipping.
-- `mobile-layers` exposes `#btn-mobile-layers` (`Layers ▾`) directly under `#mta-status` inside `.map-ctrl-wrap` with zero overlap against `#hud-nav` or `#project-drawer`.
-- `mobile-peek-scroll` displays `.mobile-peek-pills` with a right-edge fade cue so scrolling reveals `Reads` and all 4 project pills.
-- `mobile-sheet-snap` toggles `body.sheet-expanded` (`22dvh` ↔ `75dvh`) on `#sheet-handle` tap or vertical swipe (`> 28px`).
-- `mobile-inspector` opens `#transit-card` cleanly between `#hud-nav` and the collapsed `#project-drawer` while closing `#layer-hud` and collapsing any expanded sheet.
+- `mobile-hud` renders `#hud-nav` with `#btn-home` (`Walsh Kang`, `.brand-role` hidden) and `Experience` without horizontal overflow or clipping.
+- `mobile-controls` hides `.ctrl-group` (`#btn-zoom-in`, `#btn-zoom-out`) below `768px`, shows unified `#btn-layers` (`Layers` + `.is-live` status dot), keeps `#btn-reset` hidden until pan/zoom/pin focus, and displays `#mta-status` inside `#layer-hud`.
+- `mobile-peek-header` hides `.sr-mobile-map` inside `#intro-overview h1` on mobile map mode (`< 768px`, not `body.plain`) so peek opens on `Strategy & Applied AI`, while `.mobile-peek-pills` (`Last Mile`, `GradeLine`, `Acerca`, `AI Harness`, `Reads`) renders un-squeezed (`flex: 0 0 auto`) with a right-edge fade.
+- `mobile-sheet-drag` exposes sticky `>= 44px` `#sheet-handle` (`touch-action: none`) using Pointer Events (`18dvh`–`82dvh` live clamp, snapping to `clamp(110px,22dvh,184px)` vs `75dvh` at `45dvh` or `|dy| > 36px`), supports handle tap-to-toggle, and supports downward body pull-to-collapse when `body.sheet-expanded` and `drawer.scrollTop === 0`.
+- `mobile-dismiss-and-inspector` collapses expanded sheet + closes `#layer-hud`/`#transit-card` on empty map click, and anchors `#transit-card` between `#hud-nav` and collapsed `#project-drawer`.
 
 ## How to get to it (user POV)
 
 - Open `http://127.0.0.1:8791/` at `375x812` mobile viewport.
+- Drag or tap `#sheet-handle`, pull down on the sheet body from scroll top, or tap empty map space above the sheet to collapse.
 - Scroll `.mobile-peek-pills` horizontally to tap `Last Mile`, `GradeLine`, `Acerca`, `AI Harness`, or `Reads`.
-- Tap `#sheet-handle` (or drag up/down) to expand/collapse the bottom sheet.
-- Tap `Layers ▾` under `#mta-status` to open `#layer-hud`, or tap a moving train dot in the visible map band.
+- Tap `Layers` to open `#layer-hud` and inspect live feed status, or tap a moving train dot in the open map band.
 
 ## Driving it with browser subagent
 
@@ -24,13 +24,13 @@ Preconditions:
 - `http://127.0.0.1:8791` is running and `doctor.mjs` passed with `"ok": true`.
 - Viewport is set to `375x812`.
 
-- **Control cluster non-overlap.** Load `http://127.0.0.1:8791/` at `375x812` and wait for `Live MTA`. Assert non-zero boxes for `#hud-nav`, `#mta-status`, `#btn-mobile-layers`, and collapsed `#project-drawer`, with `btnLayersRect.top >= mtaRect.bottom + 4` and `btnLayersRect.bottom < drawerRect.top`.
-- **Mobile Layers.** Tap `#btn-mobile-layers`. Verify `#layer-hud.is-open` does not overlap `#hud-nav` or `#project-drawer`. Toggle a trunk pill, then tap `#btn-close-layers`.
-- **Train tap & inspector positioning.** Tap a rendered live train in the open map band (`#hud-nav.bottom < y < #project-drawer.top`). Verify `#transit-card.is-open` populates `#tc-stops` and `#tc-proto`, `tcRect.top >= navRect.bottom`, and `tcRect.bottom <= drawerRect.top`. Capture a screenshot.
-- **Peek pills scroll & Reads.** Close `#transit-card` via `#btn-close-tc`, scroll `.mobile-peek-pills` right so `Reads` is visible, tap `Reads`, and assert `#reads-list` opens and `body.sheet-expanded` activates (`Books I Keep Coming Back To` visible).
+- **Initial HUD & mobile controls.** Load `http://127.0.0.1:8791/` at `375x812` and wait for `#btn-layers.is-live`. Assert `#hud-nav` renders only `Walsh Kang` and `Experience` with zero horizontal overflow, `.ctrl-group` (`#btn-zoom-in`, `#btn-zoom-out`) is `display: none` (`width === 0`), `#btn-reset` is `hidden`, `#intro-overview h1` visible text reads `Strategy & Applied AI` (`.sr-mobile-map` hidden), and `.mobile-peek-pills .pill` items are not squeezed narrower than their labels.
+- **Pointer drag, pull-down & empty-map dismiss.** Drag `#sheet-handle` upward (`pointerdown` -> `pointermove` -> `pointerup`); assert `body.sheet-expanded` (`height >= 0.65 * 812`). Scroll top to `0` and drag downward on `#project-drawer` body (`dy > 36px`) to collapse back to peek (`height <= 0.30 * 812`). Tap `#sheet-handle` to expand again, then tap empty map space above the sheet (`y ~ 120px`) and assert `#project-drawer` collapses to peek.
+- **Layers & progressive Reset.** Tap `#btn-layers`, confirm `#layer-hud.is-open` displays `#mta-status-text` (`Live MTA`) between `#hud-nav` and `#project-drawer`, toggle a trunk pill, then tap empty map space to dismiss `#layer-hud`. Tap a project pin (or pill), verify `#btn-reset` becomes visible, then tap `#btn-reset` and verify `#btn-reset` hides again.
+- **Train inspector & Peek `Reads`.** Tap a moving train in the open map band (`nav.bottom < y < drawer.top`); assert `#transit-card.is-open` sits cleanly between `#hud-nav` and collapsed `#project-drawer` with `#tc-stops` and `#tc-proto`. Close `#transit-card`, scroll `.mobile-peek-pills` right to tap `Reads` (`#reads-list.is-active`, `body.sheet-expanded`), then verify `Text view` (`#btn-text-view`) <-> `← Map` (`#btn-map-return`) toggles cleanly with no nav clipping. Capture screenshots of peek + expanded states.
 
 ## Gotchas
 
-- Opening `#transit-card` on mobile intentionally collapses an expanded sheet (`setSheet(false)`) and closes `#layer-hud` so overlays never collide inside `812px` height.
+- Opening `#transit-card` on mobile collapses an expanded sheet (`setSheet(false)`) and closes `#layer-hud` so overlays never collide inside `812px` height.
 - Do not assert `Reads` is clickable without scrolling `.mobile-peek-pills` first; the 4 project pills fill the initial `375px` width by design.
-- Switching between `List` and `Map` on mobile toggles `#btn-mobile-list` text (`List` ↔ `Map`) while `#btn-plain-view` remains hidden below `768px`.
+- Keyboard `Enter`/`Space` on `#sheet-handle` uses `click` (`e.detail === 0`), whereas pointer taps resolve in `pointerup` so synthetic clicks never double-toggle.

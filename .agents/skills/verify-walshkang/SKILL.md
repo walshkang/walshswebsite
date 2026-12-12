@@ -5,7 +5,7 @@ description: "Verify walshkang.com locally against npm run stage + wrangler dev 
 
 # Verify walshkang.com
 
-Drive the real staged site and Cloudflare Worker proxy locally from three perspectives: **users** (interactive NYC map, curved live subway gliding, hover tooltip, protobuf inspector, mobile sheet), **recruiters** (`Plain View`, `Copy as Markdown`, `resume.html`, 1-page `@media print`, `Download PDF ↓`), and **agents** (zero-JS DOM order, JSON-LD, `llms.txt`, `robots.txt`, `/api/trains`).
+Drive the real staged site and Cloudflare Worker proxy locally from three perspectives: **users** (interactive NYC map, curved live subway gliding, hover tooltip, protobuf inspector, draggable mobile sheet), **recruiters** (`Text view`, `Copy as Markdown`, `resume.html`, 1-page `@media print`, `Download PDF ↓`), and **agents** (zero-JS DOM order, JSON-LD, `llms.txt`, `robots.txt`, `/api/trains`).
 
 Read [`features/README.md`](./features/README.md) first, then pick the matching feature file(s) before running a verification pass.
 
@@ -37,7 +37,7 @@ Run this read-only check before driving any browser or API assertions:
 node .agents/skills/verify-walshkang/scripts/doctor.mjs --url http://127.0.0.1:8791
 ```
 
-It verifies that `_site/` contains all required staged assets (`index.html`, `resume.html`, `trains.js`, `llms.txt`, `robots.txt`, `Walsh-Kang-Resume.pdf`, `data/*`), HTTP `200` on every public asset, HTTP `404` on excluded repo files (`/engine.bin`, `/package.json`, `/worker/index.js`, `/legacy/HeroPM.tsx`), and live JSON HTTP `200` on `/api/trains?feeds=l`. Exit code `0` means the instance is ready to drive.
+It verifies that `_site/` contains all required staged assets (`index.html`, `resume.html`, `trains.js`, `llms.txt`, `robots.txt`, `Walsh-Kang-Resume.pdf`, `data/*`), direct HTTP `200` (no `307` redirects) on public routes including `/`, `/resume`, and `/resume.html`, HTTP `404` on excluded repo files (`/engine.bin`, `/package.json`, `/worker/index.js`, `/legacy/HeroPM.tsx`), and live JSON HTTP `200` on `/api/trains?feeds=l`. Exit code `0` means the instance is ready to drive.
 
 ## Drive
 
@@ -51,7 +51,8 @@ Run the automated agent/print check and the interactive browser journeys listed 
    ```
 2. **Interactive User & Recruiter browser flows (`browser` subagent, `Model: "flash"`):**
    - Drive the journeys in [`features/map-trains.md`](./features/map-trains.md), [`features/mobile-sheet.md`](./features/mobile-sheet.md), and [`features/recruiter-resume.md`](./features/recruiter-resume.md) against `http://127.0.0.1:8791`.
-   - Use visible labels, `aria-label` attributes, and role handles (`Walsh Kang — return to overview`, `Layers ▾`, `Plain View`, `Copy as Markdown`, `Resume →`, `Reads`, `Close train card`) instead of raw pixel guesses wherever DOM handles exist.
+   - Use visible labels, `aria-label` attributes, and role handles (`Walsh Kang — return to overview`, `Experience`, `Layers`, `Reset`, `← All`, `Text view`, `← Map`, `Copy as Markdown`, `Reads`, `Close train card`) instead of raw pixel guesses wherever DOM handles exist.
+   - For headless SwiftShader Playwright checks querying MapLibre (`window.__map.getLayer`, `window.__map.queryRenderedFeatures`), use interval polling (`{ polling: 250 }`) rather than `polling: "raf"` to avoid GPU `ReadPixels` stalls.
    - Always assert target elements exist, are visible (`width > 0 && height > 0`), and contain non-empty data before checking non-overlap or contrast.
 
 ## Evidence
@@ -60,7 +61,7 @@ Store all proof artifacts outside tracked repository directories—under `<Artif
 
 - `agent-surface-report.json`: structured results covering zero-JS DOM offsets, JSON-LD `@graph`, `llms.txt`, `Walsh-Kang-Resume.pdf`, `mta-segments.json` hit rate, and `/api/trains?tripId=...&route=...` protobuf decode.
 - `resume-print-preview.pdf`: generated headless Chrome `@media print` PDF proving single-page Letter layout (`1` page).
-- Browser screenshots from `BROWSER_HOST_FACTS` (`latest_screenshot` / copied evidence PNGs) showing both action and resulting state across desktop map + hover/inspector + `Layers`, `Plain View`, `resume.html`, and mobile `375x812`.
+- Browser screenshots from `BROWSER_HOST_FACTS` (`latest_screenshot` / copied evidence PNGs) showing both action and resulting state across desktop map + hover/inspector + `Layers`, `Text view`, `resume.html`, and mobile `375x812`.
 - **Mock/stand-in honesty:** Local `wrangler dev` hits real upstream MTA `nyct-v2` feeds over the local network rather than Cloudflare's global edge `caches.default` POPs; note that distinction when reporting results.
 
 ## Cleanup

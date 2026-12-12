@@ -53,6 +53,8 @@ async function main() {
 
   const publicPaths = [
     ["/", [200]],
+    ["/index.html", [200]],
+    ["/resume", [200]],
     ["/resume.html", [200]],
     ["/trains.js", [200]],
     ["/llms.txt", [200]],
@@ -73,7 +75,7 @@ async function main() {
   const checks = [];
   for (const [p, expected] of publicPaths) {
     try {
-      checks.push(await checkStatus(url, p, expected, true));
+      checks.push(await checkStatus(url, p, expected, false));
     } catch (err) {
       checks.push({ path: p, status: 0, expected, ok: false, error: err.message });
     }

@@ -168,7 +168,6 @@ async function main() {
     return entry.getData().toString("utf8");
   };
 
-  // 1. Routes
   const routeColors = {};
   parseCsvRows(readText("routes.txt"), (r) => {
     if (ROUTE_META[r.route_id]) {
@@ -178,7 +177,6 @@ async function main() {
     }
   });
 
-  // 2. Stops (keep parent stations in output `stops`, use all stop coordinates for snapping)
   const stops = {};
   const allStopCoords = {};
   parseCsvRows(readText("stops.txt"), (s) => {
@@ -190,14 +188,12 @@ async function main() {
     }
   });
 
-  // 3. Trips
   const trips = new Map();
   parseCsvRows(readText("trips.txt"), (t) => {
     if (!ROUTE_META[t.route_id] || !t.shape_id) return;
     trips.set(t.trip_id, { routeId: t.route_id, shapeId: t.shape_id });
   });
 
-  // 4. Stop times -> unique (routeId, shapeId, stopSeq) patterns
   const tripStops = new Map();
   parseCsvRows(readText("stop_times.txt"), (st) => {
     if (!trips.has(st.trip_id)) return;
@@ -219,7 +215,6 @@ async function main() {
   }
   console.log(`Unique route-shape-stop patterns: ${patterns.size}`);
 
-  // 5. Shapes
   const shapesRaw = new Map();
   parseCsvRows(readText("shapes.txt"), (sh) => {
     let arr = shapesRaw.get(sh.shape_id);
@@ -235,7 +230,6 @@ async function main() {
     shapes.set(shapeId, pts.map((p) => [p[1], p[2]]));
   }
 
-  // 6. Build segments (canonical route-agnostic + route-specific override when different)
   const routeSpecific = new Map();
   const agnostic = new Map();
 
@@ -243,7 +237,6 @@ async function main() {
     const pts = shapes.get(shapeId);
     if (!pts || pts.length < 2) continue;
 
-    // Monotonic forward snap of each stop onto shape vertices
     const snapIdx = [];
     let prev = 0;
     for (const sid of seq) {
@@ -301,7 +294,6 @@ async function main() {
     }
   }
 
-  // 7. Build simplified GeoJSON tracks across all 11 trunks / 29 routes
   const features = [];
   const seenTrack = new Set();
   for (const { routeId, shapeId } of patterns.values()) {

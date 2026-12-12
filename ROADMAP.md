@@ -1,6 +1,6 @@
 # walshkang.com — Implementation & QA Roadmap
 
-**Current Position:** Phase 5 remediation and the Pre-Phase 6 UX & Bug Fix Pass are complete and verified across desktop, mobile (`375px`), `@media print`, `pageshow` recovery, and `wrangler dev` (`200 OK` across all routes). **Next up:** Phase 6 (`/unslop`, `/no-prose`, `/no-comments`, `/maintain-verification-skill`, `/reflect`) and Phase 7 Cloudflare Workers preview deploy (`npm run deploy`) + `www.walshkang.com` DNS cutover.
+**Current Position:** Phase 6 is complete (code/comment cleanup across `index.html`, `trains.js`, and `scripts/build-gtfs.mjs`, copy/prose audit, and `verify-walshkang` maintenance & verification). **Next up:** Phase 7 Cloudflare Workers preview deploy (`npm run deploy`), WAF rate limiting on `/api/trains`, and `www.walshkang.com` DNS cutover.
 
 ---
 
@@ -12,7 +12,8 @@
 - [x] **Verification Harness (`.agents/skills/verify-walshkang/`):** Created `verify-walshkang` (`SKILL.md`, `scripts/doctor.mjs`, `scripts/verify-agent-surface.mjs`, and 4 feature recipes covering desktop map, mobile sheet, recruiter resume/print, and agent zero-JS/API contracts) and proved it end-to-end against `wrangler dev`.
 - [x] **Adversarial Stress Test (`/interrogate`):** Ran 3 parallel adversaries (`inherit`, `pro`, `pro` in isolated workspaces) and independently verified 16 reproducible bugs across deployment parity, Worker caching/security, `trains.js` state transitions, WCAG AA contrast, responsive collisions, `Walsh-Kang-Resume.pdf`, `Copy as Markdown`, and zero-JS controls.
 - [x] **Phase 5 Remediation & Regression Verification:** Fixed all 16 verified findings across `.github/workflows/deploy.yml`, `Walsh-Kang-Resume.pdf`, `worker/index.js`, `trains.js`, `index.html`, and `resume.html`, and verified every fix live against `wrangler dev` and `verify-walshkang`.
-- [x] **Pre-Phase 6 UX, Navigation & Routing Pass:** Implemented Pointer Events draggable mobile bottom sheet, empty-map click-to-dismiss, idempotent `ensureSubwayLayers()` + `pageshow` (`bfcache`) recovery, 2-item `#hud-nav` (`W Walsh Kang` + `Experience`) with unified `Layers` pill, progressive `Reset`, `← All` drawer back button, `Text view` in drawer footer, mobile `Strategy & Applied AI` header cleanup, and `wrangler.toml` `html_handling = "none"` direct `200 OK` routing for `/`, `/resume`, `/resume.html`, and `/index.html`.
+- [x] **Pre-Phase 6 UX, Navigation & Routing Pass (`40c5519`):** Implemented Pointer Events draggable mobile bottom sheet, empty-map click-to-dismiss, idempotent `ensureSubwayLayers()` + `pageshow` (`bfcache`) recovery, 2-item `#hud-nav` (`W Walsh Kang` + `Experience`) with unified `Layers` pill, progressive `Reset`, `← All` drawer back button, `Text view` in drawer footer, mobile `Strategy & Applied AI` header cleanup, and `wrangler.toml` `html_handling = "none"` direct `200 OK` routing for `/`, `/resume`, `/resume.html`, and `/index.html`.
+- [x] **Phase 6 Cleanup & Verification Sync:** Ran `/no-comments`, `/unslop`, `/no-prose`, and `/maintain-verification-skill` (replaced `60ms` layout/click timers with `requestAnimationFrame` + pointer/keyboard `e.detail === 0` handling, replaced magic simulation constants in `trains.js`, dropped legacy `subway-lines.geojson` / `route_id` fallback shims, updated all 4 `verify-walshkang` feature specs, added non-redirect checks to `doctor.mjs`, and verified live via `doctor.mjs`, `verify-agent-surface.mjs`, and Playwright).
 
 ---
 
@@ -38,10 +39,10 @@ Fixed the 16 proven defects without breaking `Plain View`, 1-page `@media print`
    - Include `#intro-overview` bio and `#reads-list` in `index.html` `Copy as Markdown` with timed failure feedback; preserve `.org-note`, clean contact separators, and timed error reset in `resume.html` `Copy as Markdown`.
    - Hide JS-only controls (`#btn-layers`, `#btn-plain-view`) until `body.map-ready`, turn `Reads` into an `<a href="#reads-list">` link (enhanced in JS), and align `/resume` vs `/resume.html` canonical URLs on Cloudflare Assets.
 
-### Phase 6: Copy Polish, Harness Sync & Skill Reflection
-- [ ] **Copy & Prose Tightening (`/unslop`, `/no-prose`, `/no-comments`):** Audit `index.html`, `resume.html`, `llms.txt`, and `AGENTS.md`.
-- [ ] **State Invariant Hardening (`/create-formal-verification-skill` — optional):** Formalize `trains.js` monotonic `visualT` transitions and `worker/index.js` per-feed cache coalescing.
-- [ ] **Verification Maintenance (`/maintain-verification-skill` & `/reflect`):** Re-run `verify-walshkang` after Phase 5–6 edits, expand assertions to cover every fixed defect, and fold lessons back into repo skills.
+### Phase 6 (Completed): Copy Polish, Harness Sync & Skill Reflection
+- [x] **Copy & Prose Tightening (`/unslop`, `/no-prose`, `/no-comments`):** Cleaned narrating comments and timer workarounds across `index.html`, `trains.js`, and `scripts/build-gtfs.mjs`, and verified zero AI-slop terms in `index.html`, `resume.html`, and `llms.txt`.
+- [x] **State Invariant Hardening (`/create-formal-verification-skill`):** Added `.agents/skills/verify-invariants/` (`SKILL.md` + `scripts/verify-invariants.mjs`) verifying 216 exhaustive `trains.js` corridor/motion/reduced-motion traces and `worker/index.js` per-feed inflight coalescing, 5xx negative-cache exclusion, and stale degraded fallback (mutation-proven).
+- [x] **Verification Maintenance (`/maintain-verification-skill` & `/reflect`):** Synced all `verify-walshkang` feature specs and `doctor.mjs` / `verify-agent-surface.mjs`, applied `/reflect` SwiftShader/`window.__map` lessons, and re-ran end-to-end against `wrangler dev`.
 
 ### Phase 7: Cloudflare Workers Rollout (`www.walshkang.com`)
 - [ ] Run `npm run deploy` to verify on the `*.workers.dev` preview URL.
