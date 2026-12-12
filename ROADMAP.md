@@ -1,6 +1,6 @@
 # walshkang.com — Implementation & QA Roadmap
 
-**Current Position:** Phase 6 is complete (code/comment cleanup across `index.html`, `trains.js`, and `scripts/build-gtfs.mjs`, copy/prose audit, and `verify-walshkang` maintenance & verification). **Next up:** Phase 7 Cloudflare Workers preview deploy (`npm run deploy`), WAF rate limiting on `/api/trains`, and `www.walshkang.com` DNS cutover.
+**Current Position:** Phase 7 preview deploy is live and verified on `https://walshkang-site.walsh-8de.workers.dev` (`695dc7eb`). **Next up:** Configure Cloudflare WAF Rate Limiting on `/api/trains` and cut over `www.walshkang.com` custom domain / DNS once ready.
 
 ---
 
@@ -45,6 +45,6 @@ Fixed the 16 proven defects without breaking `Plain View`, 1-page `@media print`
 - [x] **Verification Maintenance (`/maintain-verification-skill` & `/reflect`):** Synced all `verify-walshkang` feature specs and `doctor.mjs` / `verify-agent-surface.mjs`, applied `/reflect` SwiftShader/`window.__map` lessons, and re-ran end-to-end against `wrangler dev`.
 
 ### Phase 7: Cloudflare Workers Rollout (`www.walshkang.com`)
-- [ ] Run `npm run deploy` to verify on the `*.workers.dev` preview URL.
+- [x] Run `npm run deploy` to verify on `https://walshkang-site.walsh-8de.workers.dev` (`Version ID: 695dc7eb-5191-4063-8881-3a3dda7c8781`; verified live with `doctor.mjs`, `verify-agent-surface.mjs`, and desktop/mobile browser checks).
 - [ ] Add Cloudflare WAF Rate Limiting on `/api/trains` (and Access gate if testing privately).
 - [ ] Cut over `www.walshkang.com` DNS to Cloudflare Workers Static Assets once preview checks pass.
